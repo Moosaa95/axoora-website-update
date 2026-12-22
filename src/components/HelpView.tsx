@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useNavigation } from '../context/NavigationContext';
+import { useCms } from '../context/CmsContext';
 import { StoreButtons } from './home/shared';
 
 interface TopicItem {
@@ -63,24 +64,24 @@ interface FaqItem {
   a: string;
 }
 
-const faqs: FaqItem[] = [
+const defaultHelpFaqs: FaqItem[] = [
   {
-    id: 'pending',
+    id: 'faq-transfer-pending',
     q: 'My transfer is still pending. What now?',
     a: 'A stalled transfer gets a deadline. It settles by then, or it is reversed to your wallet.',
   },
   {
-    id: 'name-match',
+    id: 'faq-name-mismatch',
     q: 'The name on the account did not match. Can I still send?',
     a: 'You will see the name the bank returned. If it is not who you meant, stop and check before you approve.',
   },
   {
-    id: 'raise-limit',
+    id: 'faq-raise-limit',
     q: 'How do I raise my limit?',
     a: 'Your tier sets your limit. Account in the app shows your tier and what the next one gives you.',
   },
   {
-    id: 'not-arrive',
+    id: 'faq-money-not-arrive',
     q: 'Someone sent money and it did not arrive.',
     a: 'If it would push you past your tier cap it is turned back at the sender, so it never lands.',
   },
@@ -90,19 +91,32 @@ export const HelpView: React.FC = () => {
   const { theme } = useTheme();
   const isLight = theme === 'light';
   const { openWhatsApp, openDownloadApp } = useNavigation();
+  const { faqs: cmsFaqs } = useCms();
+
+  const liveFaqs: FaqItem[] =
+    cmsFaqs && cmsFaqs.length > 0
+      ? cmsFaqs
+          .filter((f) => f.isActive !== false)
+          .map((f, idx) => ({
+            id: f.id || `faq-${idx}`,
+            q: f.question,
+            a: f.answer,
+          }))
+      : defaultHelpFaqs;
 
   const [searchQuery, setSearchQuery] = useState('');
-  const [openFaqs, setOpenFaqs] = useState<Record<string, boolean>>({
-    pending: true,
-    'name-match': true,
-    'raise-limit': true,
-    'not-arrive': true,
+  const [openFaqs, setOpenFaqs] = useState<Record<string, boolean>>(() => {
+    const initial: Record<string, boolean> = {};
+    liveFaqs.forEach((f) => {
+      initial[f.id] = true;
+    });
+    return initial;
   });
 
   const toggleFaq = (id: string) => {
     setOpenFaqs((prev) => ({
       ...prev,
-      [id]: !prev[id],
+      [id]: !(prev[id] ?? true),
     }));
   };
 
@@ -112,7 +126,7 @@ export const HelpView: React.FC = () => {
       t.desc.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
-  const filteredFaqs = faqs.filter(
+  const filteredFaqs = liveFaqs.filter(
     (f) =>
       f.q.toLowerCase().includes(searchQuery.toLowerCase()) ||
       f.a.toLowerCase().includes(searchQuery.toLowerCase())
@@ -196,7 +210,7 @@ export const HelpView: React.FC = () => {
 
         <div className="flex flex-col gap-4">
           {filteredFaqs.map((faq) => {
-            const isOpen = openFaqs[faq.id] ?? false;
+            const isOpen = openFaqs[faq.id] ?? true;
             return (
               <div
                 key={faq.id}

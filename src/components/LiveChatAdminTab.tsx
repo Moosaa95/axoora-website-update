@@ -212,34 +212,34 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
     switch (st) {
       case 'escalated':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 animate-pulse">
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#fef7e0] text-[#b06000] border border-[#f5d08a] animate-pulse">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#b06000]" />
             Escalated
           </span>
         );
       case 'human_active':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#043e97]/20 text-[#53a8f5] border border-[#1E3A70]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#53a8f5] animate-pulse" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ebf5ff] text-[#043e97] border border-[#d6ebff]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0976da] animate-pulse" />
             Officer Live
           </span>
         );
       case 'resolved':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-            <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#e6f4ea] text-[#137333] border border-[#b7e1c4]">
+            <CheckCircle2 className="w-3 h-3 text-[#137333]" />
             Resolved
           </span>
         );
       case 'closed':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/20 text-slate-300 border border-slate-500/30">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-[#4c5866] border border-[#dde3ea]">
             Closed
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#043e97]/20 text-[#53a8f5] border border-[#1E3A70]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ebf5ff] text-[#043e97] border border-[#d6ebff]">
             AI Active
           </span>
         );
@@ -537,10 +537,10 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
 
                   {/* Resolution Notes Banner (if already resolved) */}
                   {activeSession.status === 'resolved' && (
-                    <div className="px-4 py-2.5 bg-emerald-950/40 border-b border-emerald-500/20 flex items-start gap-2 text-xs text-emerald-200">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                    <div className="px-4 py-2.5 bg-[#e6f4ea] border-b border-[#b7e1c4] flex items-start gap-2 text-xs text-[#137333]">
+                      <CheckCircle2 className="w-4 h-4 text-[#137333] shrink-0 mt-0.5" />
                       <div className="flex-1">
-                        <span className="font-bold text-white">
+                        <span className="font-bold text-[#161c22]">
                           Resolved by {activeSession.resolved_by_name || 'Staff'}:
                         </span>{' '}
                         <span>{activeSession.resolution_notes || 'Issue marked resolved.'}</span>
@@ -549,9 +549,9 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
                   )}
 
                   {/* Transcript Messages */}
-                  <div className="flex-1 overflow-y-auto p-4 space-y-3 max-h-[390px] bg-[#020F2E]">
+                  <div className="flex-1 overflow-y-auto p-4 space-y-3 max-h-[390px] bg-[#f7f9fb]">
                     {activeSession.messages.length === 0 ? (
-                      <p className="text-center text-xs text-slate-300 py-8">
+                      <p className="text-center text-xs text-[#4c5866] py-8">
                         No messages recorded in this session yet.
                       </p>
                     ) : (
@@ -563,7 +563,7 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
                           }`}
                         >
                           <div className="flex items-center gap-1.5 mb-1 px-1">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-300">
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-[#4c5866]">
                               {m.sender === 'user'
                                 ? activeSession.customer_name || 'Customer'
                                 : m.sender === 'agent'
@@ -572,19 +572,19 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
                                 ? '⚡ System'
                                 : '🤖 Axoora AI'}
                             </span>
-                            <span className="text-[10px] text-slate-300">
+                            <span className="text-[10px] text-[#6c7a89]">
                               {m.time}
                             </span>
                           </div>
                           <div
-                            className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line ${
+                            className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-line ${
                               m.sender === 'user'
-                                ? 'bg-[#071739] text-white rounded-tl-none border border-[#1E3A70]'
+                                ? 'bg-white text-[#161c22] rounded-tl-sm border border-[#dde3ea] shadow-2xs'
                                 : m.sender === 'agent'
-                                ? 'bg-[#043e97] text-white font-medium rounded-tr-none shadow-sm'
+                                ? 'bg-[#043e97] text-white font-medium rounded-tr-sm shadow-xs'
                                 : m.sender === 'system'
-                                ? 'bg-amber-500/15 border border-amber-500/30 text-amber-200 rounded-tr-none'
-                                : 'bg-[#071739] border border-[#1E3A70] text-[#F2F5F9] rounded-tr-none'
+                                ? 'bg-[#fef7e0] border border-[#f5d08a] text-[#78350f] rounded-tr-sm'
+                                : 'bg-[#ebf5ff] border border-[#d6ebff] text-[#161c22] rounded-tr-sm'
                             }`}
                           >
                             {m.text}
@@ -676,38 +676,38 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#071739] border border-[#1E3A70] flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-white border border-[#dde3ea] flex items-center justify-between shadow-2xs">
               <div>
-                <span className="text-xs text-amber-300 font-medium">Needs Attention (Escalated)</span>
-                <h4 className="text-xl font-bold text-amber-300 mt-1">{escalatedCount}</h4>
+                <span className="text-xs text-[#b06000] font-bold">Needs Attention (Escalated)</span>
+                <h4 className="text-xl font-bold text-[#b06000] mt-1">{escalatedCount}</h4>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center border border-amber-500/30">
-                <AlertCircle className="w-5 h-5 text-amber-300" />
+              <div className="w-10 h-10 rounded-xl bg-[#fef7e0] text-[#b06000] flex items-center justify-center border border-[#f5d08a]">
+                <AlertCircle className="w-5 h-5 text-[#b06000]" />
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#071739] border border-[#1E3A70] flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-white border border-[#dde3ea] flex items-center justify-between shadow-2xs">
               <div>
-                <span className="text-xs text-[#53a8f5] font-medium">Officer In Progress</span>
-                <h4 className="text-xl font-bold text-[#53a8f5] mt-1">{activeHumanCount}</h4>
+                <span className="text-xs text-[#043e97] font-bold">Officer In Progress</span>
+                <h4 className="text-xl font-bold text-[#043e97] mt-1">{activeHumanCount}</h4>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-[#043e97]/20 text-[#53a8f5] flex items-center justify-center border border-[#1E3A70]">
-                <Headphones className="w-5 h-5 text-[#53a8f5]" />
+              <div className="w-10 h-10 rounded-xl bg-[#ebf5ff] text-[#043e97] flex items-center justify-center border border-[#d6ebff]">
+                <Headphones className="w-5 h-5 text-[#043e97]" />
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-[#071739] border border-[#1E3A70] flex items-center justify-between">
+            <div className="p-4 rounded-2xl bg-white border border-[#dde3ea] flex items-center justify-between shadow-2xs">
               <div>
-                <span className="text-xs text-emerald-400 font-medium">Resolved Tickets</span>
-                <h4 className="text-xl font-bold text-emerald-400 mt-1">
+                <span className="text-xs text-[#137333] font-bold">Resolved Tickets</span>
+                <h4 className="text-xl font-bold text-[#137333] mt-1">
                   {resolvedCount}{' '}
-                  <span className="text-xs font-normal text-emerald-300/80">
+                  <span className="text-xs font-medium text-[#137333]/80">
                     ({ticketList.length ? Math.round((resolvedCount / ticketList.length) * 100) : 100}%)
                   </span>
                 </h4>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30">
-                <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+              <div className="w-10 h-10 rounded-xl bg-[#e6f4ea] text-[#137333] flex items-center justify-center border border-[#b7e1c4]">
+                <CheckCircle2 className="w-5 h-5 text-[#137333]" />
               </div>
             </div>
           </div>

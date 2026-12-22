@@ -66,13 +66,13 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
   const WELCOME_MESSAGE: Message = {
     id: 'welcome-1',
     sender: 'bot',
-    text: 'Welcome to Axoora Priority Support. I am your AI financial concierge. Ask me about ₦0-fee accounts, Apex POS, WhatsApp banking, or paste a tracking code (e.g. AX-...).',
+    text: 'Welcome to Axoora Support. Ask me about bank transfers, transfer fees, Lifestyle bookings, Bulk Payouts, Islamic Finance, or speak with a human officer.',
     time: 'Just now',
     suggestedActions: [
-      { label: 'Apex POS Terminal', action: 'quick_reply', text: 'Tell me about the Apex POS terminal', primary: true },
-      { label: 'Zero Transfer Fees', action: 'quick_reply', text: 'Are personal transfers really 0 naira?' },
-      { label: 'WhatsApp Banking', action: 'quick_reply', text: 'How does WhatsApp banking work?' },
-      { label: '👤 Talk to Human Agent', action: 'escalate_human' },
+      { label: 'Bank Transfer Fees', action: 'quick_reply', text: 'What are the bank transfer fees?', primary: true },
+      { label: 'Bulk Payouts & Islamic Finance', action: 'quick_reply', text: 'Tell me about Bulk Payouts and Islamic Finance' },
+      { label: 'Lifestyle Bookings', action: 'quick_reply', text: 'How do flight, ride, event and hotel bookings work?' },
+      { label: 'Talk to Human Agent', action: 'escalate_human' },
     ],
   };
 
@@ -463,7 +463,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
               e.stopPropagation();
               setIsDismissed(true);
             }}
-            className="ml-1 w-6 h-6 rounded-full bg-[#020F2E] border border-[#14294F] text-[#A8BBD6] hover:text-white flex items-center justify-center text-xs transition-colors cursor-pointer"
+            className="ml-1 w-6 h-6 rounded-full bg-white border border-[#dde3ea] text-[#4c5866] hover:text-[#161c22] shadow-sm flex items-center justify-center text-xs transition-colors cursor-pointer"
             title="Dismiss bubble"
           >
             ✕
@@ -478,7 +478,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
             setIsDismissed(false);
             setIsOpen(true);
           }}
-          className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#0D95FE] text-[#00284D] shadow-2xl flex items-center justify-center hover:scale-105 transition-transform cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#043e97] hover:bg-[#0976da] text-white shadow-2xl flex items-center justify-center hover:scale-105 transition-transform cursor-pointer"
           title="Open Axoora Support"
         >
           <span className="material-symbols-outlined text-[24px]">chat</span>
@@ -493,41 +493,39 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.92, y: 30 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[395px] h-[560px] rounded-3xl bg-[#0A1B3D] border-2 border-[#14294F] shadow-2xl flex flex-col overflow-hidden text-[#F2F5F9]"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 w-[calc(100vw-32px)] sm:w-[395px] h-[560px] rounded-3xl bg-white border border-[#dde3ea] shadow-[0_24px_60px_rgba(2,15,46,0.18)] flex flex-col overflow-hidden text-[#161c22] font-['DM_Sans',sans-serif]"
           >
             {/* Header */}
-            <div className="p-4 bg-[#020F2E] border-b border-[#14294F] flex items-center justify-between">
+            <div className="p-4 bg-[#043e97] text-white flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="relative">
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#0D95FE] to-[#00DF8F] text-[#00284D] font-bold text-xs flex items-center justify-center shadow-md">
+                  <div className="w-9 h-9 rounded-full bg-white text-[#043e97] font-bold text-xs flex items-center justify-center shadow-xs">
                     {isEscalated ? 'AO' : 'AI'}
                   </div>
-                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#00DF8F] border-2 border-[#020F2E] animate-pulse" />
+                  <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-[#00DF8F] border-2 border-[#043e97] animate-pulse" />
                 </div>
                 <div>
-                  <h4 className="text-sm font-bold text-white leading-tight flex items-center gap-1.5">
-                    <span>Axoora Priority Desk</span>
+                  <h4 className="text-sm font-bold text-white! leading-tight flex items-center gap-1.5">
+                    <span>Axoora Support</span>
                     {isEscalated && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-red-500/20 text-red-400 border border-red-500/30">
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/20 text-white">
                         {ticketCode}
                       </span>
                     )}
                   </h4>
-                  <p className="text-[11px] text-[#00DF8F] font-mono leading-tight">
-                    {isEscalated ? 'Live Agent Assigned · Maitama Hub' : 'AI Concierge · Always Online'}
+                  <p className="text-[11px] text-[#d6ebff] font-medium leading-tight mt-0.5">
+                    {isEscalated ? 'Live Agent Assigned · Abuja Desk' : 'AI Assistant · Online'}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2">
-                {/* Talk to Human Agent Header Shortcut */}
+              <div className="flex items-center gap-1.5">
                 {!isEscalated && (
                   <button
                     onClick={() => setShowEscalationModal(true)}
-                    className="px-2 py-1 rounded-full bg-[#14294F] hover:bg-[#0D95FE] text-[#A8BBD6] hover:text-[#00284D] text-[11px] font-semibold flex items-center gap-1 transition-all cursor-pointer border border-[#1E3A6B]"
+                    className="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer"
                     title="Speak with a live human support officer"
                   >
-                    <span>👤</span>
                     <span>Human</span>
                   </button>
                 )}
@@ -535,7 +533,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                 {messages.length > 1 && (
                   <button
                     onClick={handleResetChat}
-                    className="w-8 h-8 rounded-full bg-[#14294F] hover:bg-[#1E3A6B] text-[#A8BBD6] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
                     title="Start new conversation"
                   >
                     <span className="material-symbols-outlined text-[16px]">refresh</span>
@@ -544,7 +542,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
 
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="w-8 h-8 rounded-full bg-[#14294F] hover:bg-[#1E3A6B] text-[#A8BBD6] hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
                   title="Close chat"
                 >
                   <span className="material-symbols-outlined text-[18px]">close</span>
@@ -552,22 +550,22 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
               </div>
             </div>
 
-            {/* Notification alert banner */}
-            <div className="px-4 py-1.5 bg-[#020F2E]/80 border-b border-[#14294F] flex items-center justify-between text-[11px] text-[#A8BBD6]">
-              <span>Licensed by CBN · NDIC Insured</span>
+            {/* Sub-header banner */}
+            <div className="px-4 py-2 bg-[#ebf5ff] border-b border-[#dde3ea] flex items-center justify-between text-[11px] text-[#043e97] font-medium">
+              <span>CBN-Licensed Partner · NDIC Insured</span>
               <a
                 href={COMPANY_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#00DF8F] hover:underline font-semibold flex items-center gap-1"
+                className="text-[#0976da] hover:underline font-bold flex items-center gap-1"
               >
-                <span>WhatsApp Desk</span>
+                <span>WhatsApp</span>
                 <span className="material-symbols-outlined text-[13px]">open_in_new</span>
               </a>
             </div>
 
             {/* Messages Body */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3.5 text-xs">
+            <div className="flex-1 overflow-y-auto p-4 space-y-3.5 text-[13px] bg-[#f7f9fb]">
               {messages.map((m) => (
                 <div
                   key={m.id}
@@ -576,29 +574,29 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                   }`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 shadow-sm leading-relaxed ${
+                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 shadow-2xs leading-relaxed ${
                       m.sender === 'user'
-                        ? 'bg-[#0D95FE] text-[#00284D] font-medium rounded-br-none'
+                        ? 'bg-[#043e97] text-white font-medium rounded-br-sm'
                         : m.sender === 'system'
-                        ? 'bg-[#020F2E] border border-amber-500/40 text-amber-200 rounded-bl-none'
+                        ? 'bg-[#fef7e0] border border-[#f5d08a] text-[#78350f] rounded-bl-sm'
                         : m.sender === 'agent'
-                        ? 'bg-[#00DF8F]/20 border border-[#00DF8F]/40 text-[#F2F5F9] rounded-bl-none'
-                        : 'bg-[#020F2E] border border-[#14294F] text-[#F2F5F9] rounded-bl-none'
+                        ? 'bg-[#e6f4ea] border border-[#b7e1c4] text-[#161c22] rounded-bl-sm'
+                        : 'bg-white border border-[#dde3ea] text-[#161c22] rounded-bl-sm'
                     }`}
                   >
                     {m.text}
 
                     {/* Suggested Action Buttons within message */}
                     {m.suggestedActions && m.suggestedActions.length > 0 && (
-                      <div className="mt-2.5 pt-2 border-t border-white/10 flex flex-col gap-1.5">
+                      <div className="mt-2.5 pt-2.5 border-t border-[#edf1f7] flex flex-col gap-1.5">
                         {m.suggestedActions.map((act, idx) => (
                           <button
                             key={idx}
                             onClick={() => handleActionClick(act)}
-                            className={`text-left px-2.5 py-1.5 rounded-lg text-[11px] font-semibold transition-all cursor-pointer flex items-center justify-between ${
+                            className={`text-left px-3 py-2 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer flex items-center justify-between ${
                               act.primary
-                                ? 'bg-[#00DF8F] text-[#003825] hover:bg-emerald-300 shadow-sm'
-                                : 'bg-[#14294F]/80 hover:bg-[#1E3A6B] text-[#A8BBD6] hover:text-white border border-[#1E3A6B]'
+                                ? 'bg-[#043e97] text-white hover:bg-[#0976da]'
+                                : 'bg-[#f7f9fb] hover:bg-[#ebf5ff] text-[#161c22] hover:text-[#043e97] border border-[#dde3ea]'
                             }`}
                           >
                             <span>{act.label}</span>
@@ -608,7 +606,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                       </div>
                     )}
                   </div>
-                  <span className="text-[10px] text-[#7B9CD2] mt-0.5 px-1 font-mono">
+                  <span className="text-[10px] text-[#6c7a89] mt-1 px-1 font-medium">
                     {m.time}
                   </span>
                 </div>
@@ -617,12 +615,12 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
               {/* Typing indicator */}
               {isTyping && (
                 <div className="flex flex-col items-start">
-                  <div className="rounded-2xl px-3.5 py-2 bg-[#020F2E] border border-[#14294F] text-[#A8BBD6] rounded-bl-none flex items-center gap-1.5 shadow-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#00DF8F] animate-bounce" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#00DF8F] animate-bounce [animation-delay:0.2s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#00DF8F] animate-bounce [animation-delay:0.4s]" />
-                    <span className="text-[10px] text-[#7B9CD2] ml-1">
-                      {isEscalated ? 'Human officer is typing...' : 'Axoora AI is analyzing...'}
+                  <div className="rounded-2xl px-3.5 py-2.5 bg-white border border-[#dde3ea] text-[#4c5866] rounded-bl-sm flex items-center gap-1.5 shadow-2xs">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0976da] animate-bounce" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0976da] animate-bounce [animation-delay:0.2s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0976da] animate-bounce [animation-delay:0.4s]" />
+                    <span className="text-[11px] text-[#4c5866] ml-1 font-medium">
+                      {isEscalated ? 'Support officer is typing...' : 'Axoora AI is replying...'}
                     </span>
                   </div>
                 </div>
@@ -633,22 +631,21 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  className="p-3.5 rounded-2xl bg-[#020F2E] border-2 border-[#0D95FE] shadow-xl flex flex-col gap-2.5 mt-2"
+                  className="p-4 rounded-2xl bg-white border-2 border-[#043e97] shadow-md flex flex-col gap-2.5 mt-2"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-white">
-                      <span>👤</span>
+                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#161c22]">
                       <span>Connect with Human Agent</span>
                     </div>
                     <button
                       onClick={() => setShowEscalationModal(false)}
-                      className="text-xs text-[#A8BBD6] hover:text-white"
+                      className="text-xs text-[#4c5866] hover:text-[#161c22] cursor-pointer font-bold"
                     >
                       ✕
                     </button>
                   </div>
-                  <p className="text-[11px] text-[#A8BBD6] leading-tight">
-                    An officer from our Maitama desk will be dispatched immediately.
+                  <p className="text-[11.5px] text-[#4c5866] leading-snug">
+                    Enter your details and an officer from our Abuja desk will join this chat immediately.
                   </p>
 
                   <form onSubmit={submitHumanEscalation} className="space-y-2">
@@ -658,7 +655,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                       value={escalateName}
                       onChange={(e) => setEscalateName(e.target.value)}
                       required
-                      className="w-full bg-[#0A1B3D] border border-[#14294F] focus:border-[#0D95FE] text-white text-xs px-2.5 py-1.5 rounded-lg outline-none placeholder-[#7B9CD2]"
+                      className="w-full bg-[#f7f9fb] border border-[#cbd5e1] focus:border-[#0976da] text-[#161c22] text-xs px-3 py-2 rounded-xl outline-none placeholder-[#8492a6]"
                     />
                     <input
                       type="tel"
@@ -666,23 +663,23 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                       value={escalatePhone}
                       onChange={(e) => setEscalatePhone(e.target.value)}
                       required
-                      className="w-full bg-[#0A1B3D] border border-[#14294F] focus:border-[#0D95FE] text-white text-xs px-2.5 py-1.5 rounded-lg outline-none placeholder-[#7B9CD2]"
+                      className="w-full bg-[#f7f9fb] border border-[#cbd5e1] focus:border-[#0976da] text-[#161c22] text-xs px-3 py-2 rounded-xl outline-none placeholder-[#8492a6]"
                     />
                     <button
                       type="submit"
                       disabled={isSubmittingEscalation}
-                      className="w-full py-2 rounded-lg bg-[#0D95FE] hover:bg-[#00DF8F] text-[#00284D] hover:text-[#003825] font-bold text-xs transition-colors cursor-pointer"
+                      className="w-full py-2.5 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs transition-colors cursor-pointer"
                     >
-                      {isSubmittingEscalation ? 'Dispatching Officer...' : 'Dispatch Live Human Officer'}
+                      {isSubmittingEscalation ? 'Connecting Officer...' : 'Connect Live Officer'}
                     </button>
                   </form>
 
-                  <div className="pt-1.5 border-t border-[#14294F] text-center">
+                  <div className="pt-1.5 border-t border-[#edf1f7] text-center">
                     <a
                       href={`https://wa.me/2349110002966?text=Hello%20Axoora%20Desk!%20I%20want%20to%20speak%20with%20a%20human%20agent.%20Ticket%20%23${ticketCode}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[11px] text-[#00DF8F] hover:underline font-semibold flex items-center justify-center gap-1"
+                      className="text-[11px] text-[#0976da] hover:underline font-bold flex items-center justify-center gap-1"
                     >
                       <span>Or Open WhatsApp Directly</span>
                       <span className="material-symbols-outlined text-[13px]">open_in_new</span>
@@ -692,13 +689,13 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
               )}
 
               {/* Quick Action Chips */}
-              <div className="pt-2 flex flex-wrap gap-1.5">
+              <div className="pt-1 flex flex-wrap gap-1.5">
                 {[
-                  'Open Business Account',
-                  'Apex POS Terminal',
-                  '👤 Talk to Human',
-                  'WhatsApp Banking',
-                  'Save & Earn Halal',
+                  'Transfer Fees',
+                  'Bulk Payouts',
+                  'Islamic Finance',
+                  'Lifestyle Bookings',
+                  'Talk to Human',
                 ].map((chip) => (
                   <button
                     key={chip}
@@ -709,28 +706,28 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                         handleSend(chip);
                       }
                     }}
-                    className="px-2.5 py-1 rounded-full bg-[#14294F]/80 hover:bg-[#0D95FE] text-[#A8BBD6] hover:text-[#00284D] border border-[#14294F] text-[11px] transition-all cursor-pointer font-medium"
+                    className="px-3 py-1.5 rounded-full bg-white hover:bg-[#ebf5ff] text-[#161c22] hover:text-[#043e97] border border-[#dde3ea] text-[11px] transition-all cursor-pointer font-semibold shadow-2xs"
                   >
                     {chip}
                   </button>
                 ))}
               </div>
 
-              {/* Support Rating Card (only shown after user has sent at least 1 message) */}
+              {/* Support Rating Card */}
               {messages.length > 1 && (
-                <div className="p-3 rounded-2xl bg-[#020F2E]/90 border border-[#14294F] flex flex-col gap-2 mt-2">
-                  <span className="text-[11px] text-[#A8BBD6]">
+                <div className="p-3 rounded-2xl bg-white border border-[#dde3ea] flex flex-col gap-2 mt-2">
+                  <span className="text-[11.5px] text-[#4c5866] font-medium">
                     {rated
-                      ? 'Thank you for your feedback! Our Maitama quality team reviews every session.'
-                      : 'How is your experience with Axoora Priority Support today?'}
+                      ? 'Thank you for your feedback! Our support team reviews every session.'
+                      : 'How is your experience with Axoora Support today?'}
                   </span>
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setRated('good')}
-                      className={`flex-1 py-1.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                      className={`flex-1 py-1.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                         rated === 'good'
-                          ? 'bg-[#00DF8F] text-[#003825] border-[#00DF8F]'
-                          : 'bg-[#0A1B3D] border-[#14294F] text-[#A8BBD6] hover:text-white'
+                          ? 'bg-[#e6f4ea] text-[#137333] border-[#b7e1c4]'
+                          : 'bg-[#f7f9fb] border-[#dde3ea] text-[#161c22] hover:bg-[#ebf5ff]'
                       }`}
                     >
                       <span>👍</span>
@@ -741,10 +738,10 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                         setRated('bad');
                         if (!isEscalated) setShowEscalationModal(true);
                       }}
-                      className={`flex-1 py-1.5 rounded-xl border text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
+                      className={`flex-1 py-1.5 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer ${
                         rated === 'bad'
-                          ? 'bg-red-500 text-white border-red-500'
-                          : 'bg-[#0A1B3D] border-[#14294F] text-[#A8BBD6] hover:text-white'
+                          ? 'bg-[#fde8e8] text-[#bd2735] border-[#f5b7b7]'
+                          : 'bg-[#f7f9fb] border-[#dde3ea] text-[#161c22] hover:bg-[#ebf5ff]'
                       }`}
                     >
                       <span>👎</span>
@@ -757,37 +754,37 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Inactivity Warning Banner (shown when customer hasn't replied to human agent) */}
+            {/* Inactivity Warning Banner */}
             <AnimatePresence>
               {inactivityWarning && !isDisconnected && (
                 <motion.div
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 10 }}
-                  className="mx-3 my-2 p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-200 flex flex-col gap-2 shadow-lg"
+                  className="mx-3 my-2 p-3 rounded-xl bg-[#fef7e0] border border-[#f5d08a] text-[#78350f] flex flex-col gap-2 shadow-sm"
                 >
                   <div className="flex items-center justify-between text-xs font-bold">
-                    <span className="flex items-center gap-1.5 text-amber-300">
+                    <span className="flex items-center gap-1.5 text-[#b06000]">
                       <span className="material-symbols-outlined text-[16px] animate-pulse">timer</span>
                       <span>Inactivity Warning</span>
                     </span>
-                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-500/30 font-black">
-                      Disconnecting in {countdownSeconds}s
+                    <span className="font-mono text-xs px-2 py-0.5 rounded bg-white text-[#b06000] border border-[#f5d08a] font-bold">
+                      {countdownSeconds}s
                     </span>
                   </div>
-                  <p className="text-[11px] text-amber-100/90 leading-tight">
+                  <p className="text-[11px] text-[#78350f] leading-tight">
                     Our support officer is waiting for your reply. Are you still with us?
                   </p>
                   <div className="flex items-center gap-2 pt-0.5">
                     <button
                       onClick={() => handleSend("Yes, I am still here!")}
-                      className="px-3 py-1.5 rounded-lg bg-[#00DF8F] text-[#003825] font-bold text-xs hover:bg-emerald-300 transition-colors cursor-pointer flex items-center gap-1 shadow-sm"
+                      className="px-3 py-1.5 rounded-lg bg-[#043e97] text-white font-bold text-xs hover:bg-[#0976da] transition-colors cursor-pointer"
                     >
-                      <span>✅ I&apos;m Still Here</span>
+                      I&apos;m Still Here
                     </button>
                     <button
                       onClick={resetInactivityTimer}
-                      className="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white transition-colors cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-lg bg-white border border-[#f5d08a] text-xs text-[#78350f] font-semibold cursor-pointer"
                     >
                       Dismiss
                     </button>
@@ -798,15 +795,15 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
 
             {/* Input Bar or Disconnect State */}
             {isDisconnected ? (
-              <div className="p-3.5 bg-[#020F2E] border-t border-[#14294F] flex flex-col gap-2.5">
-                <div className="flex items-center gap-2 text-xs text-amber-300 font-semibold">
-                  <span className="material-symbols-outlined text-[18px] text-amber-400">schedule</span>
-                  <span>Chat disconnected due to customer inactivity.</span>
+              <div className="p-3.5 bg-white border-t border-[#dde3ea] flex flex-col gap-2.5">
+                <div className="flex items-center gap-2 text-xs text-[#b06000] font-semibold">
+                  <span className="material-symbols-outlined text-[18px]">schedule</span>
+                  <span>Chat disconnected due to inactivity.</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     onClick={handleResetChat}
-                    className="flex-1 py-2 rounded-xl bg-[#0D95FE] hover:bg-[#00DF8F] text-[#00284D] hover:text-[#003825] font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
+                    className="flex-1 py-2.5 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[16px]">refresh</span>
                     <span>Start New Chat</span>
@@ -815,7 +812,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                     href={`https://wa.me/2349110002966?text=Hello%20Axoora%20Desk!%20I%20am%20following%20up%20on%20my%20chat%20session%20(Ticket%20%23${ticketCode})`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="py-2 px-3 rounded-xl bg-[#00DF8F]/15 hover:bg-[#00DF8F]/30 text-[#00DF8F] border border-[#00DF8F]/30 font-bold text-xs transition-colors flex items-center gap-1"
+                    className="py-2.5 px-3.5 rounded-xl bg-[#e6f4ea] hover:bg-[#d1edd9] text-[#137333] font-bold text-xs transition-colors flex items-center gap-1"
                   >
                     <span>WhatsApp</span>
                     <span className="material-symbols-outlined text-[14px]">open_in_new</span>
@@ -823,7 +820,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                 </div>
               </div>
             ) : (
-              <div className="p-3 bg-[#020F2E] border-t border-[#14294F] flex items-center gap-2">
+              <div className="p-3 bg-white border-t border-[#dde3ea] flex items-center gap-2">
                 <input
                   type="text"
                   value={inputValue}
@@ -832,12 +829,13 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                     if (inactivityWarning) resetInactivityTimer();
                   }}
                   onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                  placeholder={isEscalated ? "Type message for human officer..." : "Ask questions or type 'talk to human'..."}
-                  className="flex-1 bg-[#0A1B3D] border border-[#14294F] focus:border-[#0D95FE] text-white text-xs px-3.5 py-2.5 rounded-xl outline-none placeholder-[#7B9CD2]"
+                  placeholder={isEscalated ? "Type message for human officer..." : "Ask a question or type 'talk to human'..."}
+                  className="flex-1 bg-[#f7f9fb] border border-[#cbd5e1] focus:border-[#0976da] text-[#161c22] text-[13px] px-3.5 py-2.5 rounded-xl outline-none placeholder-[#6c7a89]"
                 />
                 <button
                   onClick={() => handleSend()}
-                  className="w-10 h-10 rounded-xl bg-[#0D95FE] text-[#00284D] hover:bg-[#00DF8F] hover:text-[#003825] flex items-center justify-center font-bold transition-all cursor-pointer shrink-0"
+                  className="w-10 h-10 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white flex items-center justify-center font-bold transition-all cursor-pointer shrink-0 shadow-xs"
+                  aria-label="Send message"
                 >
                   <span className="material-symbols-outlined text-[18px]">send</span>
                 </button>

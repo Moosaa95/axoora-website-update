@@ -27,12 +27,15 @@ interface FaqManagementTabProps {
 
 const FAQ_CATEGORIES = [
   'All',
-  'General',
-  'Business & Payouts',
-  'Personal & Cards',
+  'Sending Money',
+  'Account & Limits',
+  'Fees & Transfers',
+  'Cards',
   'Savings & Ajo',
-  'Security & Compliance',
-  'POS & Terminals',
+  'Business & Payouts',
+  'Islamic Finance',
+  'Lifestyle',
+  'Security',
 ];
 
 export const FaqManagementTab: React.FC<FaqManagementTabProps> = ({
