@@ -2,60 +2,95 @@
 
 import React, { useState, useEffect } from 'react';
 import { COMPANY_INFO } from '../data/mockData';
+import { useTheme } from '../context/ThemeContext';
+import { TermsOfServiceContent } from './legal/TermsOfServiceContent';
+import { PrivacyPolicyContent } from './legal/PrivacyPolicyContent';
 
-type LegalTab = 'contact' | 'ndpr' | 'lender' | 'terms' | 'privacy' | 'complaints' | 'cookies';
+export type LegalTab =
+  | 'terms'
+  | 'privacy'
+  | 'ndpr'
+  | 'lender'
+  | 'contact'
+  | 'complaints'
+  | 'cookies';
 
-export const LegalContactView: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<LegalTab>('contact');
+interface LegalContactViewProps {
+  initialTab?: LegalTab;
+}
+
+export const LegalContactView: React.FC<LegalContactViewProps> = ({
+  initialTab = 'terms',
+}) => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+  const [activeTab, setActiveTab] = useState<LegalTab>(initialTab);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const params = new URLSearchParams(window.location.search);
     const tab = params.get('tab') as LegalTab | null;
-    const valid: LegalTab[] = ['contact', 'ndpr', 'lender', 'terms', 'privacy', 'complaints', 'cookies'];
+    const valid: LegalTab[] = [
+      'terms',
+      'privacy',
+      'ndpr',
+      'lender',
+      'contact',
+      'complaints',
+      'cookies',
+    ];
     if (tab && valid.includes(tab)) {
       setActiveTab(tab);
     }
   }, []);
 
-  return (
-    <div className="w-full bg-[#020F2E] text-[#F2F5F9] font-sans selection:bg-[#0D95FE]/30 selection:text-[#F2F5F9]">
-      {/* Header */}
-      <section className="relative px-4 sm:px-8 pt-16 pb-16 border-b border-[#14294F] bg-[#020F2E]">
-        <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-5">
-          <div className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-[#0A1B3D] border border-[#14294F]">
-            <span className="h-2 w-2 rounded-full bg-[#0D95FE]"></span>
-            <span className="font-mono text-xs text-[#0D95FE] uppercase tracking-wider font-semibold">
-              GOVERNANCE &amp; OFFICES
-            </span>
-          </div>
+  const switchTab = (tab: LegalTab) => {
+    setActiveTab(tab);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#F2F5F9]">
-            Legal, Governance &amp; Contact
+  return (
+    <div
+      className={`w-full min-h-screen font-['DM_Sans',sans-serif] transition-colors duration-200 ${
+        isLight ? 'bg-[#f7f9fb] text-[#161c22]' : 'bg-[#020F2E] text-[#F2F5F9]'
+      }`}
+    >
+      {/* Hero Banner */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-2 pb-8">
+        <div className="bg-[#043e97] rounded-[28px] overflow-hidden py-14 sm:py-16 px-6 sm:px-12 text-white shadow-[0_20px_50px_rgba(2,15,46,0.1)] flex flex-col items-center text-center gap-4">
+          <span className="text-[13px] font-bold text-[#d6ebff] uppercase tracking-wider">
+            Legal, Governance &amp; Compliance
+          </span>
+
+          <h1 className="text-[38px] sm:text-[52px] lg:text-[60px] font-bold leading-[1.04] tracking-[-0.03em] text-white!">
+            Legal &amp; Regulatory Centre
           </h1>
 
-          <p className="text-sm sm:text-base text-[#A8BBD6] max-w-xl">
-            AXOORA Financial Technologies Limited. Regulated financial institution in the Federal Republic of Nigeria.
+          <p className="text-[16px] sm:text-[18px] text-[#d6ebff] max-w-2xl leading-relaxed">
+            Axoora Financial Technologies Limited — banking services provided in partnership with CBN-licensed, NDIC-insured Rubies Microfinance Bank Limited.
           </p>
 
-          {/* Tab switcher */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
+          {/* Tab Switcher */}
+          <div className="flex flex-wrap items-center justify-center gap-2 pt-3">
             {[
-              { id: 'contact', label: 'Office & Contact' },
+              { id: 'terms', label: 'Terms of Service' },
+              { id: 'privacy', label: 'Privacy Policy' },
               { id: 'ndpr', label: 'NDPR License' },
               { id: 'lender', label: 'Lender License' },
-              { id: 'terms', label: 'Terms & Conditions' },
-              { id: 'privacy', label: 'Privacy Policy' },
+              { id: 'contact', label: 'Office & Contact' },
               { id: 'complaints', label: 'How to Complain' },
               { id: 'cookies', label: 'Cookie Policy' },
             ].map((tab) => (
               <button
                 key={tab.id}
-                onClick={() => setActiveTab(tab.id as LegalTab)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                type="button"
+                onClick={() => switchTab(tab.id as LegalTab)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-[#0D95FE] text-[#00325b] font-bold'
-                    : 'bg-[#0A1B3D] text-[#A8BBD6] hover:text-[#F2F5F9] border border-[#14294F]'
+                    ? 'bg-white text-[#043e97] shadow-sm'
+                    : 'bg-white/15 text-white hover:bg-white/25'
                 }`}
               >
                 {tab.label}
@@ -65,125 +100,189 @@ export const LegalContactView: React.FC = () => {
         </div>
       </section>
 
-      {/* Content */}
-      <section className="px-4 sm:px-8 py-16 max-w-4xl mx-auto">
-        {/* Contact Tab */}
-        {activeTab === 'contact' && (
-          <div className="flex flex-col gap-8">
-            <div className="p-8 rounded-3xl bg-[#0A1B3D] border-2 border-[#14294F] flex flex-col gap-6">
-              <h2 className="text-2xl font-bold text-[#F2F5F9]">Contact Us</h2>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-xs font-mono text-[#00DF8F] uppercase">Physical Headquarters</span>
-                  <span className="font-semibold text-[#F2F5F9]">{COMPANY_INFO.name}</span>
-                  <span className="text-[#A8BBD6]">{COMPANY_INFO.office}</span>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-xs font-mono text-[#0D95FE] uppercase">Official WhatsApp</span>
-                  <span className="font-semibold text-[#F2F5F9]">{COMPANY_INFO.whatsappNumber}</span>
-                  <span className="text-[#A8BBD6]">Bank with Axoora AI or chat with human agents</span>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-xs font-mono text-[#A8BBD6] uppercase">Customer Support</span>
-                  <a href={`mailto:${COMPANY_INFO.supportEmail}`} className="text-[#0D95FE] underline">
-                    {COMPANY_INFO.supportEmail}
-                  </a>
-                  <span className="text-xs text-[#A8BBD6]">Assistance, account queries, and dispute logging</span>
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-xs font-mono text-[#A8BBD6] uppercase">Press &amp; Media</span>
-                  <a href={`mailto:${COMPANY_INFO.pressEmail}`} className="text-[#0D95FE] underline">
-                    {COMPANY_INFO.pressEmail}
-                  </a>
-                  <span className="text-xs text-[#A8BBD6]">Editorial inquiries, brand marks, and press releases</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="p-6 rounded-3xl bg-[#020F2E] border border-[#14294F] text-xs text-[#A8BBD6] leading-relaxed">
-              <strong>Regulatory Status:</strong> AXOORA Financial Technologies Limited is licensed by the Central Bank of Nigeria (CBN). Eligible customer deposit balances are insured by the Nigeria Deposit Insurance Corporation (NDIC).
-            </div>
-          </div>
+      {/* Main Content */}
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-2 pb-20">
+        {activeTab === 'terms' && (
+          <TermsOfServiceContent onSwitchToPrivacy={() => switchTab('privacy')} />
         )}
 
-        {/* Complaints Tab */}
-        {activeTab === 'complaints' && (
-          <div className="p-8 rounded-3xl bg-[#0A1B3D] border-2 border-[#14294F] flex flex-col gap-6 text-sm text-[#A8BBD6] leading-relaxed">
-            <h2 className="text-2xl font-bold text-[#F2F5F9]">How to Complain</h2>
-            <p>
-              At Axoora, your problem has a name on our side. We do not pass you around between departments. If you experience an issue with a transfer, a card authorization, Save and Earn, or a POS terminal, we have a clear, enforceable complaints procedure:
-            </p>
-
-            <div className="flex flex-col gap-4">
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">Step 1: Direct Support Notice</span>
-                <p>
-                  Contact our WhatsApp banking desk or email <a href={`mailto:${COMPANY_INFO.supportEmail}`} className="text-[#0D95FE] underline">{COMPANY_INFO.supportEmail}</a> with your transaction reference. You will receive an immediate ticket acknowledgement with the name of the officer assigned.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">Step 2: Investigation &amp; Resolution</span>
-                <p>
-                  POS terminal disputes and failed interbank transfers (NIP) are investigated in coordination with NIBSS and settlement partners. Resolution timeline: within 24 to 48 business hours.
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">Step 3: Regulatory Escalation</span>
-                <p>
-                  If you are unsatisfied with our resolution, you hold the legal right to escalate the matter to the Consumer Protection Department of the Central Bank of Nigeria (CBN).
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Privacy Tab */}
         {activeTab === 'privacy' && (
-          <div className="p-8 rounded-3xl bg-[#0A1B3D] border-2 border-[#14294F] flex flex-col gap-6 text-sm text-[#A8BBD6] leading-relaxed">
-            <h2 className="text-2xl font-bold text-[#F2F5F9]">Privacy Policy</h2>
-            <p>
-              AXOORA Financial Technologies Limited respects your personal and commercial privacy. We operate in strict compliance with the Nigeria Data Protection Act (NDPA) and hold a valid Data Protection Certificate.
-            </p>
-            <p>
-              We collect information you provide (such as your name, phone number, and transaction instructions) solely to deliver regulated banking, verify authorization, and prevent money laundering. We never sell your data to advertisers or third-party marketers.
-            </p>
-            <p>
-              All WhatsApp banking interactions are encrypted in transit via Transport Layer Security (TLS 1.3) and protected by end-to-end authentication protocols.
-            </p>
-          </div>
+          <PrivacyPolicyContent onSwitchToTerms={() => switchTab('terms')} />
         )}
 
-        {/* NDPR License Tab */}
         {activeTab === 'ndpr' && (
-          <div className="p-8 rounded-3xl bg-[#0A1B3D] border-2 border-[#14294F] flex flex-col gap-6 text-sm text-[#A8BBD6] leading-relaxed">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-2xl font-bold text-[#F2F5F9]">NDPR Data Protection License</h2>
-              <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-                NDPC / NDPR Certified
+          <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-6 sm:p-10 shadow-xs flex flex-col gap-6 text-[15px] text-[#4c5866] dark:text-slate-300 leading-relaxed">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#edf1f7] dark:border-slate-800">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block">
+                  Data Protection Compliance
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white mt-1">
+                  NDPR Data Protection License
+                </h2>
+              </div>
+              <span className="px-3.5 py-1.5 rounded-full bg-[#e6f4ea] text-[#137333] text-xs font-bold">
+                NDPC / NDPA 2023 Compliant
               </span>
             </div>
+
             <p>
-              AXOORA Financial Technologies Limited is audited and certified in compliance with the <strong>Nigeria Data Protection Act (NDPA)</strong> and the <strong>Nigeria Data Protection Regulation (NDPR)</strong> administered by the Nigeria Data Protection Commission (NDPC).
+              Axoora Financial Technologies Limited operates in strict compliance with the{' '}
+              <strong className="text-[#161c22] dark:text-white">Nigeria Data Protection Act 2023 (NDPA)</strong> and the{' '}
+              <strong className="text-[#161c22] dark:text-white">Nigeria Data Protection Regulation (NDPR)</strong> administered by the Nigeria Data Protection Commission (NDPC).
             </p>
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">Data Security &amp; Encryption</span>
-                <p className="text-xs">
-                  All customer identity records (BVN, NIN, KYC documents, and biometric hashes) are encrypted at rest (AES-256) and in transit (TLS 1.3), with strict role-based access control.
+              <div className="p-5 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#dde3ea] dark:border-slate-700">
+                <span className="font-bold text-[#161c22] dark:text-white block mb-1.5">
+                  Bank-Grade Security &amp; Encryption
+                </span>
+                <p className="text-sm">
+                  All customer identity records (BVN, NIN, KYC documents) are protected with TLS/SSL in transit and AES-256 encryption at rest, governed by strict role-based access controls and multi-factor authentication.
                 </p>
               </div>
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">Data Protection Officer (DPO)</span>
-                <p className="text-xs">
-                  For data subject access requests, erasure requests, or NDPR compliance inquiries, contact our DPO at{' '}
-                  <a href={`mailto:${COMPANY_INFO.supportEmail}`} className="text-[#0D95FE] underline">
-                    {COMPANY_INFO.supportEmail}
+              <div className="p-5 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#dde3ea] dark:border-slate-700">
+                <span className="font-bold text-[#161c22] dark:text-white block mb-1.5">
+                  Data Protection Officer (DPO)
+                </span>
+                <p className="text-sm">
+                  To exercise any data subject right under the NDPA, contact our designated DPO at{' '}
+                  <a href="mailto:support@axoora.ai" className="text-[#0976da] underline">
+                    support@axoora.ai
+                  </a>{' '}
+                  or call <strong className="text-[#161c22] dark:text-white">+2348138076729</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'lender' && (
+          <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-6 sm:p-10 shadow-xs flex flex-col gap-6 text-[15px] text-[#4c5866] dark:text-slate-300 leading-relaxed">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#edf1f7] dark:border-slate-800">
+              <div>
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block">
+                  Regulated Banking &amp; Financing
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white mt-1">
+                  Authorized Lender &amp; MFB Partnership License
+                </h2>
+              </div>
+              <span className="px-3.5 py-1.5 rounded-full bg-[#ebf5ff] text-[#043e97] text-xs font-bold">
+                Rubies MFB · CBN Licensed
+              </span>
+            </div>
+
+            <p>
+              Axoora Financial Technologies Limited delivers deposit-taking, microlending, and regulated banking services through a strategic partnership with{' '}
+              <strong className="text-[#161c22] dark:text-white">Rubies Microfinance Bank Limited</strong>, a Microfinance Bank duly licensed by the Central Bank of Nigeria (CBN) under BOFIA and insured by the Nigeria Deposit Insurance Corporation (NDIC up to ₦200,000 per depositor).
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="p-5 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#dde3ea] dark:border-slate-700">
+                <span className="font-bold text-[#161c22] dark:text-white block mb-1.5">
+                  Transparent Lending &amp; Cooling-Off Period
+                </span>
+                <p className="text-sm">
+                  All loan terms—including principal, APR, repayment schedule, and fees—are disclosed before acceptance. Customers receive a mandatory 3-working-day cooling-off period in accordance with Section 4.3.6 of the CBN Consumer Protection Regulations.
+                </p>
+              </div>
+              <div className="p-5 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#dde3ea] dark:border-slate-700">
+                <span className="font-bold text-[#161c22] dark:text-white block mb-1.5">
+                  Non-Interest Islamic Finance (Murabaha)
+                </span>
+                <p className="text-sm">
+                  Business trade and inventory financing is available on transparent Cost-Plus Murabaha terms with fixed markups agreed upfront and strictly zero compounding interest.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'contact' && (
+          <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-6 sm:p-10 shadow-xs flex flex-col gap-6 text-[15px] text-[#4c5866] dark:text-slate-300">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white pb-4 border-b border-[#edf1f7] dark:border-slate-800">
+              Office &amp; Contact Information
+            </h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0976da]">
+                  Physical Headquarters
+                </span>
+                <span className="font-bold text-[#161c22] dark:text-white">
+                  Axoora Financial Technologies Limited
+                </span>
+                <span>Suite 08 Block C, Cappador Mall, 85 Aguiyi Ironsi Street Maitama, Abuja</span>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0976da]">
+                  Telephone &amp; Support Desk
+                </span>
+                <span className="font-bold text-[#161c22] dark:text-white">+2348138076729</span>
+                <span>In-app support, WhatsApp banking &amp; complaints desk</span>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0976da]">
+                  Customer Support &amp; DPO
+                </span>
+                <a href="mailto:support@axoora.ai" className="text-[#0976da] font-semibold underline">
+                  support@axoora.ai
+                </a>
+                <span>Account inquiries, NDPA rights requests &amp; dispute resolution</span>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#0976da]">
+                  Press &amp; Media
+                </span>
+                <a
+                  href={`mailto:${COMPANY_INFO.pressEmail}`}
+                  className="text-[#0976da] font-semibold underline"
+                >
+                  {COMPANY_INFO.pressEmail}
+                </a>
+                <span>Editorial inquiries, brand marks, and press releases</span>
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#dde3ea] dark:border-slate-700 text-xs leading-relaxed">
+              <strong className="text-[#161c22] dark:text-white">Regulatory Status:</strong> Axoora Financial Technologies Limited delivers banking services in partnership with Rubies Microfinance Bank Limited, licensed by the Central Bank of Nigeria (CBN). Eligible customer deposits are insured by the NDIC up to ₦200,000 per depositor.
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'complaints' && (
+          <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-6 sm:p-10 shadow-xs flex flex-col gap-6 text-[15px] text-[#4c5866] dark:text-slate-300 leading-relaxed">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white pb-4 border-b border-[#edf1f7] dark:border-slate-800">
+              Complaints &amp; Dispute Resolution
+            </h2>
+            <p>
+              We are committed to resolving complaints promptly and fairly. Submit any complaint via the in-app support feature, email{' '}
+              <a href="mailto:support@axoora.ai" className="text-[#0976da] underline">
+                support@axoora.ai
+              </a>
+              , or telephone <strong className="text-[#161c22] dark:text-white">+2348138076729</strong>.
+            </p>
+            <div className="flex flex-col gap-4">
+              <div className="p-4 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#dde3ea] dark:border-slate-700">
+                <span className="font-bold text-[#161c22] dark:text-white block mb-1">
+                  1. Acknowledgement within 24 Hours
+                </span>
+                <p className="text-sm">
+                  Every complaint receives a unique tracking number, complaints desk contact details, expected resolution timeline, and escalation options within 24 hours.
+                </p>
+              </div>
+              <div className="p-4 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#dde3ea] dark:border-slate-700">
+                <span className="font-bold text-[#161c22] dark:text-white block mb-1">
+                  2. CBN-Prescribed Resolution &amp; Escalation
+                </span>
+                <p className="text-sm">
+                  Complaints are investigated within CBN Consumer Protection Regulations timelines. If dissatisfied, you may escalate to the Consumer Protection Department of the Central Bank of Nigeria at{' '}
+                  <a href="mailto:cpd@cbn.gov.ng" className="text-[#0976da] underline">
+                    cpd@cbn.gov.ng
                   </a>.
                 </p>
               </div>
@@ -191,77 +290,13 @@ export const LegalContactView: React.FC = () => {
           </div>
         )}
 
-        {/* Lender License Tab */}
-        {activeTab === 'lender' && (
-          <div className="p-8 rounded-3xl bg-[#0A1B3D] border-2 border-[#14294F] flex flex-col gap-6 text-sm text-[#A8BBD6] leading-relaxed">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-2xl font-bold text-[#F2F5F9]">Authorized Lender License</h2>
-              <span className="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-[#53a8f5] text-xs font-bold">
-                Regulated Financing Entity
-              </span>
-            </div>
-            <p>
-              AXOORA Financial Technologies Limited holds the requisite <strong>Money Lender / Non-Interest Commercial Financing Authorization</strong> in accordance with applicable Nigerian federal and state lending regulations and FCCPC digital lending guidelines.
-            </p>
-            <div className="flex flex-col gap-4">
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">Shariah-Compliant Non-Interest Financing (Murabaha)</span>
-                <p className="text-xs">
-                  Business trade and inventory facilities are structured on transparent Cost-Plus Murabaha contracts. All markups, tenors, and instalment amounts are disclosed in plain language before acceptance, with zero compounding interest.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">Ethical Collections &amp; Consumer Protection</span>
-                <p className="text-xs">
-                  In full compliance with FCCPC and CBN Consumer Protection frameworks, Axoora never accesses private phone contacts for harassment and provides clear, dignified repayment restructuring channels.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Terms Tab */}
-        {activeTab === 'terms' && (
-          <div className="p-8 rounded-3xl bg-[#0A1B3D] border-2 border-[#14294F] flex flex-col gap-6 text-sm text-[#A8BBD6] leading-relaxed">
-            <h2 className="text-2xl font-bold text-[#F2F5F9]">Terms &amp; Conditions</h2>
-            <p>
-              By accessing this website, opening an Axoora Personal or Business account, booking through Axoora Lifestyle, or interacting with Axoora AI on WhatsApp, you agree to these Terms &amp; Conditions.
-            </p>
-            <div className="flex flex-col gap-4">
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">1. Accounts, KYC &amp; Authorization</span>
-                <p className="text-xs">
-                  Account tiers and transaction limits are governed by Central Bank of Nigeria (CBN) KYC requirements (BVN/NIN verification). Every debit, transfer, or bulk payout requires explicit PIN or biometric confirmation.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">2. Bank Transfers, Bulk Payouts &amp; Fees</span>
-                <p className="text-xs">
-                  Applicable NIP bank transfer fees and statutory levies are displayed on the confirmation screen prior to approval. Failed or reversed transfers are refunded automatically with zero retained fee.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">3. Axoora Lifestyle Bookings</span>
-                <p className="text-xs">
-                  Flight, ride, event, and hotel bookings are fulfilled via vetted travel and mobility partners. Where a partner fails to issue a ticket or confirmation after wallet debit, Axoora tracks and credits automatic reversals.
-                </p>
-              </div>
-              <div className="p-4 rounded-2xl bg-[#020F2E] border border-[#14294F]">
-                <span className="font-bold text-[#F2F5F9] block mb-1">4. Islamic Finance Facilities</span>
-                <p className="text-xs">
-                  All Murabaha and non-interest business financing facilities are subject to creditworthiness verification, Shariah contract execution, and agreed repayment schedules.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* Cookies Tab */}
         {activeTab === 'cookies' && (
-          <div className="p-8 rounded-3xl bg-[#0A1B3D] border-2 border-[#14294F] flex flex-col gap-6 text-sm text-[#A8BBD6] leading-relaxed">
-            <h2 className="text-2xl font-bold text-[#F2F5F9]">Cookie Policy</h2>
+          <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-6 sm:p-10 shadow-xs flex flex-col gap-4 text-[15px] text-[#4c5866] dark:text-slate-300 leading-relaxed">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white pb-4 border-b border-[#edf1f7] dark:border-slate-800">
+              Cookies &amp; Tracking
+            </h2>
             <p>
-              We use minimal, strictly necessary cookies to ensure our website functions correctly, remembers your navigation preferences, and secures forms. We do not use intrusive cross-site tracking cookies.
+              Our mobile application and website may use minimal, strictly necessary cookies and anonymised analytics tools to improve performance and user experience. We do not deploy intrusive cross-site cookie-based tracking. Where optional tracking is used, we inform you and obtain consent in accordance with the NDPA before activation.
             </p>
           </div>
         )}

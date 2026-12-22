@@ -178,6 +178,13 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 Terms &amp; Conditions
               </button>
+              <button
+                type="button"
+                onClick={() => handleLegalTab('privacy')}
+                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
+              >
+                Privacy Policy
+              </button>
             </div>
           </div>
 
@@ -245,6 +252,14 @@ export const Footer: React.FC<FooterProps> = ({
               className="hover:text-blue-600 dark:hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
             >
               Terms &amp; Conditions
+            </button>
+            <span className="opacity-40">·</span>
+            <button
+              type="button"
+              onClick={() => handleLegalTab('privacy')}
+              className="hover:text-blue-600 dark:hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
+            >
+              Privacy Policy
             </button>
           </div>
         </div>
