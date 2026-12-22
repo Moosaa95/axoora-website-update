@@ -15,6 +15,13 @@ export function AdminClient() {
   const { isAuthenticated, status } = useAppSelector((state) => state.auth);
 
   useEffect(() => {
+    document.documentElement.classList.add('admin-active');
+    return () => {
+      document.documentElement.classList.remove('admin-active');
+    };
+  }, []);
+
+  useEffect(() => {
     dispatch(checkAuthThunk())
       .unwrap()
       .catch(() => {

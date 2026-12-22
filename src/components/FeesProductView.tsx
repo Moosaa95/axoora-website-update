@@ -12,18 +12,25 @@ interface FeeRow {
   cost: string;
 }
 
+const bankTransferFees: FeeRow[] = [
+  { what: 'Transfer between Axoora accounts', cost: 'Free (₦0)' },
+  { what: 'Transfer to other Nigerian banks (up to ₦5,000)', cost: '₦10.00 + VAT' },
+  { what: 'Transfer to other Nigerian banks (₦5,001 – ₦50,000)', cost: '₦25.00 + VAT' },
+  { what: 'Transfer to other Nigerian banks (above ₦50,000)', cost: '₦50.00 + VAT' },
+  { what: 'Bulk payout transfers (per recipient)', cost: 'Standard NIP tier fee' },
+  { what: 'Electronic Money Transfer Levy (₦10,000+ inflows)', cost: '₦50.00 (CBN statutory)' },
+  { what: 'A transfer that fails or is reversed', cost: '₦0 (Instant full refund)' },
+];
+
 const feeData: FeeRow[] = [
-  { what: 'Transfer to another Nigerian bank', cost: 'To be confirmed' },
-  { what: 'Transfer between Axoora accounts', cost: 'To be confirmed' },
-  { what: 'Airtime and data', cost: 'To be confirmed' },
-  { what: 'Electricity, TV and water', cost: 'To be confirmed' },
-  { what: 'Naira card, to issue', cost: 'To be confirmed' },
-  { what: 'Naira card, monthly', cost: 'To be confirmed' },
-  { what: 'Dollar card, to issue', cost: 'To be confirmed' },
-  { what: 'Dollar card, monthly', cost: 'To be confirmed' },
-  { what: 'Savings plan, to open', cost: 'To be confirmed' },
-  { what: 'Ajo circle, to run', cost: 'To be confirmed' },
-  { what: 'A transfer that fails or is reversed', cost: 'To be confirmed' },
+  { what: 'Account opening & monthly maintenance', cost: 'Free (₦0)' },
+  { what: 'SMS & WhatsApp transaction alerts', cost: 'Free (₦0)' },
+  { what: 'Airtime and mobile data', cost: 'Free (₦0)' },
+  { what: 'Electricity, TV and water bills', cost: '₦100.00' },
+  { what: 'Savings plan, to open & maintain', cost: 'Free (₦0)' },
+  { what: 'Ajo circle, to run', cost: 'Free (₦0)' },
+  { what: 'Naira card issuance & replacement', cost: '₦1,000.00' },
+  { what: 'Dollar virtual card issuance', cost: '$3.00 one-time' },
 ];
 
 interface FaqItem {
@@ -98,19 +105,41 @@ export const FeesProductView: React.FC = () => {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 2: DISCLAIMER NOTE (Image 7)
+          SECTION 2: BANK TRANSFER FEES TABLE
           ═══════════════════════════════════════════════════════════ */}
-      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-2 pb-8">
-        <div className="bg-[#fff8ed] dark:bg-amber-950/30 border border-[#fde4c4] dark:border-amber-800/40 rounded-2xl p-4 sm:p-5 flex items-center gap-3.5 shadow-2xs">
-          <AlertTriangle className="w-5 h-5 text-[#b45309] dark:text-amber-400 shrink-0" />
-          <p className="text-[14.5px] sm:text-[15px] font-medium text-[#78350f] dark:text-amber-200 leading-snug">
-            No fee schedule has been set. Every figure below is a placeholder until Finance confirms it.
-          </p>
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-4 pb-10">
+        <h2 className="text-[34px] sm:text-[40px] font-bold tracking-tight text-[#161c22] dark:text-white mb-6">
+          Bank Transfer Fees
+        </h2>
+
+        <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-6 sm:p-10 shadow-xs overflow-hidden">
+          {/* Header Row */}
+          <div className="flex justify-between items-center pb-4 border-b border-[#161c22]/15 dark:border-slate-700 text-xs uppercase tracking-wider font-bold text-[#161c22] dark:text-white">
+            <span>Transfer Type</span>
+            <span>Fee</span>
+          </div>
+
+          {/* Table Body */}
+          <div className="divide-y divide-[#edf1f7] dark:divide-slate-800/80">
+            {bankTransferFees.map((item, idx) => (
+              <div
+                key={idx}
+                className="flex justify-between items-center py-4.5 transition hover:bg-slate-50/50 dark:hover:bg-slate-800/30 px-1 -mx-1 rounded-lg gap-4"
+              >
+                <span className="text-[15px] sm:text-[16px] text-[#161c22] dark:text-slate-200 font-medium">
+                  {item.what}
+                </span>
+                <span className="text-[15px] sm:text-[16px] text-[#161c22] dark:text-white font-bold text-right shrink-0">
+                  {item.cost}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 3: EVERYDAY FEES TABLE (Images 8 & 9)
+          SECTION 3: EVERYDAY FEES TABLE
           ═══════════════════════════════════════════════════════════ */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-2 pb-14">
         <h2 className="text-[34px] sm:text-[40px] font-bold tracking-tight text-[#161c22] dark:text-white mb-6">

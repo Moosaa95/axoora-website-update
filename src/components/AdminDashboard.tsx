@@ -85,16 +85,16 @@ const PRESET_MERCHANT_PHOTOS = [
 ];
 
 export const PAGE_HERO_TABS = [
-  { id: 'personal', label: 'Personal Banking', route: '/personal', tag: 'Personal', icon: Smartphone },
-  { id: 'business', label: 'Commercial Business', route: '/business', tag: 'Business', icon: Building2 },
-  { id: 'payouts', label: 'Bulk Batch Payouts', route: '/payouts', tag: 'Business', icon: Send },
-  { id: 'cards', label: 'Cards & Virtual FX', route: '/cards', tag: 'Cards', icon: CreditCard },
+  { id: 'personal', label: 'Personal & Send', route: '/send', tag: 'Personal', icon: Smartphone },
+  { id: 'lifestyle', label: 'Lifestyle', route: '/lifestyle', tag: 'Lifestyle', icon: Compass },
+  { id: 'cards', label: 'Cards', route: '/cards', tag: 'Cards', icon: CreditCard },
   { id: 'savings', label: 'Savings & Ajo', route: '/savings', tag: 'Savings', icon: Wallet },
-  { id: 'pricing', label: 'Pricing Table', route: '/pricing', tag: 'Pricing', icon: Tag },
-  { id: 'security', label: 'Security & Trust', route: '/security', tag: 'Security', icon: ShieldCheck },
-  { id: 'fees', label: 'Fee Schedule', route: '/fees', tag: 'Fees', icon: Percent },
-  { id: 'help', label: 'Help & Knowledge', route: '/help', tag: 'Help', icon: HelpCircle },
-  { id: 'about', label: 'About & Mission', route: '/about', tag: 'About', icon: Info },
+  { id: 'business', label: 'Business', route: '/business', tag: 'Business', icon: Building2 },
+  { id: 'payouts', label: 'Bulk Payouts', route: '/payouts', tag: 'Payouts', icon: Send },
+  { id: 'islamic-finance', label: 'Islamic Finance', route: '/islamic-finance', tag: 'Islamic Finance', icon: ShieldCheck },
+  { id: 'fees', label: 'Bank Transfer Fees', route: '/fees', tag: 'Fees', icon: Percent },
+  { id: 'security', label: 'Security', route: '/security', tag: 'Security', icon: Lock },
+  { id: 'help', label: 'Help Desk', route: '/help', tag: 'Help', icon: HelpCircle },
 ];
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) => {
@@ -256,7 +256,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       label: 'Hero & Announcements',
       icon: Megaphone,
       badge: hero.announcementActive ? 'Live' : 'Off',
-      reflectsOn: 'Business (/business), Payouts (/payouts) & Personal',
+      reflectsOn: 'Personal, Lifestyle, Business, Payouts & Islamic Finance',
     },
     {
       id: 'get-started',
@@ -274,10 +274,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
     },
     {
       id: 'products',
-      label: 'Products & Pricing',
+      label: 'Products & Fees',
       icon: Layers,
       badge: `${products.length}`,
-      reflectsOn: 'Cards, Savings, Payouts & Fee Schedule',
+      reflectsOn: 'Cards, Savings, Lifestyle, Islamic Finance & Bank Transfer Fees',
     },
     {
       id: 'journal',
@@ -319,7 +319,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
   const activeNavMeta = navItems.find((n) => n.id === activeTab) || navItems[0];
 
   return (
-    <div className="min-h-screen bg-[#020F2E] text-[#F2F5F9] flex flex-col font-['DM_Sans',sans-serif] selection:bg-[#043e97]/40">
+    <div
+      data-admin-console="true"
+      className="admin-console min-h-screen bg-[#f7f9fb] text-[#161c22] flex flex-col font-['DM_Sans',sans-serif] selection:bg-[#043e97]/20"
+    >
       {/* Smooth Floating Toast */}
       <AnimatePresence>
         {toastMessage && (
@@ -328,26 +331,32 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -16, scale: 0.96 }}
             transition={{ duration: 0.2 }}
-            className="fixed top-5 right-5 z-[90] bg-[#071739] border border-emerald-500/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3"
+            className="fixed top-5 right-5 z-[90] bg-white border border-emerald-500/40 text-[#161c22] px-4 py-3 rounded-2xl shadow-xl flex items-center gap-3"
           >
-            <span className="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs font-bold">
+            <span className="w-6 h-6 rounded-full bg-[#e6f4ea] text-[#137333] flex items-center justify-center text-xs font-bold">
               ✓
             </span>
-            <span className="text-xs sm:text-sm font-semibold">{toastMessage}</span>
+            <span className="text-xs sm:text-sm font-semibold text-[#161c22]">{toastMessage}</span>
           </motion.div>
         )}
       </AnimatePresence>
 
       {/* Top Header Bar */}
-      <header className="sticky top-0 z-40 bg-[#020F2E]/95 backdrop-blur-md border-b border-[#0e214d] px-4 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#dde3ea] px-4 lg:px-8 h-16 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3 min-w-0">
-          <AxooraLogo size="sm" theme="dark" />
-          <div className="h-4 w-px bg-[#162C5B] hidden sm:block" />
-          <span className="text-[11px] font-bold text-[#53a8f5] bg-[#043e97]/25 px-2.5 py-1 rounded-full border border-[#043e97]/40 flex items-center gap-1.5">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <img
+            src="/brand/lockup-light.svg"
+            alt="Axoora"
+            width={108}
+            height={27}
+            className="h-[26px] w-auto block shrink-0"
+          />
+          <div className="h-4 w-px bg-[#dde3ea] hidden sm:block" />
+          <span className="text-[11px] font-bold text-[#043e97] bg-[#ebf5ff] px-2.5 py-1 rounded-full border border-[#d6ebff] flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0f6b45] animate-pulse" />
             <span>Admin Console</span>
           </span>
-          <span className="hidden lg:inline text-xs text-slate-300 truncate">
+          <span className="hidden lg:inline text-xs text-[#4c5866] truncate">
             {activeNavMeta.reflectsOn}
           </span>
         </div>
@@ -357,11 +366,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
             type="button"
             onClick={handleSyncAll}
             disabled={isSyncing}
-            className="px-3 py-1.5 rounded-xl bg-[#071739] hover:bg-[#0c2356] border border-[#1E3A70] text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+            className="px-3 py-1.5 rounded-xl bg-[#f7f9fb] hover:bg-[#ebf5ff] border border-[#dde3ea] text-xs font-semibold text-[#161c22] flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
             title="Sync with Django Backend"
           >
             <RefreshCw
-              className={`w-3.5 h-3.5 text-[#53a8f5] ${
+              className={`w-3.5 h-3.5 text-[#0976da] ${
                 isSyncing ? 'animate-spin' : ''
               }`}
             />
@@ -385,7 +394,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                 },
               })
             }
-            className="px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-amber-300 border border-[#1E3A70] hover:border-amber-400/40 rounded-xl transition-colors cursor-pointer hidden md:inline-flex items-center gap-1.5"
+            className="px-3 py-1.5 text-xs font-semibold text-[#4c5866] hover:text-[#b45309] bg-white border border-[#dde3ea] hover:border-amber-400 rounded-xl transition-colors cursor-pointer hidden md:inline-flex items-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Defaults</span>
@@ -394,7 +403,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
           <button
             type="button"
             onClick={onExitAdmin}
-            className="px-4 py-2 bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs rounded-xl shadow-md flex items-center gap-1.5 transition-all cursor-pointer"
+            className="px-4 py-2 bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs rounded-xl shadow-xs flex items-center gap-1.5 transition-all cursor-pointer"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>View Live Site</span>
@@ -403,7 +412,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       </header>
 
       {/* Mobile Horizontal Navigation Bar */}
-      <div className="lg:hidden bg-[#020F2E] border-b border-[#0e214d] px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div className="lg:hidden bg-white border-b border-[#dde3ea] px-3 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
         {navItems.map((tab) => {
           const isActive = activeTab === tab.id;
           const IconComp = tab.icon;
@@ -414,8 +423,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
               onClick={() => setActiveTab(tab.id)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
                 isActive
-                  ? 'bg-[#043e97] text-white shadow-sm'
-                  : 'text-slate-300 hover:bg-[#071739] hover:text-white'
+                  ? 'bg-[#043e97] text-white shadow-xs'
+                  : 'text-[#4c5866] hover:bg-[#f0f4f9] hover:text-[#161c22]'
               }`}
             >
               <IconComp className="w-3.5 h-3.5 shrink-0" />
@@ -428,7 +437,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       {/* Main Workspace */}
       <div className="flex-1 flex overflow-hidden">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex w-64 bg-[#020F2E] border-r border-[#0e214d] flex-col justify-between shrink-0">
+        <aside className="hidden lg:flex w-64 bg-white border-r border-[#dde3ea] flex-col justify-between shrink-0">
           <nav className="p-3 flex flex-col gap-1">
             {navItems.map((tab) => {
               const isActive = activeTab === tab.id;
@@ -440,8 +449,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                   onClick={() => setActiveTab(tab.id)}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                     isActive
-                      ? 'bg-[#043e97] text-white font-bold shadow-md shadow-[#043e97]/25'
-                      : 'text-slate-300 hover:bg-[#071739] hover:text-white'
+                      ? 'bg-[#043e97] text-white font-bold shadow-xs'
+                      : 'text-[#4c5866] hover:bg-[#f0f4f9] hover:text-[#161c22]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -450,10 +459,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                   </div>
                   {tab.badge && (
                     <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full ${
+                      className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
                         isActive
-                          ? 'bg-white/20 text-white font-bold'
-                          : 'bg-[#071739] text-slate-300 border border-[#1E3A70]'
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[#f0f4f9] text-[#4c5866] border border-[#dde3ea]'
                       }`}
                     >
                       {tab.badge}
@@ -477,14 +486,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                 .join('')
                 .toUpperCase() || 'SA';
             return (
-              <div className="p-3 m-3 rounded-2xl bg-[#071739] border border-[#1E3A70] flex flex-col gap-2.5">
+              <div className="p-3 m-3 rounded-2xl bg-[#f7f9fb] border border-[#dde3ea] flex flex-col gap-2.5">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#043e97] to-[#0976da] flex items-center justify-center font-bold text-xs text-white shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#043e97] flex items-center justify-center font-bold text-xs text-white shrink-0">
                     {initials}
                   </div>
                   <div className="flex flex-col min-w-0">
-                    <span className="text-xs font-bold text-white truncate">{displayName}</span>
-                    <span className="text-[10px] text-emerald-400 font-medium truncate">{roleName}</span>
+                    <span className="text-xs font-bold text-[#161c22] truncate">{displayName}</span>
+                    <span className="text-[10px] text-[#0f6b45] font-semibold truncate">{roleName}</span>
                   </div>
                 </div>
                 <button
@@ -495,7 +504,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                       .catch(() => {});
                     window.location.href = '/admin/login';
                   }}
-                  className="w-full py-1.5 rounded-xl text-[11px] font-semibold text-slate-300 hover:text-red-400 border border-[#1E3A70] hover:border-red-400/30 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                  className="w-full py-1.5 rounded-xl text-[11px] font-semibold text-[#4c5866] hover:text-red-600 bg-white border border-[#dde3ea] hover:border-red-300 transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Sign Out</span>
@@ -506,7 +515,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
         </aside>
 
         {/* Active Section Content */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#020F2E]">
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 bg-[#f7f9fb]">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -517,313 +526,234 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
               className="max-w-6xl mx-auto"
             >
               {/* ========================================================= */}
-              {/* 1. OVERVIEW */}
+              {/* 1. OVERVIEW (Clean, Website-Matched Executive Home)       */}
               {/* ========================================================= */}
               {activeTab === 'overview' && (
-                <div className="flex flex-col gap-8">
+                <div className="flex flex-col gap-6">
                   {/* Header Title Block */}
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#0e214d]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#dde3ea]">
                     <div>
-                      <span className="text-xs font-bold tracking-wider text-[#53a8f5] uppercase block">
-                        Platform Administration &amp; Live Surfaces
+                      <span className="text-xs font-bold tracking-wider text-[#0976da] uppercase block">
+                        Axoora Website &amp; Operations
                       </span>
-                      <h1 className="text-2xl sm:text-3xl font-bold text-white mt-1">
-                        Axoora Operating Dashboard
+                      <h1 className="text-2xl sm:text-3xl font-bold text-[#161c22] mt-1 tracking-tight">
+                        Dashboard Overview
                       </h1>
-                      <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
-                        Monitor commercial accounts, bulk NIBSS payouts, card issuance, savings profit-shares, and support funnels.
+                      <p className="text-sm text-[#4c5866] mt-1">
+                        Manage live website pages, heroes, bank transfer fees, FAQs, and incoming applications.
                       </p>
                     </div>
-                  </div>
-
-                  {/* ─── LIVE WEBSITE SURFACES MATRIX (New feature) ─── */}
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <span className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                        Live Website Surfaces &amp; Public Endpoints
-                      </span>
-                      <span className="text-[11px] text-[#53a8f5] font-medium">
-                        9 Live Routes Available
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                      {[
-                        {
-                          title: 'Business Account',
-                          path: '/business',
-                          eyebrow: 'Commercial Account',
-                          desc: 'Real-time balance & scheduled cashflow timeline',
-                          icon: Building2,
-                          color: '#043e97',
-                        },
-                        {
-                          title: 'Bulk Payouts',
-                          path: '/payouts',
-                          eyebrow: 'Two Ways In',
-                          desc: 'Row-by-row NIBSS batch engine & CSV uploader',
-                          icon: Send,
-                          color: '#0976da',
-                        },
-                        {
-                          title: 'Cards Engine',
-                          path: '/cards',
-                          eyebrow: 'Naira & Dollar',
-                          desc: 'Physical & virtual cards with separate balances',
-                          icon: CreditCard,
-                          color: '#0f6b45',
-                        },
-                        {
-                          title: 'Savings & Ajo',
-                          path: '/savings',
-                          eyebrow: 'Non-Interest',
-                          desc: 'Fixed 12mo profit shares, Flexible & Ajo circles',
-                          icon: PiggyBank,
-                          color: '#b45309',
-                        },
-                        {
-                          title: 'Pricing & Runs',
-                          path: '/pricing',
-                          eyebrow: 'Fee Transparency',
-                          desc: 'What a run costs & per-recipient fee schedules',
-                          icon: Layers,
-                          color: '#043e97',
-                        },
-                        {
-                          title: 'Security & Trust',
-                          path: '/security',
-                          eyebrow: 'CBN & NDIC',
-                          desc: 'Transaction approval rules & deposit safety',
-                          icon: ShieldCheck,
-                          color: '#0976da',
-                        },
-                        {
-                          title: 'Help Desk',
-                          path: '/help',
-                          eyebrow: 'Need a Hand?',
-                          desc: 'Searchable resolution center & WhatsApp desk',
-                          icon: HelpCircle,
-                          color: '#0f6b45',
-                        },
-                        {
-                          title: 'Company & Team',
-                          path: '/about',
-                          eyebrow: 'Built in Lagos',
-                          desc: 'Executive team, headquarters, and mission',
-                          icon: Compass,
-                          color: '#b45309',
-                        },
-                      ].map((surface) => {
-                        const SurfaceIcon = surface.icon;
-                        return (
-                          <a
-                            key={surface.path}
-                            href={surface.path}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-4 rounded-2xl bg-[#071739] hover:bg-[#0c2356] border border-[#1E3A70] hover:border-[#0976da]/60 transition-all flex flex-col justify-between group shadow-sm"
-                          >
-                            <div>
-                              <div className="flex items-center justify-between mb-2">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-[#53a8f5]">
-                                  {surface.eyebrow}
-                                </span>
-                                <ExternalLink className="w-3.5 h-3.5 text-slate-300 group-hover:text-white transition-colors" />
-                              </div>
-                              <h4 className="text-[14px] font-bold text-white group-hover:text-[#53a8f5] transition-colors flex items-center gap-1.5">
-                                <SurfaceIcon className="w-4 h-4 text-[#53a8f5]" />
-                                {surface.title}
-                              </h4>
-                              <p className="mt-1 text-[11.5px] text-slate-300 leading-relaxed">
-                                {surface.desc}
-                              </p>
-                            </div>
-                            <span className="mt-3 text-[10.5px] font-mono text-[#6c7a89]">
-                              {surface.path}
-                            </span>
-                          </a>
-                        );
-                      })}
+                    <div className="flex items-center gap-2.5 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('hero')}
+                        className="px-4 py-2.5 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white font-bold text-xs flex items-center gap-2 shadow-xs transition cursor-pointer"
+                      >
+                        <Megaphone className="w-3.5 h-3.5" />
+                        <span>Edit Page Heroes</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveTab('leads')}
+                        className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#ebf5ff] text-[#161c22] border border-[#dde3ea] font-bold text-xs flex items-center gap-2 transition cursor-pointer"
+                      >
+                        <Users className="w-3.5 h-3.5 text-[#0976da]" />
+                        <span>Manage Leads</span>
+                      </button>
                     </div>
                   </div>
 
-                  {/* ─── OPERATIONAL KPI SUMMARY CARDS ─── */}
+                  {/* ─── 4 REAL LIVE KPI STATS ─── */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[
                       {
                         title: 'Waitlist & Leads',
                         value: `${leads.length}`,
-                        subtext: 'Applications submitted via /apply & modals',
-                        badge: 'Active Funnel',
-                        badgeColor: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20',
+                        subtext: 'Submitted via /apply & modals',
+                        badge: 'Live Funnel',
+                        badgeClass: 'bg-[#e6f4ea] text-[#137333]',
+                        tab: 'leads' as AdminTab,
                       },
                       {
-                        title: 'Payouts Batch Engine',
-                        value: 'NIBSS Ready',
-                        subtext: '18 recipient demo batch template live',
-                        badge: 'Connected',
-                        badgeColor: 'text-[#53a8f5] bg-[#043e97]/20 border-[#043e97]/30',
-                      },
-                      {
-                        title: 'Product Catalog',
-                        value: `${products.length}`,
-                        subtext: 'Configured pricing, cards & POS tiers',
+                        title: 'Live Website Pages',
+                        value: '10',
+                        subtext: 'Personal, Lifestyle, Business & Legal',
                         badge: 'Published',
-                        badgeColor: 'text-[#53a8f5] bg-[#043e97]/20 border-[#043e97]/30',
+                        badgeClass: 'bg-[#ebf5ff] text-[#043e97]',
+                        tab: 'hero' as AdminTab,
                       },
                       {
-                        title: 'Knowledge Base',
-                        value: `${articles.length + faqs.length}`,
-                        subtext: `${articles.length} articles · ${faqs.length} FAQ answers`,
-                        badge: 'Synchronized',
-                        badgeColor: 'text-amber-400 bg-amber-500/10 border-amber-500/20',
+                        title: 'FAQs & Articles',
+                        value: `${faqs.length + articles.length}`,
+                        subtext: `${faqs.length} FAQs · ${articles.length} Articles`,
+                        badge: 'Synced',
+                        badgeClass: 'bg-[#ebf5ff] text-[#043e97]',
+                        tab: 'faqs' as AdminTab,
                       },
-                    ].map((kpi, idx) => (
-                      <div
-                        key={idx}
-                        className="p-5 rounded-2xl bg-[#071739] border border-[#1E3A70] shadow-sm flex flex-col justify-between"
+                      {
+                        title: 'Announcement Banner',
+                        value: hero.announcementActive ? 'Active' : 'Hidden',
+                        subtext: hero.announcementActive ? 'Showing on live site' : 'Paused sitewide',
+                        badge: hero.announcementActive ? 'Live' : 'Off',
+                        badgeClass: hero.announcementActive
+                          ? 'bg-[#e6f4ea] text-[#137333]'
+                          : 'bg-slate-100 text-[#4c5866]',
+                        tab: 'hero' as AdminTab,
+                      },
+                    ].map((kpi) => (
+                      <button
+                        key={kpi.title}
+                        type="button"
+                        onClick={() => setActiveTab(kpi.tab)}
+                        className="p-5 rounded-2xl bg-white border border-[#dde3ea] hover:border-[#0976da] text-left shadow-2xs transition flex flex-col justify-between cursor-pointer"
                       >
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-xs font-bold text-slate-300">{kpi.title}</span>
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-xs font-bold text-[#4c5866]">{kpi.title}</span>
                           <span
-                            className={`text-[9.5px] font-bold px-2 py-0.5 rounded-full border ${kpi.badgeColor}`}
+                            className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${kpi.badgeClass}`}
                           >
                             {kpi.badge}
                           </span>
                         </div>
-                        <div className="text-2xl font-bold text-white tracking-tight">
+                        <div className="text-2xl font-bold text-[#161c22] tracking-tight">
                           {kpi.value}
                         </div>
-                        <p className="mt-1 text-[11px] text-slate-300">{kpi.subtext}</p>
-                      </div>
+                        <p className="mt-1 text-xs text-[#4c5866]">{kpi.subtext}</p>
+                      </button>
                     ))}
                   </div>
 
-                  {/* ─── QUICK ACTION MODULES ─── */}
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-300 block mb-3">
-                      Content &amp; Configuration Modules
-                    </span>
+                  {/* ─── LIVE WEBSITE PAGES DIRECTORY (Matches Actual Live Website) ─── */}
+                  <div className="bg-white border border-[#dde3ea] rounded-2xl p-6 shadow-2xs">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#edf1f7]">
+                      <div>
+                        <h2 className="text-base font-bold text-[#161c22]">
+                          Live Website Pages
+                        </h2>
+                        <p className="text-xs text-[#4c5866] mt-0.5">
+                          Direct view and hero editor shortcuts for every active section on axoora.ai
+                        </p>
+                      </div>
+                      <span className="text-xs font-bold text-[#0976da] bg-[#ebf5ff] px-3 py-1 rounded-full w-fit">
+                        Personal · Business · Legal
+                      </span>
+                    </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
                       {[
                         {
-                          tab: 'hero' as AdminTab,
-                          icon: Megaphone,
-                          title: 'Hero & Announcements',
-                          desc: 'Edit headlines, subheads, and the top announcement bar across Home, Business & Personal.',
-                          stat: hero.announcementActive ? 'Banner Active' : 'Banner Hidden',
-                          color: '#0976da',
+                          group: 'Personal',
+                          title: 'Send & Bank Health',
+                          path: '/send',
+                          heroKey: 'personal',
+                          desc: 'Instant transfers, WhatsApp banking & live NIBSS bank health',
                         },
                         {
-                          tab: 'get-started' as AdminTab,
-                          icon: Smartphone,
-                          title: '4-Step Onboarding',
-                          desc: 'Customize the 4 interactive phone onboarding steps and verified customer quotes.',
-                          stat: '4 Interactive Steps',
-                          color: '#0f6b45',
+                          group: 'Personal',
+                          title: 'Lifestyle',
+                          path: '/lifestyle',
+                          heroKey: 'lifestyle',
+                          desc: 'Flight booking, ride booking, event booking & hotel booking',
                         },
                         {
-                          tab: 'merchants' as AdminTab,
-                          icon: Store,
-                          title: 'Merchant Stories',
-                          desc: 'Add or edit verified Nigerian merchant stories shown on Home, Business & /stories.',
-                          stat: `${merchants.length} Stories Live`,
-                          color: '#b45309',
+                          group: 'Personal',
+                          title: 'Cards & Savings',
+                          path: '/cards',
+                          heroKey: 'cards',
+                          desc: 'Physical/virtual Naira & Dollar cards, Non-interest Savings & Ajo',
                         },
                         {
-                          tab: 'products' as AdminTab,
-                          icon: Layers,
-                          title: 'Products & Pricing',
-                          desc: 'Manage Personal, Business, Apex POS, and Halal Capital cards & fee structures.',
-                          stat: `${products.length} Products`,
-                          color: '#0976da',
+                          group: 'Business',
+                          title: 'Business & Bulk Payouts',
+                          path: '/payouts',
+                          heroKey: 'payouts',
+                          desc: 'Commercial account, CSV bulk payouts & row-by-row checks',
                         },
                         {
-                          tab: 'journal' as AdminTab,
-                          icon: FileText,
-                          title: 'Articles & Press',
-                          desc: 'Publish engineering notes, press releases, and guides to /journal and /press.',
-                          stat: `${articles.length} Published`,
-                          color: '#0f6b45',
+                          group: 'Business',
+                          title: 'Islamic Finance',
+                          path: '/islamic-finance',
+                          heroKey: 'islamic-finance',
+                          desc: 'Shariah-compliant Murabaha inventory & equipment financing',
                         },
                         {
-                          tab: 'leads' as AdminTab,
-                          icon: Users,
-                          title: 'Waitlist & Leads',
-                          desc: 'Review applications from /apply, update approval status, and export CSV.',
-                          stat: `${leads.length} Total Leads`,
-                          color: '#a855f7',
+                          group: 'Compliance',
+                          title: 'Fees, NDPR & Lender Licenses',
+                          path: '/fees',
+                          heroKey: 'fees',
+                          desc: 'Bank transfer fees, NDPR certificate, Lender license & Terms',
                         },
-                        {
-                          tab: 'faqs' as AdminTab,
-                          icon: HelpCircle,
-                          title: 'Resolution Desk FAQs',
-                          desc: 'Edit questions & answers for website accordion drawers across all products.',
-                          stat: `${faqs.length} FAQs Live`,
-                          color: '#0976da',
-                        },
-                      ].map((card) => {
-                        const CardIcon = card.icon;
-                        return (
-                          <button
-                            key={card.tab}
-                            type="button"
-                            onClick={() => setActiveTab(card.tab)}
-                            className="p-5 rounded-2xl bg-[#071739] hover:bg-[#0c2356] border border-[#1E3A70] hover:border-[#0976da]/60 text-left flex flex-col justify-between gap-4 transition-all cursor-pointer group shadow-sm"
-                          >
-                            <div className="flex flex-col gap-2.5">
-                              <div className="flex items-center justify-between">
-                                <div
-                                  className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#043e97]/20 text-[#53a8f5]"
-                                >
-                                  <CardIcon className="w-5 h-5" />
-                                </div>
-                                <span
-                                  className="text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/10 text-[#53a8f5]"
-                                >
-                                  {card.stat}
-                                </span>
-                              </div>
-                              <h3 className="text-base font-bold text-white group-hover:text-[#53a8f5] transition-colors">
-                                {card.title}
-                              </h3>
-                              <p className="text-xs text-slate-300 leading-relaxed">{card.desc}</p>
+                      ].map((page) => (
+                        <div
+                          key={page.path}
+                          className="p-4 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] flex flex-col justify-between gap-3"
+                        >
+                          <div>
+                            <div className="flex items-center justify-between gap-2 mb-1.5">
+                              <span className="text-[10px] font-bold uppercase tracking-wider text-[#0976da]">
+                                {page.group}
+                              </span>
+                              <span className="text-[11px] font-mono text-[#4c5866]">
+                                {page.path}
+                              </span>
                             </div>
+                            <h3 className="text-sm font-bold text-[#161c22]">{page.title}</h3>
+                            <p className="text-xs text-[#4c5866] mt-1 leading-relaxed">
+                              {page.desc}
+                            </p>
+                          </div>
 
-                            <div className="text-xs font-bold text-[#53a8f5] flex items-center gap-1.5">
-                              <span>Configure Module</span>
-                              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                            </div>
-                          </button>
-                        );
-                      })}
+                          <div className="flex items-center gap-2 pt-2 border-t border-[#dde3ea]">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setSelectedHeroPage(page.heroKey);
+                                setActiveTab('hero');
+                              }}
+                              className="flex-1 py-1.5 px-2.5 rounded-lg bg-white hover:bg-[#ebf5ff] border border-[#dde3ea] text-[11px] font-bold text-[#043e97] transition cursor-pointer text-center"
+                            >
+                              Edit Hero
+                            </button>
+                            <a
+                              href={page.path}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="py-1.5 px-2.5 rounded-lg bg-white hover:bg-[#f0f4f9] border border-[#dde3ea] text-[11px] font-semibold text-[#161c22] transition inline-flex items-center gap-1"
+                            >
+                              <span>Open</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
-                  {/* ─── RECENT WAITLIST ONBOARDING LEADS PREVIEW ─── */}
-                  <div className="p-6 rounded-2xl bg-[#071739] border border-[#1E3A70] flex flex-col gap-4 shadow-sm">
+                  {/* ─── RECENT WAITLIST APPLICATIONS ─── */}
+                  <div className="p-6 rounded-2xl bg-white border border-[#dde3ea] flex flex-col gap-4 shadow-2xs">
                     <div className="flex items-center justify-between">
                       <div>
-                        <h3 className="text-[15px] font-bold text-white">Recent Customer Applications</h3>
-                        <p className="text-xs text-slate-300">
-                          Synced in real-time with /apply, Waitlist Modal, and customer database
+                        <h3 className="text-base font-bold text-[#161c22]">
+                          Recent Customer Applications
+                        </h3>
+                        <p className="text-xs text-[#4c5866]">
+                          Synced in real-time with /apply and POS dispatch requests
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={() => setActiveTab('leads')}
-                        className="px-3 py-1.5 rounded-xl bg-[#043e97]/20 hover:bg-[#043e97]/40 text-xs font-bold text-[#53a8f5] cursor-pointer transition-colors flex items-center gap-1"
+                        className="px-3.5 py-1.5 rounded-xl bg-[#ebf5ff] hover:bg-[#d6ebff] text-xs font-bold text-[#043e97] cursor-pointer transition-colors flex items-center gap-1"
                       >
                         <span>Open Full Table</span>
-                        <ArrowRight className="w-3 h-3" />
+                        <ArrowRight className="w-3.5 h-3.5" />
                       </button>
                     </div>
 
                     <div className="overflow-x-auto">
                       <table className="w-full text-left border-collapse text-xs">
                         <thead>
-                          <tr className="border-b border-[#1E3A70] text-slate-300 uppercase text-[10.5px] font-bold">
+                          <tr className="border-b border-[#dde3ea] text-[#4c5866] uppercase text-[10.5px] font-bold">
                             <th className="py-2.5 px-3">Applicant</th>
                             <th className="py-2.5 px-3">WhatsApp</th>
                             <th className="py-2.5 px-3">Interest</th>
@@ -831,21 +761,21 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                             <th className="py-2.5 px-3">Status</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#162C5B]/60">
+                        <tbody className="divide-y divide-[#edf1f7]">
                           {leads.slice(0, 5).map((lead) => (
-                            <tr key={lead.id} className="hover:bg-[#0c2356]/40 transition-colors">
-                              <td className="py-3 px-3 font-semibold text-white">
+                            <tr key={lead.id} className="hover:bg-[#f7f9fb] transition-colors">
+                              <td className="py-3 px-3 font-bold text-[#161c22]">
                                 {lead.fullName}
                               </td>
-                              <td className="py-3 px-3 font-mono text-slate-300">
+                              <td className="py-3 px-3 font-mono text-[#4c5866]">
                                 {lead.whatsappNumber}
                               </td>
                               <td className="py-3 px-3">
-                                <span className="px-2 py-0.5 rounded-full bg-[#043e97]/20 text-[#53a8f5] text-[10px] uppercase font-bold border border-[#043e97]/30">
+                                <span className="px-2.5 py-0.5 rounded-full bg-[#ebf5ff] text-[#043e97] text-[10px] uppercase font-bold">
                                   {lead.interest}
                                 </span>
                               </td>
-                              <td className="py-3 px-3 text-slate-300">{lead.city || '—'}</td>
+                              <td className="py-3 px-3 text-[#4c5866]">{lead.city || '—'}</td>
                               <td className="py-3 px-3">
                                 <select
                                   value={lead.status}
@@ -855,7 +785,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                                       `Updated ${lead.fullName} status to ${e.target.value}`
                                     );
                                   }}
-                                  className="px-2.5 py-1 rounded-lg bg-[#020F2E] border border-[#1E3A70] text-xs text-white font-semibold cursor-pointer focus:outline-none focus:border-[#0976da]"
+                                  className="px-2.5 py-1 rounded-lg bg-white border border-[#cbd5e1] text-xs text-[#161c22] font-semibold cursor-pointer focus:outline-none focus:border-[#0976da]"
                                 >
                                   <option value="new">New</option>
                                   <option value="contacted">Contacted</option>

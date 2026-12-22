@@ -101,9 +101,9 @@
 /* ========================================================================= */
 /* LIGHT THEME COMPREHENSIVE OVERHAUL & CONTRAST FIXES */
 /* ========================================================================= */
-html.light,
-[data-theme="light"],
-.light {
+html.light:not(.admin-active),
+[data-theme="light"]:not(.admin-active),
+.light:not(.admin-active) {
   --color-surface: #FFFFFF;
   --color-surface-dim: #F1F5F9;
   --color-surface-bright: #FFFFFF;
@@ -123,9 +123,9 @@ html.light,
   color: #0A1B3D !important;
 }
 
-html.light body,
-[data-theme="light"] body,
-.light body {
+html.light:not(.admin-active) body,
+[data-theme="light"]:not(.admin-active) body,
+.light:not(.admin-active) body {
   background-color: #F8FAFC !important;
   color: #0A1B3D !important;
 }
@@ -222,12 +222,12 @@ html.light .aspect-\[1\.586\/1\] *,
 /* ========================================================================= */
 /* BASE SURFACE AND PAGE BACKGROUNDS IN LIGHT MODE */
 /* ========================================================================= */
-html.light .bg-\[\#020F2E\],
-html.light .bg-\[\#041231\],
-html.light .bg-\[\#010817\],
-[data-theme="light"] .bg-\[\#020F2E\],
-[data-theme="light"] .bg-\[\#041231\],
-[data-theme="light"] .bg-\[\#010817\] {
+html.light:not(.admin-active) .bg-\[\#020F2E\],
+html.light:not(.admin-active) .bg-\[\#041231\],
+html.light:not(.admin-active) .bg-\[\#010817\],
+[data-theme="light"]:not(.admin-active) .bg-\[\#020F2E\],
+[data-theme="light"]:not(.admin-active) .bg-\[\#041231\],
+[data-theme="light"]:not(.admin-active) .bg-\[\#010817\] {
   background-color: #F8FAFC !important;
   color: #0A1B3D !important;
 }
@@ -355,28 +355,28 @@ html.light .border-\[\#1E3A6B\],
 /* ========================================================================= */
 
 /* Primary Inverted Body & Heading Text */
-html.light .text-\[\#F2F5F9\],
-html.light .text-\[\#F2F5F9\]\/90,
-html.light .text-\[\#F2F5F9\]\/80,
-html.light .text-\[\#F2F5F9\]\/70,
-[data-theme="light"] .text-\[\#F2F5F9\],
-[data-theme="light"] .text-\[\#F2F5F9\]\/90,
-[data-theme="light"] .text-\[\#F2F5F9\]\/80,
-[data-theme="light"] .text-\[\#F2F5F9\]\/70 {
+html.light:not(.admin-active) .text-\[\#F2F5F9\],
+html.light:not(.admin-active) .text-\[\#F2F5F9\]\/90,
+html.light:not(.admin-active) .text-\[\#F2F5F9\]\/80,
+html.light:not(.admin-active) .text-\[\#F2F5F9\]\/70,
+[data-theme="light"]:not(.admin-active) .text-\[\#F2F5F9\],
+[data-theme="light"]:not(.admin-active) .text-\[\#F2F5F9\]\/90,
+[data-theme="light"]:not(.admin-active) .text-\[\#F2F5F9\]\/80,
+[data-theme="light"]:not(.admin-active) .text-\[\#F2F5F9\]\/70 {
   color: #0A1B3D !important;
 }
 
 /* Ensure headings in light mode have rich high-contrast dark navy color */
-html.light h1,
-html.light h2,
-html.light h3,
-html.light h4,
-html.light h5,
-[data-theme="light"] h1,
-[data-theme="light"] h2,
-[data-theme="light"] h3,
-[data-theme="light"] h4,
-[data-theme="light"] h5 {
+html.light:not(.admin-active) h1,
+html.light:not(.admin-active) h2,
+html.light:not(.admin-active) h3,
+html.light:not(.admin-active) h4,
+html.light:not(.admin-active) h5,
+[data-theme="light"]:not(.admin-active) h1,
+[data-theme="light"]:not(.admin-active) h2,
+[data-theme="light"]:not(.admin-active) h3,
+[data-theme="light"]:not(.admin-active) h4,
+[data-theme="light"]:not(.admin-active) h5 {
   color: #161c22;
 }
 
@@ -414,18 +414,18 @@ html.light .text-\[\#8EA2C6\],
 }
 
 /* Muted light slate/gray text to high contrast slate-800 on light pages */
-html.light .text-slate-100,
-html.light .text-slate-200,
-html.light .text-slate-300,
-html.light .text-gray-100,
-html.light .text-gray-200,
-html.light .text-gray-300,
-[data-theme="light"] .text-slate-100,
-[data-theme="light"] .text-slate-200,
-[data-theme="light"] .text-slate-300,
-[data-theme="light"] .text-gray-100,
-[data-theme="light"] .text-gray-200,
-[data-theme="light"] .text-gray-300 {
+html.light:not(.admin-active) .text-slate-100,
+html.light:not(.admin-active) .text-slate-200,
+html.light:not(.admin-active) .text-slate-300,
+html.light:not(.admin-active) .text-gray-100,
+html.light:not(.admin-active) .text-gray-200,
+html.light:not(.admin-active) .text-gray-300,
+[data-theme="light"]:not(.admin-active) .text-slate-100,
+[data-theme="light"]:not(.admin-active) .text-slate-200,
+[data-theme="light"]:not(.admin-active) .text-slate-300,
+[data-theme="light"]:not(.admin-active) .text-gray-100,
+[data-theme="light"]:not(.admin-active) .text-gray-200,
+[data-theme="light"]:not(.admin-active) .text-gray-300 {
   color: #1E293B !important;
 }
 
@@ -759,3 +759,184 @@ html.light :is(.dark-hardware, .preserve-dark, [data-theme-preserve], .editorial
     animation-duration: 160s;
   }
 }
+
+/* ========================================================================= */
+/* DEDICATED ADMIN CONSOLE THEME: MATCHES AXOORA LIGHT WEBSITE DESIGN SYSTEM */
+/* Guarantees 100% crisp, high-contrast text across all admin tabs & tables  */
+/* ========================================================================= */
+.admin-console,
+[data-admin-console],
+html.admin-active,
+html.admin-active body {
+  color-scheme: light !important;
+  background-color: #f7f9fb !important;
+  color: #161c22 !important;
+}
+
+.admin-console header,
+.admin-console aside,
+[data-admin-console] header,
+[data-admin-console] aside {
+  background-color: #ffffff !important;
+  border-color: #dde3ea !important;
+  color: #161c22 !important;
+}
+
+/* Convert legacy dark containers inside admin sub-tabs to clean white cards */
+.admin-console .bg-\[\#020F2E\],
+.admin-console .bg-\[\#01091C\],
+[data-admin-console] .bg-\[\#020F2E\],
+[data-admin-console] .bg-\[\#01091C\] {
+  background-color: #f7f9fb !important;
+  color: #161c22 !important;
+}
+
+.admin-console .bg-\[\#071739\],
+.admin-console .bg-\[\#0A1B3D\],
+.admin-console .bg-\[\#0c2356\],
+.admin-console .bg-\[\#08152F\],
+.admin-console .bg-\[\#0B1A3A\],
+[data-admin-console] .bg-\[\#071739\],
+[data-admin-console] .bg-\[\#0A1B3D\],
+[data-admin-console] .bg-\[\#0c2356\],
+[data-admin-console] .bg-\[\#08152F\],
+[data-admin-console] .bg-\[\#0B1A3A\] {
+  background-color: #ffffff !important;
+  border-color: #dde3ea !important;
+  color: #161c22 !important;
+}
+
+/* Crisp dark typography on white/light admin surfaces */
+.admin-console h1,
+.admin-console h2,
+.admin-console h3,
+.admin-console h4,
+.admin-console h5,
+[data-admin-console] h1,
+[data-admin-console] h2,
+[data-admin-console] h3,
+[data-admin-console] h4,
+[data-admin-console] h5 {
+  color: #161c22 !important;
+}
+
+.admin-console label,
+[data-admin-console] label {
+  color: #161c22 !important;
+  font-weight: 600;
+}
+
+.admin-console p,
+[data-admin-console] p {
+  color: #4c5866 !important;
+}
+
+.admin-console .text-white,
+.admin-console .text-\[\#F2F5F9\],
+[data-admin-console] .text-white,
+[data-admin-console] .text-\[\#F2F5F9\] {
+  color: #161c22 !important;
+}
+
+.admin-console .text-slate-100,
+.admin-console .text-slate-200,
+.admin-console .text-slate-300,
+.admin-console .text-slate-400,
+.admin-console .text-\[\#A8BBD6\],
+.admin-console .text-\[\#8492a6\],
+[data-admin-console] .text-slate-100,
+[data-admin-console] .text-slate-200,
+[data-admin-console] .text-slate-300,
+[data-admin-console] .text-slate-400,
+[data-admin-console] .text-\[\#A8BBD6\],
+[data-admin-console] .text-\[\#8492a6\] {
+  color: #4c5866 !important;
+}
+
+.admin-console .text-\[\#53a8f5\],
+[data-admin-console] .text-\[\#53a8f5\] {
+  color: #0976da !important;
+}
+
+/* Crisp light-mode inputs, textareas, and selects */
+.admin-console input,
+.admin-console textarea,
+.admin-console select,
+[data-admin-console] input,
+[data-admin-console] textarea,
+[data-admin-console] select {
+  background-color: #ffffff !important;
+  color: #161c22 !important;
+  border-color: #cbd5e1 !important;
+}
+
+.admin-console input:focus,
+.admin-console textarea:focus,
+.admin-console select:focus,
+[data-admin-console] input:focus,
+[data-admin-console] textarea:focus,
+[data-admin-console] select:focus {
+  border-color: #0976da !important;
+}
+
+.admin-console input::placeholder,
+.admin-console textarea::placeholder,
+[data-admin-console] input::placeholder,
+[data-admin-console] textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+.admin-console .border-\[\#1E3A70\],
+.admin-console .border-\[\#0e214d\],
+.admin-console .border-\[\#162C5B\],
+.admin-console .border-\[\#14294F\],
+[data-admin-console] .border-\[\#1E3A70\],
+[data-admin-console] .border-\[\#0e214d\],
+[data-admin-console] .border-\[\#162C5B\],
+[data-admin-console] .border-\[\#14294F\] {
+  border-color: #dde3ea !important;
+}
+
+/* Preserve pure white text on solid Axoora blue / emerald / red buttons & hero cards */
+.admin-console .bg-\[\#043e97\],
+.admin-console .bg-\[\#043e97\] *,
+.admin-console .bg-\[\#0976da\],
+.admin-console .bg-\[\#0976da\] *,
+.admin-console .bg-\[\#0D95FE\],
+.admin-console .bg-\[\#0D95FE\] *,
+.admin-console .bg-emerald-600,
+.admin-console .bg-emerald-600 *,
+.admin-console .bg-red-600,
+.admin-console .bg-red-600 *,
+[data-admin-console] .bg-\[\#043e97\],
+[data-admin-console] .bg-\[\#043e97\] *,
+[data-admin-console] .bg-\[\#0976da\],
+[data-admin-console] .bg-\[\#0976da\] *,
+[data-admin-console] .bg-\[\#0D95FE\],
+[data-admin-console] .bg-\[\#0D95FE\] *,
+[data-admin-console] .bg-emerald-600,
+[data-admin-console] .bg-emerald-600 *,
+[data-admin-console] .bg-red-600,
+[data-admin-console] .bg-red-600 * {
+  color: #ffffff !important;
+}
+
+.admin-console .bg-\[\#043e97\] p,
+[data-admin-console] .bg-\[\#043e97\] p {
+  color: #d6ebff !important;
+}
+
+/* White pill buttons inside blue Hero Preview card keep blue text */
+.admin-console .bg-\[\#043e97\] .bg-white,
+.admin-console .bg-\[\#043e97\] .bg-white *,
+[data-admin-console] .bg-\[\#043e97\] .bg-white,
+[data-admin-console] .bg-\[\#043e97\] .bg-white * {
+  color: #043e97 !important;
+}
+
+/* Table row hover in light mode */
+.admin-console table tbody tr:hover,
+[data-admin-console] table tbody tr:hover {
+  background-color: #f7f9fb !important;
+}
+

@@ -38,12 +38,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const { theme } = useTheme();
   const isLight = theme === 'light';
 
-  const isMinimalLayout = currentScreen === 'admin' || currentScreen === 'apply';
+  const isAdmin = currentScreen === 'admin';
+  const isMinimalLayout = isAdmin || currentScreen === 'apply';
 
   return (
     <div
       className={`min-h-screen flex flex-col font-sans w-full max-w-full transition-colors duration-200 ${
-        isLight
+        isAdmin
+          ? 'bg-[#f7f9fb] text-[#161c22] selection:bg-[#043e97]/20 selection:text-[#161c22]'
+          : isLight
           ? 'bg-[#F8FAFC] text-slate-900 selection:bg-[#0D95FE]/20 selection:text-slate-900'
           : 'bg-[#020F2E] text-[#F2F5F9] selection:bg-[#0D95FE]/30 selection:text-[#F2F5F9]'
       }`}
@@ -103,9 +106,20 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       <AppDownloadModal
         isOpen={isDownloadAppOpen}
         onClose={closeDownloadApp}
+        isBusiness={
+          homeMode === 'business' ||
+          currentScreen === 'business' ||
+          currentScreen === 'payouts' ||
+          currentScreen === 'islamic-finance'
+        }
         onOpenWaitlist={() => {
           closeDownloadApp();
-          openWaitlist('personal');
+          const inBusiness =
+            homeMode === 'business' ||
+            currentScreen === 'business' ||
+            currentScreen === 'payouts' ||
+            currentScreen === 'islamic-finance';
+          openWaitlist(inBusiness ? 'business' : 'personal');
         }}
       />
 

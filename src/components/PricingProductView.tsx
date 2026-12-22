@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { CheckCircle2, Receipt, AlertTriangle } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useNavigation } from '../context/NavigationContext';
+import { useAppSelector } from '../store';
 import { StoreButtons } from './home/shared';
 
 interface TransferFeeRow {
@@ -25,6 +26,14 @@ export const PricingProductView: React.FC = () => {
   const isLight = theme === 'light';
   const { openWhatsApp, openDownloadApp } = useNavigation();
 
+  const heroConfig = useAppSelector((state) => state.content.hero);
+  const pricingHero = heroConfig.pageHeroes?.pricing;
+  const tag = pricingHero?.tag || 'Pricing';
+  const headline = pricingHero?.headline || 'What a Run Costs.';
+  const subheadline =
+    pricingHero?.subheadline ||
+    'Bulk transfers are priced per recipient, not per batch. The figures are not set yet.';
+
   return (
     <div
       className={`w-full min-h-screen font-['DM_Sans',sans-serif] transition-colors duration-200 ${
@@ -42,15 +51,15 @@ export const PricingProductView: React.FC = () => {
           className="bg-[#043e97] rounded-[28px] overflow-hidden px-6 sm:px-12 lg:px-16 py-16 sm:py-20 lg:py-24 text-white text-center shadow-[0_20px_50px_rgba(2,15,46,0.1)]"
         >
           <span className="text-[13px] font-bold leading-[17px] tracking-[0.04em] text-[#d6ebff] uppercase block">
-            Pricing
+            {tag}
           </span>
 
           <h1 className="mt-4 text-[42px] sm:text-[54px] lg:text-[64px] leading-[1.05] tracking-[-0.04em] font-bold text-white!">
-            What a Run Costs.
+            {headline}
           </h1>
 
           <p className="mt-5 text-[17px] sm:text-[19px] leading-[1.6] text-[#d6ebff] max-w-[620px] mx-auto">
-            Bulk transfers are priced per recipient, not per batch. The figures are not set yet.
+            {subheadline}
           </p>
         </motion.div>
       </section>

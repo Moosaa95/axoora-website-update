@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import { StoreButtons, PhoneFrame, PhoneStatusBar } from './shared';
 
-export type PersonalNavHeroType = 'send' | 'cards' | 'savings' | 'ajo' | 'mall';
+export type PersonalNavHeroType = 'send' | 'cards' | 'savings' | 'ajo' | 'lifestyle';
 
 interface PersonalNavHeroProps {
   activeNav?: PersonalNavHeroType;
@@ -45,7 +45,7 @@ export const PersonalNavHero: React.FC<PersonalNavHeroProps> = ({
   useEffect(() => {
     if (!activeNav) return;
     if (activeNav === 'send') setActiveVerbIndex(0);
-    else if (activeNav === 'mall') setActiveVerbIndex(1);
+    else if (activeNav === 'lifestyle') setActiveVerbIndex(1);
     else if (activeNav === 'savings') setActiveVerbIndex(2);
     else if (activeNav === 'cards') setActiveVerbIndex(3);
     else if (activeNav === 'ajo') setActiveVerbIndex(2);
@@ -303,7 +303,7 @@ export const PersonalNavHero: React.FC<PersonalNavHeroProps> = ({
                           <span className="text-[9.5px] font-bold text-[#6c7a89]">Categories</span>
                           <div className="grid grid-cols-3 gap-2 mt-1.5">
                             {[
-                              { label: 'Mall', Icon: Store, color: 'text-[#0976da] bg-[#ebf5fc]' },
+                              { label: 'Lifestyle', Icon: Store, color: 'text-[#0976da] bg-[#ebf5fc]' },
                               { label: 'Airtime', Icon: Phone, color: 'text-[#0976da] bg-[#f2f5f9]' },
                               { label: 'Data', Icon: Wifi, color: 'text-[#0976da] bg-[#f2f5f9]' },
                               { label: 'Electricity', Icon: Zap, color: 'text-[#0976da] bg-[#f2f5f9]' },

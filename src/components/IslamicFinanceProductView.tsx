@@ -1,0 +1,410 @@
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  ShieldCheck,
+  FileCheck2,
+  Scale,
+  Store,
+  Building2,
+  CheckCircle2,
+  ArrowUpRight,
+  Clock,
+  ReceiptText,
+} from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { useNavigation } from '../context/NavigationContext';
+import { StoreButtons, CheckBullet, PhoneFrame, PhoneStatusBar } from './home/shared';
+
+const IslamicFinancePhone: React.FC = () => {
+  // Automated demo step: 0 = request review, 1 = murabaha contract breakdown, 2 = supplier settled
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setStep((prev) => (prev + 1) % 3);
+    }, 3600);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <motion.div
+      animate={{ y: [0, -6, 0] }}
+      transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+      className="relative will-change-transform"
+    >
+      <div className="absolute -inset-4 bg-gradient-to-tr from-blue-400/20 via-sky-300/10 to-transparent rounded-[52px] blur-xl -z-10 pointer-events-none" />
+
+      <PhoneFrame width={315} height={530} radius={44} className="shadow-[0_25px_60px_rgba(2,15,46,0.35)]">
+        <div className="h-full flex flex-col justify-between p-5 bg-white text-[#161c22] select-none font-sans overflow-hidden">
+          <div>
+            <PhoneStatusBar />
+
+            {/* Header */}
+            <div className="flex items-center justify-between mt-3 pb-2 border-b border-[#edf1f7]">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0976da] block">
+                  Murabaha Facility
+                </span>
+                <h4 className="text-[15px] font-bold text-[#161c22]">Inventory Financing</h4>
+              </div>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#e6f4ea] text-[#137333] text-[9.5px] font-bold">
+                <ShieldCheck className="w-3 h-3" />
+                0% Interest
+              </span>
+            </div>
+
+            {/* Facility Amount */}
+            <div className="mt-4 bg-[#f7f9fb] rounded-2xl p-3.5 border border-[#edf1f7]">
+              <span className="text-[10px] text-[#6c7a89] font-medium block">
+                Approved Supplier Purchase
+              </span>
+              <div className="text-[24px] font-bold tracking-tight text-[#161c22] mt-0.5">
+                ₦2,500,000<span className="text-[16px] text-[#4c5866] font-normal">.00</span>
+              </div>
+              <div className="mt-2 flex items-center justify-between text-[10px]">
+                <span className="text-[#4c5866]">Fixed Agreed Markup</span>
+                <span className="font-bold text-[#043e97]">₦225,000.00 (Fixed)</span>
+              </div>
+            </div>
+
+            {/* Contract Breakdown */}
+            <div className="mt-3.5 divide-y divide-[#edf1f7] text-[11px]">
+              <div className="py-2 flex justify-between">
+                <span className="text-[#6c7a89]">Contract Structure</span>
+                <span className="font-bold text-[#161c22]">Cost-Plus Murabaha</span>
+              </div>
+              <div className="py-2 flex justify-between">
+                <span className="text-[#6c7a89]">Repayment Tenor</span>
+                <span className="font-bold text-[#161c22]">6 Monthly Instalments</span>
+              </div>
+              <div className="py-2 flex justify-between">
+                <span className="text-[#6c7a89]">Late Compounding</span>
+                <span className="font-bold text-[#0f6b45]">None (Strictly Zero)</span>
+              </div>
+              <div className="py-2 flex justify-between">
+                <span className="text-[#6c7a89]">Supplier</span>
+                <span className="font-bold text-[#161c22]">Kano Agro-Foods Ltd</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Animated Live Status Footer */}
+          <div className="pt-2">
+            <AnimatePresence mode="wait">
+              {step === 0 && (
+                <motion.div
+                  key="step-review"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#ebf5ff] text-[#043e97] text-[11px] font-bold flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5" />
+                    Contract terms locked upfront
+                  </span>
+                  <span>Step 1/3</span>
+                </motion.div>
+              )}
+              {step === 1 && (
+                <motion.div
+                  key="step-signed"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#043e97] text-white text-[11px] font-bold flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <FileCheck2 className="w-3.5 h-3.5" />
+                    Murabaha offer accepted
+                  </span>
+                  <span>Step 2/3</span>
+                </motion.div>
+              )}
+              {step === 2 && (
+                <motion.div
+                  key="step-paid"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#e6f4ea] text-[#137333] text-[11px] font-bold flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Supplier Paid · Invoice Settled
+                  </span>
+                  <span>Done</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </PhoneFrame>
+    </motion.div>
+  );
+};
+
+export const IslamicFinanceProductView: React.FC = () => {
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+  const { openWhatsApp, openDownloadApp } = useNavigation();
+
+  return (
+    <div
+      className={`w-full min-h-screen font-['DM_Sans',sans-serif] transition-colors duration-200 ${
+        isLight ? 'bg-[#f7f9fb] text-[#161c22]' : 'bg-[#020F2E] text-[#F2F5F9]'
+      }`}
+    >
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 1: HERO · Islamic Finance
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-2 pb-12">
+        <div className="bg-[#043e97] rounded-[28px] overflow-hidden px-6 sm:px-12 lg:px-16 pt-12 sm:pt-14 lg:pt-0 text-white grid grid-cols-1 lg:grid-cols-[minmax(0,557px)_1fr] gap-10 lg:min-h-[580px] shadow-[0_20px_50px_rgba(2,15,46,0.1)]">
+          {/* Left Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="flex flex-col justify-center lg:pt-[52px] lg:pb-[48px]"
+          >
+            <motion.span
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+              className="text-[13px] font-bold leading-[17px] tracking-[0.04em] text-[#d6ebff] block"
+            >
+              Islamic Finance
+            </motion.span>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="mt-[20px] text-[44px] sm:text-[56px] lg:text-[64px] leading-[1.04] tracking-[-0.04em] font-bold text-white!"
+            >
+              Grow Your Trade. Zero Interest.
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="mt-5 text-[18px] leading-[1.6] text-[#d6ebff] max-w-[540px]"
+            >
+              Shariah-compliant Murabaha inventory and equipment financing. Axoora buys from your supplier and sells to you at a fixed, transparent markup agreed before you sign.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              <StoreButtons
+                tone="onBlueAlt"
+                onApp={openDownloadApp ?? (() => {})}
+                onWhatsApp={openWhatsApp}
+                className="mt-[30px]"
+              />
+            </motion.div>
+          </motion.div>
+
+          {/* Right Column */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
+            className="flex items-end justify-center pt-4 lg:pt-[50px] lg:ml-3"
+          >
+            <IslamicFinancePhone />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 2: How Non-Interest Financing Works
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-6 pb-12">
+        <h2 className="text-[34px] sm:text-[40px] font-bold tracking-tight text-[#161c22] dark:text-white mb-8">
+          How It Works
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-8 shadow-xs flex flex-col justify-between min-h-[220px]">
+            <div>
+              <Scale className="w-6 h-6 text-[#0976da] stroke-[1.8]" />
+              <h3 className="text-[22px] font-bold text-[#161c22] dark:text-white mt-4 mb-2">
+                Cost-Plus Murabaha
+              </h3>
+              <p className="text-[15px] leading-relaxed text-[#4c5866] dark:text-slate-300">
+                We purchase the exact stock or equipment on your pro-forma invoice and sell it to your business at a fixed markup stated upfront.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-8 shadow-xs flex flex-col justify-between min-h-[220px]">
+            <div>
+              <ShieldCheck className="w-6 h-6 text-[#0976da] stroke-[1.8]" />
+              <h3 className="text-[22px] font-bold text-[#161c22] dark:text-white mt-4 mb-2">
+                No Compounding Interest
+              </h3>
+              <p className="text-[15px] leading-relaxed text-[#4c5866] dark:text-slate-300">
+                The total price never grows over time. No hidden rollover penalties, no compounding riba, and no surprise charges.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-8 shadow-xs flex flex-col justify-between min-h-[220px]">
+            <div>
+              <ReceiptText className="w-6 h-6 text-[#0976da] stroke-[1.8]" />
+              <h3 className="text-[22px] font-bold text-[#161c22] dark:text-white mt-4 mb-2">
+                Direct Supplier Settlement
+              </h3>
+              <p className="text-[15px] leading-relaxed text-[#4c5866] dark:text-slate-300">
+                Once approved, Axoora pays your verified supplier directly and generates a signed Murabaha schedule right inside your business account.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 3: Transparent Contract Breakdown
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-6 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-5">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block mb-2">
+              Plain-English Contract
+            </span>
+
+            <h2 className="text-[36px] sm:text-[46px] font-bold tracking-tight text-[#161c22] dark:text-white leading-[1.08] mb-4">
+              Every Naira Agreed Before You Sign.
+            </h2>
+
+            <p className="text-[16px] leading-[1.65] text-[#4c5866] dark:text-slate-300 mb-7">
+              You see the supplier cost, our exact markup, and every monthly instalment date on one screen before accepting the offer.
+            </p>
+
+            <ul className="flex flex-col gap-3.5">
+              {[
+                'Reviewed under Shariah non-interest commercial principles',
+                'Backed by real goods, stock, or trade assets',
+                'Early settlement rebate available with zero exit fee',
+              ].map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-center gap-3 text-[15px] font-medium text-[#161c22] dark:text-white"
+                >
+                  <CheckBullet />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-7 bg-[#ebf5ff] dark:bg-slate-800/60 rounded-[28px] p-5 sm:p-8 lg:p-10 shadow-xs">
+            <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-6 sm:p-8 shadow-md">
+              <div className="flex justify-between items-center pb-4 border-b border-[#edf1f7] dark:border-slate-800">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0976da]">
+                    Sample Murabaha Offer
+                  </span>
+                  <h3 className="text-[18px] font-bold text-[#161c22] dark:text-white mt-0.5">
+                    Wholesale Stock Restock
+                  </h3>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-[#e6f4ea] text-[#137333] dark:bg-emerald-950/60 dark:text-emerald-400 font-bold text-[11px]">
+                  Non-Interest Certified
+                </span>
+              </div>
+
+              <div className="divide-y divide-[#edf1f7] dark:divide-slate-800 mt-2 text-[14px]">
+                {[
+                  { label: 'Asset / Invoice Cost Paid to Supplier', value: '₦2,500,000.00' },
+                  { label: 'Agreed Fixed Murabaha Markup', value: '₦225,000.00' },
+                  { label: 'Total Contract Price (Locked)', value: '₦2,725,000.00' },
+                  { label: 'Repayment Schedule', value: '6 × ₦454,166.67 / mo' },
+                  { label: 'Compounding Interest / Hidden Fees', value: '₦0.00' },
+                ].map((row) => (
+                  <div key={row.label} className="py-3.5 flex items-center justify-between gap-4">
+                    <span className="text-[#4c5866] dark:text-slate-300">{row.label}</span>
+                    <span className="font-bold text-[#161c22] dark:text-white text-right">
+                      {row.value}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 4: Who Qualifies
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-6 pb-12">
+        <h2 className="text-[34px] sm:text-[40px] font-bold tracking-tight text-[#161c22] dark:text-white mb-8">
+          Built for Real Nigerian Trade
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              Icon: Store,
+              title: 'Merchants & Wholesalers',
+              body: 'Restock fast-moving inventory ahead of peak seasons without giving away equity or paying compounding interest.',
+            },
+            {
+              Icon: Building2,
+              title: 'Registered SMEs',
+              body: 'Finance shop equipment, solar inverters, POS hardware, or delivery bikes under clear asset-backed contracts.',
+            },
+            {
+              Icon: ArrowUpRight,
+              title: 'Active Axoora Accounts',
+              body: 'Your account inflows and POS settlements build your eligibility automatically—no endless branch paperwork.',
+            },
+          ].map(({ Icon, title, body }) => (
+            <div
+              key={title}
+              className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-8 shadow-xs flex flex-col justify-between min-h-[210px]"
+            >
+              <div>
+                <Icon className="w-6 h-6 text-[#0976da] stroke-[1.8]" />
+                <h3 className="text-[22px] font-bold text-[#161c22] dark:text-white mt-4 mb-2">
+                  {title}
+                </h3>
+                <p className="text-[15px] leading-relaxed text-[#4c5866] dark:text-slate-300">
+                  {body}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 5: CLOSING CTA
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-4 pb-20">
+        <div className="bg-[#043e97] rounded-[28px] text-white px-6 py-16 sm:py-20 flex flex-col items-center text-center shadow-lg">
+          <h2 className="text-[38px] sm:text-[52px] font-bold leading-tight tracking-tight text-white!">
+            Trade With Peace of Mind.
+          </h2>
+          <p className="text-base sm:text-lg text-[#d6ebff] mt-4 max-w-md">
+            Apply for Shariah-compliant financing directly from your Axoora Business account.
+          </p>
+
+          <StoreButtons
+            tone="onBlueAlt"
+            onApp={openDownloadApp ?? (() => {})}
+            onWhatsApp={openWhatsApp}
+            className="mt-8 justify-center"
+          />
+        </div>
+      </section>
+    </div>
+  );
+};

@@ -9,12 +9,14 @@ interface AppDownloadModalProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenWaitlist: () => void;
+  isBusiness?: boolean;
 }
 
 export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
   isOpen,
   onClose,
   onOpenWaitlist,
+  isBusiness = false,
 }) => {
   const { theme } = useTheme();
   const isLight = theme === 'light';
@@ -132,24 +134,26 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
           />
         </div>
 
-        {/* Merchant POS & Callback Bridge */}
-        <div
-          className={`pt-3 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-xs ${
-            isLight ? 'border-slate-200 text-slate-600' : 'border-[#14294F] text-[#A8BBD6]'
-          }`}
-        >
-          <span>Need an Apex 4G POS or Business Officer?</span>
-          <button
-            onClick={() => {
-              onClose();
-              onOpenWaitlist();
-            }}
-            className="font-extrabold text-[#0D95FE] hover:underline flex items-center gap-1 cursor-pointer"
+        {/* Merchant POS & Callback Bridge — Business mode only */}
+        {isBusiness && (
+          <div
+            className={`pt-3 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-xs ${
+              isLight ? 'border-slate-200 text-slate-600' : 'border-[#14294F] text-[#A8BBD6]'
+            }`}
           >
-            <span>Request POS Dispatch</span>
-            <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
-          </button>
-        </div>
+            <span>Need an Apex 4G POS or Business Officer?</span>
+            <button
+              onClick={() => {
+                onClose();
+                onOpenWaitlist();
+              }}
+              className="font-extrabold text-[#0D95FE] hover:underline flex items-center gap-1 cursor-pointer"
+            >
+              <span>Request POS Dispatch</span>
+              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
+            </button>
+          </div>
+        )}
       </motion.div>
     </div>
   );

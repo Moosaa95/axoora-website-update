@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useAppSelector } from '../../store';
 import {
   ReceiptText,
   AlertTriangle,
@@ -18,7 +19,7 @@ import {
 import { BatchReceiptPhoneShowcase } from './BatchReceiptPhoneShowcase';
 import { BusinessOverviewPhone } from './BusinessOverviewPhone';
 
-export type BusinessHeroVariant = 'business' | 'pricing' | 'payouts';
+export type BusinessHeroVariant = 'business' | 'payouts' | 'islamic-finance';
 
 interface BusinessHomeProps {
   onOpenDownloadApp: () => void;
@@ -30,6 +31,12 @@ export const BusinessHome: React.FC<BusinessHomeProps> = ({
   onOpenDownloadApp,
   onOpenWhatsApp,
 }) => {
+  const heroConfig = useAppSelector((state) => state.content.hero);
+  const businessHero = heroConfig.pageHeroes?.business;
+  const tag = businessHero?.tag || 'Business';
+  const headline = businessHero?.headline || heroConfig.headlineBusiness || 'Pay Everyone at Once. From One File.';
+  const subheadline = businessHero?.subheadline || heroConfig.subheadlineBusiness || 'Upload a list, fix the rows that fail, and send the rest. On the account you already have.';
+
   return (
     <>
       {/* ─── Hero Section: Strictly Business ─── */}
@@ -48,7 +55,7 @@ export const BusinessHome: React.FC<BusinessHomeProps> = ({
               transition={{ duration: 0.4, delay: 0.1 }}
               className="text-[13px] font-bold leading-[17px] tracking-[0.04em] text-[#d6ebff] block"
             >
-              Business
+              {tag}
             </motion.span>
 
             <motion.h1
@@ -57,7 +64,7 @@ export const BusinessHome: React.FC<BusinessHomeProps> = ({
               transition={{ duration: 0.5, delay: 0.2 }}
               className="mt-[20px] text-[44px] sm:text-[56px] lg:text-[64px] leading-[1.04] tracking-[-0.04em] font-bold text-white!"
             >
-              Pay Everyone at Once. From One File.
+              {headline}
             </motion.h1>
 
             <motion.p
@@ -66,7 +73,7 @@ export const BusinessHome: React.FC<BusinessHomeProps> = ({
               transition={{ duration: 0.5, delay: 0.3 }}
               className="mt-5 text-[18px] leading-[1.6] text-[#d6ebff] max-w-[540px]"
             >
-              Upload a list, fix the rows that fail, and send the rest. On the account you already have.
+              {subheadline}
             </motion.p>
 
             <motion.div

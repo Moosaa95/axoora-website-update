@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useNavigation } from '../context/NavigationContext';
+import { useAppSelector } from '../store';
 import { StoreButtons, CheckBullet } from './home/shared';
 import { PayoutsPhone } from './home/PayoutsPhone';
 
@@ -19,6 +20,14 @@ export const PayoutsProductView: React.FC = () => {
   const { theme } = useTheme();
   const isLight = theme === 'light';
   const { openWhatsApp, openDownloadApp } = useNavigation();
+
+  const heroConfig = useAppSelector((state) => state.content.hero);
+  const payoutsHero = heroConfig.pageHeroes?.payouts;
+  const tag = payoutsHero?.tag || 'Payouts';
+  const headline = payoutsHero?.headline || 'Two Ways In. One Run Out.';
+  const subheadline =
+    payoutsHero?.subheadline ||
+    'Type the rows yourself, or bring a CSV. Either way the batch is checked before it moves.';
 
   return (
     <div
@@ -44,7 +53,7 @@ export const PayoutsProductView: React.FC = () => {
               transition={{ duration: 0.4, delay: 0.1 }}
               className="text-[13px] font-bold leading-[17px] tracking-[0.04em] text-[#d6ebff] block"
             >
-              Payouts
+              {tag}
             </motion.span>
 
             <motion.h1
@@ -53,7 +62,7 @@ export const PayoutsProductView: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="mt-[20px] text-[44px] sm:text-[56px] lg:text-[64px] leading-[1.04] tracking-[-0.04em] font-bold text-white!"
             >
-              Two Ways In. One Run Out.
+              {headline}
             </motion.h1>
 
             <motion.p
@@ -62,7 +71,7 @@ export const PayoutsProductView: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="mt-5 text-[18px] leading-[1.6] text-[#d6ebff] max-w-[540px]"
             >
-              Type the rows yourself, or bring a CSV. Either way the batch is checked before it moves.
+              {subheadline}
             </motion.p>
 
             <motion.div

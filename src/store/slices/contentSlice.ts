@@ -28,9 +28,9 @@ export interface ContentState {
 }
 
 const DEFAULT_HERO: AdminHeroConfig = {
-  headlineBusiness: 'The Business Account Built for the Way Nigeria Trades.',
+  headlineBusiness: 'Pay Everyone at Once. From One File.',
   subheadlineBusiness:
-    'Separate store funds from personal cash, assign staff sub-accounts with strict spending limits, and clear POS payments into your balance with zero network lag.',
+    'Upload a list, fix the rows that fail, and send the rest. On the account you already have.',
   headlinePersonal: 'Your Everyday Money, Finally In One Place.',
   subheadlinePersonal:
     'One account for your daily spending, another for your savings, a physical and virtual card that actually works, and group contributions that track themselves.',
@@ -52,18 +52,18 @@ const DEFAULT_HERO: AdminHeroConfig = {
     },
     business: {
       tag: 'Business',
-      headline: 'The Business Account Built for the Way Nigeria Trades.',
+      headline: 'Pay Everyone at Once. From One File.',
       subheadline:
-        'Separate store funds from personal cash, assign staff sub-accounts with strict spending limits, and clear POS payments into your balance with zero network lag.',
-      cta_primary: 'Open Business Account',
+        'Upload a list, fix the rows that fail, and send the rest. On the account you already have.',
+      cta_primary: 'Get the app',
       cta_secondary: 'Start on WhatsApp',
       route: '/business',
     },
     payouts: {
-      tag: 'Business',
-      headline: 'Pay Everyone at Once. From One File.',
+      tag: 'Payouts',
+      headline: 'Two Ways In. One Run Out.',
       subheadline:
-        'Upload a list, fix the rows that fail, and send the rest. On the account you already have.',
+        'Type the rows yourself, or bring a CSV. Either way the batch is checked before it moves.',
       cta_primary: 'Get the app',
       cta_secondary: 'Start on WhatsApp',
       route: '/payouts',

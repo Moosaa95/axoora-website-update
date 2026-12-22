@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { useRouter } from 'next/navigation';
 import { ScreenType } from '../types';
 import { AxooraLogo } from './AxooraLogo';
 import { useTheme } from '../context/ThemeContext';
@@ -18,9 +19,15 @@ export const Footer: React.FC<FooterProps> = ({
 }) => {
   const { theme } = useTheme();
   const isLight = theme === 'light';
+  const router = useRouter();
 
   const handleNav = (screen: ScreenType) => {
     onNavigate(screen);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLegalTab = (tab: string) => {
+    router.push(`/legal?tab=${tab}`);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -71,10 +78,17 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => handleNav('personal')}
+                onClick={() => handleNav('lifestyle')}
                 className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
               >
-                Axoora Mall
+                Lifestyle
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNav('islamic-finance')}
+                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
+              >
+                Islamic Finance
               </button>
             </div>
           </div>
@@ -143,6 +157,27 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 Press
               </button>
+              <button
+                type="button"
+                onClick={() => handleLegalTab('ndpr')}
+                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
+              >
+                NDPR License
+              </button>
+              <button
+                type="button"
+                onClick={() => handleLegalTab('lender')}
+                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
+              >
+                Lender License
+              </button>
+              <button
+                type="button"
+                onClick={() => handleLegalTab('terms')}
+                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
+              >
+                Terms &amp; Conditions
+              </button>
             </div>
           </div>
 
@@ -185,9 +220,33 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* Legal Statement Row */}
-        <div className="mt-14 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] sm:text-[14px] text-[#6c7a89] dark:text-slate-400">
+        <div className="mt-14 pt-8 border-t border-slate-200/60 dark:border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] sm:text-[14px] text-[#6c7a89] dark:text-slate-400">
           <p>Axoora Financial Technologies Limited · axoora.ai</p>
-          <p>Licence and deposit-protection statement to be supplied.</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+            <button
+              type="button"
+              onClick={() => handleLegalTab('ndpr')}
+              className="hover:text-blue-600 dark:hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
+            >
+              NDPR Certified
+            </button>
+            <span className="opacity-40">·</span>
+            <button
+              type="button"
+              onClick={() => handleLegalTab('lender')}
+              className="hover:text-blue-600 dark:hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
+            >
+              Authorized Lender Licence
+            </button>
+            <span className="opacity-40">·</span>
+            <button
+              type="button"
+              onClick={() => handleLegalTab('terms')}
+              className="hover:text-blue-600 dark:hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
+            >
+              Terms &amp; Conditions
+            </button>
+          </div>
         </div>
 
         {/* Logo Lockup */}

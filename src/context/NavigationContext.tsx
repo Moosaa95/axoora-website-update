@@ -4,8 +4,8 @@ import React, { createContext, useContext, useState, useMemo } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { ScreenType } from '../types';
 
-export type PersonalNavHeroType = 'send' | 'cards' | 'savings' | 'ajo' | 'mall';
-export type BusinessNavHeroType = 'business' | 'payouts' | 'pricing';
+export type PersonalNavHeroType = 'send' | 'cards' | 'savings' | 'ajo' | 'lifestyle';
+export type BusinessNavHeroType = 'business' | 'payouts' | 'islamic-finance';
 
 export const SCREEN_ROUTES: Record<ScreenType, string> = {
   home: '/',
@@ -15,9 +15,11 @@ export const SCREEN_ROUTES: Record<ScreenType, string> = {
   cards: '/cards',
   savings: '/savings',
   ajo: '/savings',
+  lifestyle: '/lifestyle',
   fees: '/fees',
   pricing: '/pricing',
   payouts: '/payouts',
+  'islamic-finance': '/islamic-finance',
   'pos-agents': '/pos-agents',
   security: '/security',
   governance: '/governance',
@@ -76,8 +78,9 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     if (!pathname || pathname === '/') return 'home';
     const clean = pathname.replace(/^\//, '').split('/')[0];
     if (clean === 'pos-agents') return 'pos-agents';
+    if (clean === 'islamic-finance') return 'islamic-finance';
     const validScreens: ScreenType[] = [
-      'home', 'personal', 'send', 'cards', 'savings', 'ajo', 'security', 'fees', 'pricing', 'payouts', 'business', 'pos-agents',
+      'home', 'personal', 'send', 'cards', 'savings', 'ajo', 'lifestyle', 'security', 'fees', 'pricing', 'payouts', 'islamic-finance', 'business', 'pos-agents',
       'governance', 'about', 'impact', 'stories', 'journal',
       'press', 'events', 'careers', 'help', 'legal', 'contact', 'admin', 'apply'
     ];

@@ -75,19 +75,30 @@ export function AdminLoginClient() {
     }
   };
 
+  // Keep admin-active scope mounted (placed above early returns for valid React Hook order)
+  useEffect(() => {
+    document.documentElement.classList.add('admin-active');
+    return () => {
+      document.documentElement.classList.remove('admin-active');
+    };
+  }, []);
+
   if (checkingSession) {
     return (
-      <div className="min-h-screen bg-[#020F2E] flex items-center justify-center font-['DM_Sans',sans-serif]">
+      <div className="min-h-screen bg-[#f7f9fb] flex items-center justify-center font-['DM_Sans',sans-serif]">
         <div className="flex flex-col items-center gap-3">
           <div className="w-8 h-8 border-2 border-[#0976da]/30 border-t-[#0976da] rounded-full animate-spin" />
-          <span className="text-xs text-slate-300">Verifying credentials…</span>
+          <span className="text-xs text-[#4c5866] font-medium">Verifying credentials…</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#020F2E] text-[#F2F5F9] flex font-['DM_Sans',sans-serif]">
+    <div
+      data-admin-console="true"
+      className="admin-console min-h-screen bg-[#f7f9fb] text-[#161c22] flex font-['DM_Sans',sans-serif]"
+    >
       {/* ─── Left panel: branding + stats ─── */}
       <div className="hidden lg:flex lg:w-[55%] relative flex-col justify-between p-12 overflow-hidden bg-[#020F2E] border-r border-[#0e214d]">
         {/* Ambient radial glow */}

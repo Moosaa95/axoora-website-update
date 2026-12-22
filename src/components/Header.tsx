@@ -49,7 +49,11 @@ export const Header: React.FC<HeaderProps> = ({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const isBusiness = homeMode === 'business' || currentScreen === 'business';
+  const isBusiness =
+    homeMode === 'business' ||
+    currentScreen === 'business' ||
+    currentScreen === 'payouts' ||
+    currentScreen === 'islamic-finance';
 
   const handleNav = (screen: ScreenType) => {
     onNavigate(screen);
@@ -60,6 +64,7 @@ export const Header: React.FC<HeaderProps> = ({
   const isSendActive = !isBusiness && (currentScreen === 'send' || currentScreen === 'personal');
   const isCardsActive = !isBusiness && currentScreen === 'cards';
   const isSavingsActive = !isBusiness && (currentScreen === 'savings' || currentScreen === 'ajo');
+  const isLifestyleActive = !isBusiness && currentScreen === 'lifestyle';
 
   const handleSendClick = () => {
     if (isBusiness) {
@@ -80,6 +85,13 @@ export const Header: React.FC<HeaderProps> = ({
       onHomeModeChange?.('personal');
     }
     handleNav('savings');
+  };
+
+  const handleLifestyleClick = () => {
+    if (isBusiness) {
+      onHomeModeChange?.('personal');
+    }
+    handleNav('lifestyle');
   };
 
   const handleHeroNav = (nav: PersonalNavHeroType) => {
@@ -169,14 +181,14 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleHeroNav('mall')}
+                  onClick={handleLifestyleClick}
                   className={`transition cursor-pointer relative py-1 ${
-                    !isBusiness && personalHeroNav === 'mall'
+                    isLifestyleActive
                       ? 'font-bold text-[#0976da] dark:text-[#53a8f5]'
                       : 'hover:text-blue-600 dark:hover:text-white'
                   }`}
                 >
-                  Mall
+                  Lifestyle
                 </button>
                 <button
                   type="button"
@@ -201,14 +213,14 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleNav('pricing')}
+                  onClick={() => handleNav('islamic-finance')}
                   className={`transition cursor-pointer relative py-1 ${
-                    currentScreen === 'pricing'
+                    currentScreen === 'islamic-finance'
                       ? 'font-bold text-[#0976da] dark:text-[#53a8f5]'
                       : 'hover:text-blue-600 dark:hover:text-white'
                   }`}
                 >
-                  Pricing
+                  Islamic Finance
                 </button>
                 <button
                   type="button"
@@ -307,14 +319,14 @@ export const Header: React.FC<HeaderProps> = ({
                   <button onClick={handleSendClick} className={`text-left py-1 ${isSendActive ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Send (Bank on WhatsApp)</button>
                   <button onClick={handleCardsClick} className={`text-left py-1 ${isCardsActive ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Cards (Naira & USD)</button>
                   <button onClick={handleSavingsClick} className={`text-left py-1 ${isSavingsActive ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Savings & Ajo</button>
-                  <button onClick={() => handleHeroNav('mall')} className="text-left py-1 hover:text-blue-600">Axoora Mall</button>
+                  <button onClick={handleLifestyleClick} className={`text-left py-1 ${isLifestyleActive ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Lifestyle</button>
                   <button onClick={() => handleNav('help')} className="text-left py-1 hover:text-blue-600">Help & Support</button>
                   <button onClick={() => handleNav('about')} className="text-left py-1 hover:text-blue-600">About Us</button>
                 </>
               ) : (
                 <>
-                  <button onClick={() => handleNav('payouts')} className="text-left py-1 hover:text-blue-600">Bulk Payouts</button>
-                  <button onClick={() => handleNav('pricing')} className="text-left py-1 hover:text-blue-600">Commercial Pricing</button>
+                  <button onClick={() => handleNav('payouts')} className={`text-left py-1 ${currentScreen === 'payouts' ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Bulk Payouts</button>
+                  <button onClick={() => handleNav('islamic-finance')} className={`text-left py-1 ${currentScreen === 'islamic-finance' ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Islamic Finance</button>
                   <button onClick={() => handleNav('help')} className="text-left py-1 hover:text-blue-600">Business Help Desk</button>
                   <button onClick={() => handleNav('about')} className="text-left py-1 hover:text-blue-600">About Axoora</button>
                 </>
