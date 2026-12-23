@@ -59,11 +59,19 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
           </div>
 
           <h3 className="text-2xl sm:text-3xl font-black tracking-tight">
-            Open Your Account on Your Phone
+            {isBusiness ? 'Get the Axoora Business App' : 'Open Your Account on Your Phone'}
           </h3>
 
           <p className={`text-xs sm:text-sm leading-relaxed max-w-md ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
-            To protect your identity with CBN-compliant 3D facial biometrics and BVN matching, Axoora accounts are opened directly in our <strong>Mobile App</strong> or via <strong>WhatsApp AI</strong> — never on a web browser.
+            {isBusiness ? (
+              <>
+                Open your commercial account, run bulk payouts, apply for Islamic Finance, and <strong>request an Apex 4G POS terminal</strong> directly inside the <strong>Axoora Business App</strong>.
+              </>
+            ) : (
+              <>
+                To protect your identity with CBN-compliant 3D facial biometrics and BVN matching, Axoora accounts are opened directly in our <strong>Mobile App</strong> or via <strong>WhatsApp AI</strong> — never on a web browser.
+              </>
+            )}
           </p>
         </div>
 
@@ -116,42 +124,43 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
 
         {/* Store Badges */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
-          <AppleAppStoreBadge
-            onClick={() => {
-              onClose();
-              onOpenWaitlist();
-            }}
-            isLight={isLight}
-            className="w-full justify-center py-2.5"
-          />
-          <GooglePlayBadge
-            onClick={() => {
-              onClose();
-              onOpenWaitlist();
-            }}
-            isLight={isLight}
-            className="w-full justify-center py-2.5"
-          />
+          <a
+            href="https://apps.apple.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className="block w-full"
+          >
+            <AppleAppStoreBadge
+              isLight={isLight}
+              className="w-full justify-center py-2.5"
+            />
+          </a>
+          <a
+            href="https://play.google.com/store"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={onClose}
+            className="block w-full"
+          >
+            <GooglePlayBadge
+              isLight={isLight}
+              className="w-full justify-center py-2.5"
+            />
+          </a>
         </div>
 
-        {/* Merchant POS & Callback Bridge — Business mode only */}
+        {/* Business App POS Note — Business mode only */}
         {isBusiness && (
           <div
-            className={`pt-3 border-t flex flex-col sm:flex-row items-center justify-between gap-2 text-xs ${
+            className={`pt-3 border-t flex items-center gap-2.5 text-xs ${
               isLight ? 'border-slate-200 text-slate-600' : 'border-[#14294F] text-[#A8BBD6]'
             }`}
           >
-            <span>Need an Apex 4G POS or Business Officer?</span>
-            <button
-              onClick={() => {
-                onClose();
-                onOpenWaitlist();
-              }}
-              className="font-extrabold text-[#0D95FE] hover:underline flex items-center gap-1 cursor-pointer"
-            >
-              <span>Request POS Dispatch</span>
-              <span className="material-symbols-outlined text-[15px]">arrow_forward</span>
-            </button>
+            <span className="material-symbols-outlined text-[#0976da] text-[18px] shrink-0">point_of_sale</span>
+            <span>
+              <strong>Need an Apex 4G POS?</strong> Download and sign in to the Business App to request instant POS dispatch directly from your dashboard.
+            </span>
           </div>
         )}
       </motion.div>

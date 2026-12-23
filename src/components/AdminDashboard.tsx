@@ -67,7 +67,6 @@ interface AdminDashboardProps {
 export type AdminTab =
   | 'overview'
   | 'hero'
-  | 'leads'
   | 'chat'
   | 'team'
   | 'faqs';
@@ -127,7 +126,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       const validTabs: AdminTab[] = [
         'overview',
         'hero',
-        'leads',
         'chat',
         'team',
         'faqs',
@@ -249,13 +247,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       icon: Megaphone,
       badge: hero.announcementActive ? 'Live' : 'Off',
       reflectsOn: 'Personal, Lifestyle, Business, Payouts & Islamic Finance',
-    },
-    {
-      id: 'leads',
-      label: 'Waitlist & Leads',
-      icon: Users,
-      badge: `${leads.length}`,
-      reflectsOn: 'Apply (/apply) & Business POS Dispatch requests',
     },
     {
       id: 'faqs',
@@ -504,7 +495,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                         Dashboard Overview
                       </h1>
                       <p className="text-sm text-[#4c5866] mt-1">
-                        Manage live website pages, heroes, bank transfer fees, FAQs, and incoming applications.
+                        Manage live website pages, heroes, Help Desk FAQs, Live Chat support, and staff access.
                       </p>
                     </div>
                     <div className="flex items-center gap-2.5 shrink-0">
@@ -518,11 +509,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                       </button>
                       <button
                         type="button"
-                        onClick={() => setActiveTab('leads')}
+                        onClick={() => setActiveTab('chat')}
                         className="px-4 py-2.5 rounded-xl bg-white hover:bg-[#ebf5ff] text-[#161c22] border border-[#dde3ea] font-bold text-xs flex items-center gap-2 transition cursor-pointer"
                       >
-                        <Users className="w-3.5 h-3.5 text-[#0976da]" />
-                        <span>Manage Leads</span>
+                        <MessageSquare className="w-3.5 h-3.5 text-[#0976da]" />
+                        <span>Open Live Chat</span>
                       </button>
                     </div>
                   </div>
@@ -530,14 +521,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                   {/* ─── 4 REAL LIVE KPI STATS ─── */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {[
-                      {
-                        title: 'Waitlist & Leads',
-                        value: `${leads.length}`,
-                        subtext: 'Submitted via /apply & modals',
-                        badge: 'Live Funnel',
-                        badgeClass: 'bg-[#e6f4ea] text-[#137333]',
-                        tab: 'leads' as AdminTab,
-                      },
                       {
                         title: 'Live Website Pages',
                         value: '10',
@@ -553,6 +536,14 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                         badge: 'Synced',
                         badgeClass: 'bg-[#ebf5ff] text-[#043e97]',
                         tab: 'faqs' as AdminTab,
+                      },
+                      {
+                        title: 'Live Chat Support',
+                        value: 'Online',
+                        subtext: 'AI Assistant & Human Escalation',
+                        badge: 'Live',
+                        badgeClass: 'bg-[#e6f4ea] text-[#137333]',
+                        tab: 'chat' as AdminTab,
                       },
                       {
                         title: 'Announcement Banner',
@@ -690,77 +681,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                           </div>
                         </div>
                       ))}
-                    </div>
-                  </div>
-
-                  {/* ─── RECENT WAITLIST APPLICATIONS ─── */}
-                  <div className="p-6 rounded-2xl bg-white border border-[#dde3ea] flex flex-col gap-4 shadow-2xs">
-                    <div className="flex items-center justify-between">
-                      <div>
-                        <h3 className="text-base font-bold text-[#161c22]">
-                          Recent Customer Applications
-                        </h3>
-                        <p className="text-xs text-[#4c5866]">
-                          Synced in real-time with /apply and POS dispatch requests
-                        </p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => setActiveTab('leads')}
-                        className="px-3.5 py-1.5 rounded-xl bg-[#ebf5ff] hover:bg-[#d6ebff] text-xs font-bold text-[#043e97] cursor-pointer transition-colors flex items-center gap-1"
-                      >
-                        <span>Open Full Table</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse text-xs">
-                        <thead>
-                          <tr className="border-b border-[#dde3ea] text-[#4c5866] uppercase text-[10.5px] font-bold">
-                            <th className="py-2.5 px-3">Applicant</th>
-                            <th className="py-2.5 px-3">WhatsApp</th>
-                            <th className="py-2.5 px-3">Interest</th>
-                            <th className="py-2.5 px-3">Location</th>
-                            <th className="py-2.5 px-3">Status</th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-[#edf1f7]">
-                          {leads.slice(0, 5).map((lead) => (
-                            <tr key={lead.id} className="hover:bg-[#f7f9fb] transition-colors">
-                              <td className="py-3 px-3 font-bold text-[#161c22]">
-                                {lead.fullName}
-                              </td>
-                              <td className="py-3 px-3 font-mono text-[#4c5866]">
-                                {lead.whatsappNumber}
-                              </td>
-                              <td className="py-3 px-3">
-                                <span className="px-2.5 py-0.5 rounded-full bg-[#ebf5ff] text-[#043e97] text-[10px] uppercase font-bold">
-                                  {lead.interest}
-                                </span>
-                              </td>
-                              <td className="py-3 px-3 text-[#4c5866]">{lead.city || '—'}</td>
-                              <td className="py-3 px-3">
-                                <select
-                                  value={lead.status}
-                                  onChange={(e) => {
-                                    updateLeadStatus(lead.id, e.target.value as any);
-                                    showToast(
-                                      `Updated ${lead.fullName} status to ${e.target.value}`
-                                    );
-                                  }}
-                                  className="px-2.5 py-1 rounded-lg bg-white border border-[#cbd5e1] text-xs text-[#161c22] font-semibold cursor-pointer focus:outline-none focus:border-[#0976da]"
-                                >
-                                  <option value="new">New</option>
-                                  <option value="contacted">Contacted</option>
-                                  <option value="approved">Approved</option>
-                                  <option value="dispatched">Dispatched</option>
-                                </select>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
                     </div>
                   </div>
                 </div>
@@ -1053,11 +973,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                   </form>
                 );
               })()}
-
-              {/* ========================================================= */}
-              {/* 7. WAITLIST & LEADS */}
-              {/* ========================================================= */}
-              {activeTab === 'leads' && <WaitlistDataTable onShowToast={showToast} />}
 
               {/* ========================================================= */}
               {/* 8. LIVE CHAT & AI ESCALATION DESK */}

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ScreenType } from '../types';
 import { AxooraLogo } from './AxooraLogo';
 import { useTheme } from '../context/ThemeContext';
+import { useNavigation } from '../context/NavigationContext';
 
 interface FooterProps {
   onNavigate: (screen: ScreenType) => void;
@@ -20,6 +21,7 @@ export const Footer: React.FC<FooterProps> = ({
   const { theme } = useTheme();
   const isLight = theme === 'light';
   const router = useRouter();
+  const { openDownloadApp } = useNavigation();
 
   const handleNav = (screen: ScreenType) => {
     onNavigate(screen);
@@ -101,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="flex flex-col gap-3 text-[14px] sm:text-[15px] text-[#4c5866] dark:text-slate-400">
               <button
                 type="button"
-                onClick={() => handleNav('apply')}
+                onClick={() => openDownloadApp()}
                 className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
               >
                 Getting Started
