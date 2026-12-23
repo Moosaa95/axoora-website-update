@@ -172,7 +172,7 @@ export const Footer: React.FC<FooterProps> = ({
                 onClick={() => handleLegalTab('ndpr')}
                 className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
               >
-                NDPR License
+                NDPC License
               </button>
               <button
                 type="button"
@@ -198,12 +198,19 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
 
-          {/* Column 4: Help */}
+          {/* Column 4: Axoora AI & Support */}
           <div className="flex flex-col gap-3.5">
             <h4 className="font-bold text-[14px] sm:text-[15px] leading-[22px] text-[#161c22] dark:text-white">
-              Help
+              Axoora AI
             </h4>
             <div className="flex flex-col gap-3 text-[14px] sm:text-[15px] text-[#4c5866] dark:text-slate-400">
+              <button
+                type="button"
+                onClick={onOpenWhatsApp}
+                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
+              >
+                Ask Axoora AI
+              </button>
               <button
                 type="button"
                 onClick={() => handleNav('help')}
@@ -227,7 +234,7 @@ export const Footer: React.FC<FooterProps> = ({
               </button>
               <button
                 type="button"
-                onClick={() => handleNav('help')}
+                onClick={() => handleLegalTab('complaints')}
                 className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
               >
                 Complaints
@@ -238,23 +245,26 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Legal & Compliance Badges Row */}
         <div className="mt-14 pt-8 border-t border-slate-700/60 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 text-[13px] sm:text-[14px] text-slate-300">
-          <p className="text-slate-300">Axoora Financial Technologies Limited · axoora.ai</p>
+          <div className="flex flex-col gap-1">
+            <p className="text-slate-200 font-medium">Axoora Financial Technologies Limited · axoora.ai</p>
+            <p className="text-xs text-slate-400">
+              Banking via CBN-licensed Rubies MFB · Deposits insured up to ₦200,000 by NDIC
+            </p>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* NDPR Certificate Badge with Logo */}
+            {/* Official NDPC Badge with Uploaded Logo */}
             <button
               type="button"
               onClick={() => handleLegalTab('ndpr')}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white transition cursor-pointer"
+              className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-white/20 text-[#161c22] transition cursor-pointer shadow-xs"
+              title="Nigeria Data Protection Commission (NDPC)"
             >
               <img
-                src="/images/regulatory/ndpr.svg"
-                alt="NDPR Certified"
-                width={20}
-                height={20}
-                className="w-5 h-5 rounded-md shrink-0"
+                src="/images/regulatory/ndpc-logo.jpg"
+                alt="NDPC - Nigeria Data Protection Commission"
+                className="h-5 w-auto object-contain shrink-0"
               />
-              <span className="text-xs font-semibold">NDPR Certified</span>
             </button>
 
             {/* Authorized Lender License Badge with Logo */}

@@ -643,10 +643,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                         },
                         {
                           group: 'Compliance',
-                          title: 'Fees, NDPR & Lender Licenses',
+                          title: 'Fees, NDPC & Lender Licenses',
                           path: '/fees',
                           heroKey: 'fees',
-                          desc: 'Bank transfer fees, NDPR certificate, Lender license & Terms',
+                          desc: 'Bank transfer fees, NDPC certificate, Lender license & Terms',
                         },
                       ].map((page) => (
                         <div

@@ -66,13 +66,13 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
   const WELCOME_MESSAGE: Message = {
     id: 'welcome-1',
     sender: 'bot',
-    text: 'Welcome to Axoora Support. Ask me about bank transfers, transfer fees, Lifestyle bookings, Bulk Payouts, Islamic Finance, or speak with a human officer.',
+    text: 'Hi, I am Axoora AI. Ask me about transfers, fees, Lifestyle bookings, Bulk Payouts, or Islamic Finance — or switch to Live Support below anytime to speak with a human officer.',
     time: 'Just now',
     suggestedActions: [
       { label: 'Bank Transfer Fees', action: 'quick_reply', text: 'What are the bank transfer fees?', primary: true },
       { label: 'Bulk Payouts & Islamic Finance', action: 'quick_reply', text: 'Tell me about Bulk Payouts and Islamic Finance' },
       { label: 'Lifestyle Bookings', action: 'quick_reply', text: 'How do flight, ride, event and hotel bookings work?' },
-      { label: 'Talk to Human Agent', action: 'escalate_human' },
+      { label: 'Switch to Live Support Officer', action: 'escalate_human' },
     ],
   };
 
@@ -449,11 +449,13 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
         >
           <div
             onClick={() => setIsOpen(true)}
-            className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white text-[#0F172A] border border-[#CBD5E1] shadow-xl hover:shadow-2xl hover:border-[#0D95FE] transition-all cursor-pointer select-none group"
+            className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white text-[#0F172A] border border-[#CBD5E1] shadow-xl hover:shadow-2xl hover:border-[#043e97] transition-all cursor-pointer select-none group"
           >
-            <span className="text-sm">👋</span>
-            <span className="text-xs font-bold text-[#0F172A] group-hover:text-[#0D95FE] transition-colors">
-              Hi, Need any help?
+            <span className="w-6 h-6 rounded-full bg-[#043e97] text-white text-[10px] font-bold flex items-center justify-center">
+              AI
+            </span>
+            <span className="text-xs font-bold text-[#161c22] group-hover:text-[#043e97] transition-colors">
+              Ask Axoora AI
             </span>
             <div className="w-2 h-2 rounded-full bg-[#00DF8F] animate-pulse" />
           </div>
@@ -506,7 +508,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                 </div>
                 <div>
                   <h4 className="text-sm font-bold text-white! leading-tight flex items-center gap-1.5">
-                    <span>Axoora Support</span>
+                    <span>Axoora AI</span>
                     {isEscalated && (
                       <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white/20 text-white">
                         {ticketCode}
@@ -514,22 +516,12 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                     )}
                   </h4>
                   <p className="text-[11px] text-[#d6ebff] font-medium leading-tight mt-0.5">
-                    {isEscalated ? 'Live Agent Assigned · Abuja Desk' : 'AI Assistant · Online'}
+                    {isEscalated ? 'Support · Live Officer Connected' : 'Smart Assistant & Support'}
                   </p>
                 </div>
               </div>
 
               <div className="flex items-center gap-1.5">
-                {!isEscalated && (
-                  <button
-                    onClick={() => setShowEscalationModal(true)}
-                    className="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white text-[11px] font-bold flex items-center gap-1 transition-all cursor-pointer"
-                    title="Speak with a live human support officer"
-                  >
-                    <span>Human</span>
-                  </button>
-                )}
-
                 {messages.length > 1 && (
                   <button
                     onClick={handleResetChat}
@@ -543,21 +535,44 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                 <button
                   onClick={() => setIsOpen(false)}
                   className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer"
-                  title="Close chat"
+                  title="Close Axoora AI"
                 >
                   <span className="material-symbols-outlined text-[18px]">close</span>
                 </button>
               </div>
             </div>
 
-            {/* Sub-header banner */}
-            <div className="px-4 py-2 bg-[#ebf5ff] border-b border-[#dde3ea] flex items-center justify-between text-[11px] text-[#043e97] font-medium">
-              <span>CBN-Licensed Partner · NDIC Insured</span>
+            {/* Sub-header: Axoora AI + Support underneath */}
+            <div className="px-3.5 py-2 bg-[#ebf5ff] border-b border-[#dde3ea] flex items-center justify-between gap-2 text-[11px]">
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowEscalationModal(false)}
+                  className={`px-2.5 py-1 rounded-full font-bold transition cursor-pointer ${
+                    !showEscalationModal && !isEscalated
+                      ? 'bg-[#043e97] text-white'
+                      : 'bg-white text-[#161c22] border border-[#dde3ea] hover:border-[#043e97]'
+                  }`}
+                >
+                  Axoora AI
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowEscalationModal(true)}
+                  className={`px-2.5 py-1 rounded-full font-bold transition cursor-pointer ${
+                    showEscalationModal || isEscalated
+                      ? 'bg-[#043e97] text-white'
+                      : 'bg-white text-[#161c22] border border-[#dde3ea] hover:border-[#043e97]'
+                  }`}
+                >
+                  Support {isEscalated ? '· Live' : ''}
+                </button>
+              </div>
               <a
                 href={COMPANY_INFO.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#0976da] hover:underline font-bold flex items-center gap-1"
+                className="text-[#0976da] hover:underline font-bold flex items-center gap-0.5 shrink-0"
               >
                 <span>WhatsApp</span>
                 <span className="material-symbols-outlined text-[13px]">open_in_new</span>

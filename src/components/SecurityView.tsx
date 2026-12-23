@@ -346,22 +346,42 @@ export const SecurityView: React.FC = () => {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          SECTION 4: LICENCE · What We Are Not Claiming Yet (Image 4)
+          SECTION 4: LICENCE & DEPOSIT PROTECTION
           ═══════════════════════════════════════════════════════════ */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-4 pb-12">
-        <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-8 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-[1fr_460px] gap-8 items-center">
+        <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-8 sm:p-10 shadow-xs grid grid-cols-1 lg:grid-cols-[1fr_500px] gap-8 items-center">
           <div>
             <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block mb-2">
-              Licence
+              Licence &amp; Deposit Protection
             </span>
             <h3 className="text-[28px] sm:text-[34px] font-bold text-[#161c22] dark:text-white tracking-tight">
-              What We Are Not Claiming Yet.
+              Regulated Banking. NDIC Insured. NDPC Compliant.
             </h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-[#4c5866] dark:text-slate-300">
+              Banking services are delivered in partnership with Rubies Microfinance Bank Limited (CBN-licensed). Eligible deposits are insured by the NDIC up to ₦200,000 per depositor under the NDIC Act 2023.
+            </p>
           </div>
 
-          <div className="border border-dashed border-[#b0c4de] dark:border-slate-700 rounded-2xl p-6 bg-[#f7f9fb] dark:bg-slate-800/40">
-            <p className="text-[13.5px] leading-relaxed text-[#4c5866] dark:text-slate-300 font-medium">
-              Licence and deposit-protection statement to be supplied. No regulator or insurer is named until confirmed.
+          <div className="border border-[#dde3ea] dark:border-slate-700 rounded-2xl p-6 bg-[#f7f9fb] dark:bg-slate-800/40 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="bg-white px-3 py-1.5 rounded-xl border border-[#dde3ea] shadow-2xs">
+                <img
+                  src="/images/regulatory/ndpc-logo.jpg"
+                  alt="NDPC - Nigeria Data Protection Commission"
+                  className="h-7 w-auto object-contain"
+                />
+              </div>
+              <div className="inline-flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-[#dde3ea] shadow-2xs">
+                <img
+                  src="/images/regulatory/lender.svg"
+                  alt="Authorized Lender Licence"
+                  className="w-5 h-5 rounded-sm"
+                />
+                <span className="text-xs font-bold text-[#161c22]">Authorized Lender &amp; MFB Partner</span>
+              </div>
+            </div>
+            <p className="text-[13px] leading-relaxed text-[#4c5866] dark:text-slate-300">
+              Data protection and privacy are governed under the Nigeria Data Protection Act 2023 (NDPA) and supervised by the Nigeria Data Protection Commission (NDPC).
             </p>
           </div>
         </div>

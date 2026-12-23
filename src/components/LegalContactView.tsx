@@ -84,7 +84,7 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
             {[
               { id: 'terms', label: 'Terms of Service' },
               { id: 'privacy', label: 'Privacy Policy' },
-              { id: 'ndpr', label: 'NDPR License' },
+              { id: 'ndpr', label: 'NDPC License' },
               { id: 'lender', label: 'Lender License' },
               { id: 'contact', label: 'Office & Contact' },
               { id: 'complaints', label: 'How to Complain' },
@@ -120,20 +120,20 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
         {activeTab === 'ndpr' && (
           <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-6 sm:p-10 shadow-xs flex flex-col gap-6 text-[15px] text-[#4c5866] dark:text-slate-300 leading-relaxed">
             <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#edf1f7] dark:border-slate-800">
-              <div className="flex items-center gap-3.5">
-                <img
-                  src="/images/regulatory/ndpr.svg"
-                  alt="NDPR Certified Seal"
-                  width={48}
-                  height={48}
-                  className="w-12 h-12 rounded-xl shadow-xs shrink-0"
-                />
+              <div className="flex items-center gap-4 flex-wrap">
+                <div className="bg-white px-3 py-2 rounded-xl border border-[#dde3ea] shadow-2xs shrink-0">
+                  <img
+                    src="/images/regulatory/ndpc-logo.jpg"
+                    alt="NDPC - Nigeria Data Protection Commission"
+                    className="h-9 w-auto object-contain"
+                  />
+                </div>
                 <div>
                   <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block">
                     Data Protection Compliance
                   </span>
                   <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white mt-0.5">
-                    NDPR Data Protection License
+                    NDPC Data Protection License
                   </h2>
                 </div>
               </div>
