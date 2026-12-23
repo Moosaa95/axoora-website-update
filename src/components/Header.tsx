@@ -52,7 +52,7 @@ export const Header: React.FC<HeaderProps> = ({
   const isBusiness =
     homeMode === 'business' ||
     currentScreen === 'business' ||
-    currentScreen === 'payouts' ||
+    currentScreen === 'pos-agents' ||
     currentScreen === 'islamic-finance';
 
   const handleNav = (screen: ScreenType) => {
@@ -202,14 +202,14 @@ export const Header: React.FC<HeaderProps> = ({
               <>
                 <button
                   type="button"
-                  onClick={() => handleNav('payouts')}
+                  onClick={() => handleNav('pos-agents')}
                   className={`transition cursor-pointer relative py-1 ${
-                    currentScreen === 'payouts'
+                    currentScreen === 'pos-agents'
                       ? 'font-bold text-[#0976da] dark:text-[#53a8f5]'
                       : 'hover:text-blue-600 dark:hover:text-white'
                   }`}
                 >
-                  Payouts
+                  POS &amp; Aggregator
                 </button>
                 <button
                   type="button"
@@ -325,7 +325,8 @@ export const Header: React.FC<HeaderProps> = ({
                 </>
               ) : (
                 <>
-                  <button onClick={() => handleNav('payouts')} className={`text-left py-1 ${currentScreen === 'payouts' ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Bulk Payouts</button>
+                  <button onClick={() => handleNav('business')} className={`text-left py-1 ${currentScreen === 'business' ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Business Home</button>
+                  <button onClick={() => handleNav('pos-agents')} className={`text-left py-1 ${currentScreen === 'pos-agents' ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>POS &amp; Aggregator</button>
                   <button onClick={() => handleNav('islamic-finance')} className={`text-left py-1 ${currentScreen === 'islamic-finance' ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Islamic Finance</button>
                   <button onClick={() => handleNav('help')} className="text-left py-1 hover:text-blue-600">Business Help Desk</button>
                   <button onClick={() => handleNav('about')} className="text-left py-1 hover:text-blue-600">About Axoora</button>

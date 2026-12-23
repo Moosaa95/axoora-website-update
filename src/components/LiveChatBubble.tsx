@@ -66,11 +66,11 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
   const WELCOME_MESSAGE: Message = {
     id: 'welcome-1',
     sender: 'bot',
-    text: 'Hi, I am Axoora AI. Ask me about transfers, fees, Lifestyle bookings, Bulk Payouts, or Islamic Finance — or switch to Live Support below anytime to speak with a human officer.',
+    text: 'Hi, I am Axoora AI. Ask me about transfers, fees, Axoora Lifestyle bookings, Business Financing, or POS & Aggregator — or switch to Live Support below anytime to speak with a human officer.',
     time: 'Just now',
     suggestedActions: [
       { label: 'Bank Transfer Fees', action: 'quick_reply', text: 'What are the bank transfer fees?', primary: true },
-      { label: 'Bulk Payouts & Islamic Finance', action: 'quick_reply', text: 'Tell me about Bulk Payouts and Islamic Finance' },
+      { label: 'Business & Islamic Finance', action: 'quick_reply', text: 'Tell me about Business Financing and POS' },
       { label: 'Lifestyle Bookings', action: 'quick_reply', text: 'How do flight, ride, event and hotel bookings work?' },
       { label: 'Switch to Live Support Officer', action: 'escalate_human' },
     ],
@@ -320,7 +320,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
             { label: 'Open WhatsApp Banking', action: 'open_url', url: 'https://wa.me/2348138076729', primary: true },
           ];
         } else if (lower.includes('halal') || lower.includes('riba') || lower.includes('interest')) {
-          reply = 'Axoora operates on certified non-interest Islamic finance principles (Mudarabah/Murabaha). We charge 0% interest and ₦0 account maintenance fees.';
+          reply = 'Axoora structures SME and asset financing (including solar panels, hybrid energy systems, and inventory) using the appropriate Sharia-compliant investment vehicle for each transaction, with zero compound interest.';
         }
 
         setIsTyping(false);
@@ -707,7 +707,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
               <div className="pt-1 flex flex-wrap gap-1.5">
                 {[
                   'Transfer Fees',
-                  'Bulk Payouts',
+                  'POS & Aggregator',
                   'Islamic Finance',
                   'Lifestyle Bookings',
                   'Talk to Human',

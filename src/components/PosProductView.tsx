@@ -1,443 +1,384 @@
 'use client';
 
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ScreenType } from '../types';
-import { FAQ_LIST } from '../data/mockData';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+  CreditCard,
+  Network,
+  TrendingUp,
+  Fingerprint,
+  Store,
+  ShieldCheck,
+  CheckCircle2,
+  Clock,
+  Wifi,
+  Zap,
+} from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
-import { useCms } from '../context/CmsContext';
-import { FaqAccordionItem } from './FaqAccordionItem';
-import { BlogArticlesCarousel } from './BlogArticlesCarousel';
+import { useNavigation } from '../context/NavigationContext';
+import { StoreButtons, CheckBullet, PhoneFrame, PhoneStatusBar } from './home/shared';
 
 interface PosProductViewProps {
-  onNavigate?: (screen: ScreenType) => void;
   onOpenWaitlist: (interest?: 'personal' | 'business' | 'pos-agent' | 'aggregator') => void;
   onOpenWhatsApp: () => void;
+  onOpenDownloadApp?: () => void;
 }
 
+const SmartPosTerminalPhone: React.FC = () => {
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setStep((prev) => (prev + 1) % 3);
+    }, 3600);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <motion.div
+      animate={{ y: [0, -6, 0] }}
+      transition={{ duration: 5.2, repeat: Infinity, ease: 'easeInOut' }}
+      className="relative will-change-transform"
+    >
+      <div className="absolute -inset-4 bg-gradient-to-tr from-blue-400/20 via-sky-300/10 to-transparent rounded-[52px] blur-xl -z-10 pointer-events-none" />
+
+      <PhoneFrame width={315} height={530} radius={44} className="shadow-[0_25px_60px_rgba(2,15,46,0.35)]">
+        <div className="h-full flex flex-col justify-between p-5 bg-white text-[#161c22] select-none font-sans overflow-hidden">
+          <div>
+            <PhoneStatusBar />
+
+            <div className="flex items-center justify-between mt-3 pb-2 border-b border-[#edf1f7]">
+              <div>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0976da] block">
+                  Axoora Smart POS
+                </span>
+                <h4 className="text-[15px] font-bold text-[#161c22]">Merchant &amp; Agent Hub</h4>
+              </div>
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#ebf5ff] text-[#043e97] text-[9.5px] font-bold">
+                <Wifi className="w-3 h-3" />
+                4G Dual-SIM
+              </span>
+            </div>
+
+            {/* Today's Terminal Settlement */}
+            <div className="mt-4 bg-[#f7f9fb] rounded-2xl p-3.5 border border-[#edf1f7]">
+              <span className="text-[10px] text-[#6c7a89] font-medium block">
+                Today&apos;s Settled Volume
+              </span>
+              <div className="text-[24px] font-bold tracking-tight text-[#161c22] mt-0.5">
+                ₦1,482,000<span className="text-[16px] text-[#4c5866] font-normal">.00</span>
+              </div>
+              <div className="mt-2 flex items-center justify-between text-[10px]">
+                <span className="text-[#4c5866]">Inventory Finance Signal</span>
+                <span className="font-bold text-[#137333]">Strong · Pre-Qualified</span>
+              </div>
+            </div>
+
+            {/* Aggregator & Payment Capabilities */}
+            <div className="mt-3.5 divide-y divide-[#edf1f7] text-[11px]">
+              <div className="py-2 flex justify-between">
+                <span className="text-[#6c7a89]">Settlement Speed</span>
+                <span className="font-bold text-[#161c22]">Instant to Business NUBAN</span>
+              </div>
+              <div className="py-2 flex justify-between">
+                <span className="text-[#6c7a89]">Aggregator Fleet</span>
+                <span className="font-bold text-[#161c22]">24 Active Agents</span>
+              </div>
+              <div className="py-2 flex justify-between">
+                <span className="text-[#6c7a89]">Financing Link</span>
+                <span className="font-bold text-[#043e97]">Sales-Backed Stock</span>
+              </div>
+              <div className="py-2 flex justify-between">
+                <span className="text-[#6c7a89]">Next-Gen Checkout</span>
+                <span className="font-bold text-[#0976da]">Fingerprint Ready</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-2">
+            <AnimatePresence mode="wait">
+              {step === 0 && (
+                <motion.div
+                  key="pos-card"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#ebf5ff] text-[#043e97] text-[11px] font-bold flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <CreditCard className="w-3.5 h-3.5" />
+                    Card &amp; Transfer Settled
+                  </span>
+                  <span>Live</span>
+                </motion.div>
+              )}
+              {step === 1 && (
+                <motion.div
+                  key="pos-agg"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#043e97] text-white text-[11px] font-bold flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <Network className="w-3.5 h-3.5" />
+                    Aggregator Split Credited
+                  </span>
+                  <span>Auto</span>
+                </motion.div>
+              )}
+              {step === 2 && (
+                <motion.div
+                  key="pos-fin"
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  className="w-full py-2.5 px-3 rounded-xl bg-[#e6f4ea] text-[#137333] text-[11px] font-bold flex items-center justify-between"
+                >
+                  <span className="flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Inventory Finance Updated
+                  </span>
+                  <span>Ready</span>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </PhoneFrame>
+    </motion.div>
+  );
+};
+
 export const PosProductView: React.FC<PosProductViewProps> = ({
-  onNavigate,
-  onOpenWaitlist,
   onOpenWhatsApp,
+  onOpenDownloadApp,
 }) => {
   const { theme } = useTheme();
   const isLight = theme === 'light';
-
-  const [activeNetwork, setActiveNetwork] = useState<'mtn' | 'airtel'>('mtn');
-
-  // Terminal Hardware Specifications
-  const hardwareFeatures = [
-    {
-      icon: 'signal_cellular_alt',
-      title: 'Dual-SIM 4G Failover',
-      subtitle: 'MTN + Airtel Redundancy',
-      desc: 'Smart SIM switching ensures zero dropped checkout transactions during network congestion.',
-      accent: '#F2A93B',
-      tag: 'Zero Downtime',
-    },
-    {
-      icon: 'bolt',
-      title: 'Sub-2s Direct Settlement',
-      subtitle: 'Instant NIBSS Clearing',
-      desc: 'All customer card swipes and transfers are credited straight to your account in under 2 seconds.',
-      accent: '#00DF8F',
-      tag: 'Real-Time Credit',
-    },
-    {
-      icon: 'battery_charging_full',
-      title: '5200mAh All-Day Battery',
-      subtitle: '18+ Hours Market Runtime',
-      desc: 'High-density lithium battery crafted for all-day market operations, plus rapid type-C charging.',
-      accent: '#0D95FE',
-      tag: 'Long Battery Life',
-    },
-    {
-      icon: 'print',
-      title: 'High-Speed Thermal Printer',
-      subtitle: '58mm Instant Receipts',
-      desc: 'Heavy-duty Japanese thermal printhead delivers receipts in under 1 second without ink ribbon jams.',
-      accent: '#34C08D',
-      tag: 'Reliable Printing',
-    },
-    {
-      icon: 'account_balance_wallet',
-      title: 'Daily Agency Working Float',
-      subtitle: 'Zero Liquidity Droughts',
-      desc: 'Access instant daily working capital on your terminal till to handle customer cash withdrawals.',
-      accent: '#00DF8F',
-      tag: 'Instant Float',
-    },
-    {
-      icon: 'shield',
-      title: 'PCI-PTS 6.x Certified',
-      subtitle: 'Encrypted PIN & Chip',
-      desc: 'Bank-grade EMV chip, contactless NFC, and encrypted hardware tamper sensors for customer protection.',
-      accent: '#0D95FE',
-      tag: 'Bank-Grade Security',
-    },
-  ];
-
-  const { faqs } = useCms();
-  const sourceFaqs = faqs && faqs.length > 0 ? faqs : FAQ_LIST;
-  const posFaqs = sourceFaqs.filter(
-    (faq) => faq.category === 'Business & POS' || faq.tags?.includes('pos')
-  ).slice(0, 8);
-  const [openFaqId, setOpenFaqId] = useState<string | null>(posFaqs[0]?.id || null);
+  const { openDownloadApp } = useNavigation();
+  const handleApp = onOpenDownloadApp ?? openDownloadApp;
 
   return (
     <div
-      className={`w-full font-sans transition-colors duration-200 ${
-        isLight
-          ? 'bg-[#F8FAFC] text-slate-900 selection:bg-[#0D95FE]/20 selection:text-slate-900'
-          : 'bg-[#020F2E] text-[#F2F5F9] selection:bg-[#0D95FE]/30 selection:text-[#F2F5F9]'
+      className={`w-full min-h-screen font-['DM_Sans',sans-serif] transition-colors duration-200 ${
+        isLight ? 'bg-[#f7f9fb] text-[#161c22]' : 'bg-[#020F2E] text-[#F2F5F9]'
       }`}
     >
-      {/* 1. HERO SECTION */}
-      <section
-        className={`relative w-full px-4 sm:px-6 lg:px-8 pt-8 pb-16 lg:pt-14 lg:pb-24 border-b overflow-hidden transition-colors ${
-          isLight
-            ? 'border-slate-200 bg-gradient-to-b from-white via-slate-50 to-white'
-            : 'border-[#14294F] bg-gradient-to-b from-[#020F2E] via-[#021844] to-[#020F2E]'
-        }`}
-      >
-        <div className="absolute top-10 left-1/4 w-[500px] h-[500px] bg-[#F2A93B]/10 rounded-full blur-[140px] pointer-events-none" />
-        <div className="absolute top-1/3 right-10 w-[450px] h-[450px] bg-[#00DF8F]/15 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left gap-6">
-            <div className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-amber-50 dark:bg-[#0A1B3D] border border-amber-200 dark:border-[#14294F] text-xs font-mono font-medium text-amber-800 dark:text-[#F2A93B]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#F2A93B] animate-pulse" />
-              <span>APEX 4G ANDROID POS TERMINALS // SUB-2S SETTLEMENT</span>
-            </div>
-
-            <h1
-              className={`text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.08] ${
-                isLight ? 'text-slate-900' : 'text-[#F2F5F9]'
-              }`}
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 1: HERO · POS & Aggregator Network
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-2 pb-12">
+        <div className="bg-[#043e97] rounded-[28px] overflow-hidden px-6 sm:px-12 lg:px-16 pt-12 sm:pt-14 lg:pt-0 text-white grid grid-cols-1 lg:grid-cols-[minmax(0,557px)_1fr] gap-10 lg:min-h-[580px] shadow-[0_20px_50px_rgba(2,15,46,0.1)]">
+          {/* Left Column */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+            className="flex flex-col justify-center lg:pt-[52px] lg:pb-[48px]"
+          >
+            <motion.div
+              initial={{ opacity: 0, x: -10 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.4, delay: 0.1 }}
+              className="flex flex-wrap items-center gap-2.5"
             >
-              High-Uptime Hardware <br />
-              <span
-                className={`text-transparent bg-clip-text bg-gradient-to-r ${
-                  isLight
-                    ? 'from-slate-900 via-amber-600 to-emerald-600'
-                    : 'from-[#F2F5F9] via-[#F2A93B] to-[#00DF8F]'
-                }`}
-              >
-                For Agents &amp; Merchants.
+              <span className="text-[13px] font-bold leading-[17px] tracking-[0.04em] text-[#d6ebff]">
+                POS &amp; Aggregator Network
               </span>
-            </h1>
-
-            <p className={`text-base sm:text-lg max-w-xl leading-relaxed ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
-              Equipped with dual active 4G SIM slots (MTN + Airtel) that auto-failover to eliminate transaction drops. Sub-2s NIBSS settlement directly to your account.
-            </p>
-
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2 w-full">
-              <button
-                onClick={() => onOpenWaitlist('pos-agent')}
-                className="px-6 py-3.5 rounded-2xl bg-[#F2A93B] hover:bg-[#00DF8F] text-[#01091C] font-extrabold text-sm flex items-center gap-2 shadow-lg shadow-[#F2A93B]/25 transition-all cursor-pointer active:scale-98"
-              >
-                <span>Request Apex POS Terminal</span>
-                <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-              </button>
-
-              <button
-                onClick={onOpenWhatsApp}
-                className={`px-5 py-3.5 rounded-2xl border font-bold text-sm flex items-center gap-2 transition-all cursor-pointer ${
-                  isLight
-                    ? 'bg-white hover:bg-slate-100 border-slate-300 text-slate-800'
-                    : 'bg-[#0A1B3D] hover:bg-[#14294F] text-[#F2F5F9] border-[#14294F]'
-                }`}
-              >
-                <span className="material-symbols-outlined text-[#00DF8F] text-[18px]">chat</span>
-                <span>Inquire on WhatsApp</span>
-              </button>
-            </div>
-
-            {/* Quick Specs Pill Row */}
-            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2 text-xs font-mono">
-              <span className={`px-3 py-1 rounded-lg border font-semibold ${
-                isLight ? 'bg-white border-slate-200 text-amber-700' : 'bg-[#0A1B3D] border-[#14294F] text-[#F2A93B]'
-              }`}>
-                ✓ Dual-SIM 4G Failover
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[11px] font-bold text-white">
+                <Clock className="w-3 h-3" />
+                Coming Soon
               </span>
-              <span className={`px-3 py-1 rounded-lg border font-semibold ${
-                isLight ? 'bg-white border-slate-200 text-emerald-700' : 'bg-[#0A1B3D] border-[#14294F] text-[#00DF8F]'
-              }`}>
-                ✓ Sub-2s Settlement
-              </span>
-              <span className={`px-3 py-1 rounded-lg border font-semibold ${
-                isLight ? 'bg-white border-slate-200 text-blue-700' : 'bg-[#0A1B3D] border-[#14294F] text-[#0D95FE]'
-              }`}>
-                ✓ Instant Agent Float
-              </span>
-            </div>
-          </div>
+            </motion.div>
 
-          {/* Right Column: Interactive POS Device Simulator */}
-          <div className="lg:col-span-6 flex justify-center">
-            <div className={`p-6 sm:p-8 rounded-3xl border-2 shadow-2xl flex flex-col gap-5 w-full max-w-md ${
-              isLight ? 'bg-white border-slate-200 shadow-slate-200/80' : 'bg-[#0A1B3D] border-[#14294F]'
-            }`}>
-              <div className="flex items-center justify-between border-b pb-4 border-slate-200 dark:border-[#14294F]">
-                <div>
-                  <span className={`font-extrabold text-sm block ${isLight ? 'text-slate-900' : 'text-[#F2F5F9]'}`}>
-                    Apex 4G Smart Terminal
-                  </span>
-                  <span className={`text-[11px] font-mono ${isLight ? 'text-slate-500' : 'text-[#A8BBD6]'}`}>
-                    Model: AX-500 Android OS
-                  </span>
-                </div>
-                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-[#00DF8F]/20 dark:text-[#00DF8F] font-bold">
-                  99.98% UPTIME
-                </span>
-              </div>
+            <motion.h1
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="mt-[20px] text-[44px] sm:text-[56px] lg:text-[64px] leading-[1.04] tracking-[-0.04em] font-bold text-white!"
+            >
+              Smarter POS. Built to Grow Your Trade.
+            </motion.h1>
 
-              {/* Network Toggle Simulator */}
-              <div className="flex flex-col gap-1.5">
-                <span className={`text-[11px] font-mono font-bold ${isLight ? 'text-slate-500' : 'text-[#A8BBD6]'}`}>
-                  ACTIVE NETWORK SWITCH
-                </span>
-                <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-100 dark:bg-[#020F2E] border border-slate-200 dark:border-[#14294F]">
-                  <button
-                    onClick={() => setActiveNetwork('mtn')}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                      activeNetwork === 'mtn'
-                        ? 'bg-[#F2A93B] text-[#01091C] shadow-xs'
-                        : isLight
-                        ? 'text-slate-600 hover:text-slate-900'
-                        : 'text-[#A8BBD6] hover:text-[#F2F5F9]'
-                    }`}
-                  >
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    <span>SIM 1: MTN 4G</span>
-                  </button>
-                  <button
-                    onClick={() => setActiveNetwork('airtel')}
-                    className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                      activeNetwork === 'airtel'
-                        ? 'bg-rose-500 text-white shadow-xs'
-                        : isLight
-                        ? 'text-slate-600 hover:text-slate-900'
-                        : 'text-[#A8BBD6] hover:text-[#F2F5F9]'
-                    }`}
-                  >
-                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                    <span>SIM 2: Airtel 4G</span>
-                  </button>
-                </div>
-              </div>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="mt-5 text-[18px] leading-[1.6] text-[#d6ebff] max-w-[540px]"
+            >
+              More than a conventional terminal. Axoora POS connects merchants, agents, and aggregators on one intelligent network—where daily sales activity helps inform inventory financing.
+            </motion.p>
 
-              {/* Hardware Spec Strip */}
-              <div className="flex flex-col gap-2.5 text-xs">
-                <div className={`flex items-center justify-between p-3 rounded-xl border ${
-                  isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#020F2E] border-[#14294F]'
-                }`}>
-                  <span className={isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}>Active SIM Connection</span>
-                  <span className="font-mono text-emerald-600 dark:text-[#00DF8F] font-bold">
-                    {activeNetwork === 'mtn' ? 'MTN 4G LTE (Primary)' : 'Airtel 4G LTE (Failover)'}
-                  </span>
-                </div>
-                <div className={`flex items-center justify-between p-3 rounded-xl border ${
-                  isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#020F2E] border-[#14294F]'
-                }`}>
-                  <span className={isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}>Settlement Speed</span>
-                  <span className="font-mono text-blue-600 dark:text-[#0D95FE] font-bold">Sub-2 Seconds (NIBSS)</span>
-                </div>
-                <div className={`flex items-center justify-between p-3 rounded-xl border ${
-                  isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#020F2E] border-[#14294F]'
-                }`}>
-                  <span className={isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}>Battery Runtime</span>
-                  <span className="font-mono text-amber-600 dark:text-[#F2A93B] font-bold">5200mAh (18+ hours)</span>
-                </div>
-                <div className={`flex items-center justify-between p-3 rounded-xl border ${
-                  isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#020F2E] border-[#14294F]'
-                }`}>
-                  <span className={isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}>Cash Liquidity</span>
-                  <span className="font-mono text-emerald-600 dark:text-[#00DF8F] font-bold">Instant Agent Float</span>
-                </div>
-              </div>
-
-              <button
-                onClick={() => onOpenWaitlist('pos-agent')}
-                className="w-full py-3 rounded-2xl bg-[#F2A93B] hover:bg-[#00DF8F] text-[#01091C] font-extrabold text-xs sm:text-sm transition-all cursor-pointer shadow-md"
-              >
-                Apply for POS Terminal
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 2. SIX POS HARDWARE & AGENCY PILLARS */}
-      <section className={`w-full px-4 sm:px-6 lg:px-8 py-20 border-b transition-colors ${
-        isLight ? 'bg-white border-slate-200' : 'bg-[#020F2E] border-[#14294F]'
-      }`}>
-        <div className="max-w-7xl mx-auto flex flex-col gap-12">
-          <div className="flex flex-col gap-3 text-center max-w-2xl mx-auto">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#F2A93B] font-bold">
-              TERMINAL SPECIFICATIONS &amp; FLEET
-            </span>
-            <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${isLight ? 'text-slate-900' : 'text-[#F2F5F9]'}`}>
-              Engineered for zero dropped transactions.
-            </h2>
-            <p className={`text-sm sm:text-base ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
-              Every detail is optimized for high-volume retail counters, market stands, and agency banking operators.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {hardwareFeatures.map((feat, idx) => (
-              <div
-                key={idx}
-                className={`p-6 rounded-3xl border-2 flex flex-col justify-between gap-4 transition-all ${
-                  isLight
-                    ? 'bg-slate-50 border-slate-200 hover:border-amber-400 shadow-xs'
-                    : 'bg-[#0A1B3D] border-[#14294F] hover:border-[#F2A93B]'
-                }`}
-              >
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
-                    <div
-                      className="w-12 h-12 rounded-2xl flex items-center justify-center font-bold"
-                      style={{
-                        backgroundColor: `${feat.accent}20`,
-                        color: feat.accent,
-                      }}
-                    >
-                      <span className="material-symbols-outlined text-[28px]">{feat.icon}</span>
-                    </div>
-                    <span
-                      className="text-[10px] font-mono px-2 py-0.5 rounded-full font-bold uppercase tracking-wider"
-                      style={{
-                        backgroundColor: `${feat.accent}15`,
-                        color: feat.accent,
-                      }}
-                    >
-                      {feat.tag}
-                    </span>
-                  </div>
-
-                  <div>
-                    <h3 className={`text-lg font-extrabold ${isLight ? 'text-slate-900' : 'text-[#F2F5F9]'}`}>
-                      {feat.title}
-                    </h3>
-                    <span className={`text-xs font-mono ${isLight ? 'text-slate-500' : 'text-[#A8BBD6]'}`}>
-                      {feat.subtitle}
-                    </span>
-                  </div>
-
-                  <p className={`text-xs sm:text-sm leading-relaxed ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
-                    {feat.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. COMMISSION & AGENT EARNINGS STRUCTURE */}
-      <section className={`w-full px-4 sm:px-6 lg:px-8 py-20 border-b transition-colors ${
-        isLight ? 'bg-slate-50/70 border-slate-200' : 'bg-[#01091C] border-[#14294F]'
-      }`}>
-        <div className="max-w-5xl mx-auto flex flex-col gap-10">
-          <div className="flex flex-col gap-2 text-center max-w-2xl mx-auto">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#00DF8F] font-bold">
-              TRANSPARENT REVENUE MODEL
-            </span>
-            <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${isLight ? 'text-slate-900' : 'text-[#F2F5F9]'}`}>
-              Keep more of what you earn.
-            </h2>
-            <p className={`text-sm ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
-              Zero hidden target penalties. Transparent flat fees with instant daily settlement.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className={`p-6 rounded-3xl border-2 flex flex-col gap-4 ${
-              isLight ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#0A1B3D] border-[#14294F]'
-            }`}>
-              <div className="w-10 h-10 rounded-xl bg-[#00DF8F]/20 text-[#00DF8F] flex items-center justify-center">
-                <span className="material-symbols-outlined text-[24px]">payments</span>
-              </div>
-              <h3 className="font-extrabold text-base">Cash Out / Withdrawals</h3>
-              <div className="text-2xl font-black font-mono text-emerald-600 dark:text-[#00DF8F]">
-                Flat 0.5%
-              </div>
-              <p className={`text-xs leading-relaxed ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
-                Capped at ₦100 for high amounts. You keep the rest of your agency margin on customer cash withdrawals.
-              </p>
-            </div>
-
-            <div className={`p-6 rounded-3xl border-2 flex flex-col gap-4 ${
-              isLight ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#0A1B3D] border-[#14294F]'
-            }`}>
-              <div className="w-10 h-10 rounded-xl bg-[#0D95FE]/20 text-[#0D95FE] flex items-center justify-center">
-                <span className="material-symbols-outlined text-[24px]">send</span>
-              </div>
-              <h3 className="font-extrabold text-base">Direct Transfers In</h3>
-              <div className="text-2xl font-black font-mono text-blue-600 dark:text-[#0D95FE]">
-                ₦0.00 Free
-              </div>
-              <p className={`text-xs leading-relaxed ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
-                Receive funds from any Nigerian bank account via NUBAN or virtual account with zero incoming charges.
-              </p>
-            </div>
-
-            <div className={`p-6 rounded-3xl border-2 flex flex-col gap-4 ${
-              isLight ? 'bg-white border-slate-200 shadow-sm' : 'bg-[#0A1B3D] border-[#14294F]'
-            }`}>
-              <div className="w-10 h-10 rounded-xl bg-[#F2A93B]/20 text-[#F2A93B] flex items-center justify-center">
-                <span className="material-symbols-outlined text-[24px]">receipt_long</span>
-              </div>
-              <h3 className="font-extrabold text-base">Bills &amp; Airtime Recharges</h3>
-              <div className="text-2xl font-black font-mono text-amber-600 dark:text-[#F2A93B]">
-                Up to 3% Back
-              </div>
-              <p className={`text-xs leading-relaxed ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
-                Earn instant commission kickbacks credited directly to your terminal wallet on every utility or airtime top-up.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. POS BUSINESS & AGENT GUIDES */}
-      <section className="w-full">
-        <BlogArticlesCarousel onNavigate={onNavigate} />
-      </section>
-
-      {/* 5. POS FAQS */}
-      <section className={`w-full px-4 sm:px-6 lg:px-8 py-20 transition-colors ${
-        isLight ? 'bg-white border-slate-200' : 'bg-[#020F2E] border-t border-[#14294F]'
-      }`}>
-        <div className="max-w-4xl mx-auto flex flex-col gap-10">
-          <div className="flex flex-col gap-2 text-center">
-            <span className="text-xs font-mono uppercase tracking-widest text-[#F2A93B] font-bold">
-              AGENT NETWORK
-            </span>
-            <h2 className={`text-3xl sm:text-4xl font-extrabold tracking-tight ${isLight ? 'text-slate-900' : 'text-white'}`}>
-              Frequently Asked Questions About POS
-            </h2>
-            <p className={`text-sm ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
-              Clear answers regarding deployment timelines, float requirements, and hardware warranties.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-3">
-            {posFaqs.map((faq) => (
-              <FaqAccordionItem
-                key={faq.id || faq.question}
-                item={faq}
-                isOpen={openFaqId === (faq.id || faq.question)}
-                onToggle={() =>
-                  setOpenFaqId(openFaqId === (faq.id || faq.question) ? null : faq.id || faq.question)
-                }
-                onOpenWaitlist={onOpenWaitlist}
-                onOpenWhatsApp={onOpenWhatsApp}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+            >
+              <StoreButtons
+                tone="onBlueAlt"
+                onApp={handleApp}
+                onWhatsApp={onOpenWhatsApp}
+                className="mt-[30px]"
               />
-            ))}
+            </motion.div>
+          </motion.div>
+
+          {/* Right Column */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
+            className="flex items-end justify-center pt-4 lg:pt-[50px] lg:ml-3"
+          >
+            <SmartPosTerminalPhone />
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 2: Built for Merchants, Agents & Aggregators
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-6 pb-12">
+        <h2 className="text-[34px] sm:text-[40px] font-bold tracking-tight text-[#161c22] dark:text-white mb-8">
+          Three Roles, One Connected Network
+        </h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            {
+              Icon: Store,
+              title: 'Merchants & Retailers',
+              body: 'Accept cards and bank transfers with instant settlement into your business account. Every transaction builds a verified sales record that can inform inventory financing.',
+            },
+            {
+              Icon: Zap,
+              title: 'POS Field Agents',
+              body: 'Serve cash-in, cash-out, and bill payments reliably with dual-SIM 4G connectivity, live bank network visibility, and transparent per-transaction earnings.',
+            },
+            {
+              Icon: Network,
+              title: 'Aggregator System',
+              body: 'Deploy and manage entire fleets of merchant and agent terminals from one dashboard with automated commission tracking, terminal health, and settlement oversight.',
+            },
+          ].map(({ Icon, title, body }) => (
+            <div
+              key={title}
+              className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-8 shadow-xs flex flex-col justify-between min-h-[230px]"
+            >
+              <div>
+                <div className="w-11 h-11 rounded-2xl bg-[#ebf5ff] dark:bg-slate-800 flex items-center justify-center text-[#0976da]">
+                  <Icon className="w-5 h-5 stroke-[1.8]" />
+                </div>
+                <h3 className="text-[22px] font-bold text-[#161c22] dark:text-white mt-4 mb-2">
+                  {title}
+                </h3>
+                <p className="text-[15px] leading-relaxed text-[#4c5866] dark:text-slate-300">
+                  {body}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 3: Why It Is Not Just a Conventional POS
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-6 pb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-5">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block mb-2">
+              Beyond Conventional Terminals
+            </span>
+
+            <h2 className="text-[36px] sm:text-[46px] font-bold tracking-tight text-[#161c22] dark:text-white leading-[1.08] mb-4">
+              Every Swipe Works Harder for Your Business.
+            </h2>
+
+            <p className="text-[16px] leading-[1.65] text-[#4c5866] dark:text-slate-300 mb-7">
+              Conventional POS machines only print receipts. Axoora POS turns verified store activity into a bridge for Sharia-compliant inventory and asset financing—and is designed for next-generation checkout experiences.
+            </p>
+
+            <ul className="flex flex-col gap-3.5">
+              {[
+                'Transaction history informs inventory & restock financing',
+                'Unified aggregator controls for multi-agent networks',
+                'Future-ready architecture designed for biometric & fingerprint payments',
+              ].map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-center gap-3 text-[15px] font-medium text-[#161c22] dark:text-white"
+                >
+                  <CheckBullet />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
           </div>
+
+          <div className="lg:col-span-7 bg-[#ebf5ff] dark:bg-slate-800/60 rounded-[28px] p-5 sm:p-8 lg:p-10 shadow-xs">
+            <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-6 sm:p-8 shadow-md grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div className="p-5 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#edf1f7] dark:border-slate-700">
+                <TrendingUp className="w-5 h-5 text-[#0976da] mb-3" />
+                <h4 className="font-bold text-[16px] text-[#161c22] dark:text-white">
+                  Sales-Informed Inventory Finance
+                </h4>
+                <p className="text-xs text-[#4c5866] dark:text-slate-300 mt-1.5 leading-relaxed">
+                  Consistent POS settlements demonstrate real store demand, helping merchants qualify for Sharia-compliant stock financing without heavy collateral.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#edf1f7] dark:border-slate-700">
+                <Fingerprint className="w-5 h-5 text-[#0976da] mb-3" />
+                <h4 className="font-bold text-[16px] text-[#161c22] dark:text-white">
+                  Next-Gen Biometric Vision
+                </h4>
+                <p className="text-xs text-[#4c5866] dark:text-slate-300 mt-1.5 leading-relaxed">
+                  Built with a roadmap toward fast, cardless fingerprint-authenticated checkout so customers can pay seamlessly even without a physical card.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#edf1f7] dark:border-slate-700 sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <ShieldCheck className="w-5 h-5 text-[#137333] shrink-0" />
+                  <div>
+                    <h4 className="font-bold text-[15px] text-[#161c22] dark:text-white">
+                      Request Terminals Directly Inside the Axoora Business App
+                    </h4>
+                    <p className="text-xs text-[#4c5866] dark:text-slate-300 mt-0.5">
+                      No web forms required — onboard, request terminals, and manage aggregators right inside the app once launched.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
+          SECTION 4: CLOSING CTA
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-4 pb-20">
+        <div className="bg-[#043e97] rounded-[28px] text-white px-6 py-16 sm:py-20 flex flex-col items-center text-center shadow-lg">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold text-white mb-4">
+            <Clock className="w-3.5 h-3.5" />
+            POS &amp; Aggregator · Coming Soon
+          </span>
+          <h2 className="text-[38px] sm:text-[52px] font-bold leading-tight tracking-tight text-white!">
+            Be First on the Axoora POS Network.
+          </h2>
+          <p className="text-base sm:text-lg text-[#d6ebff] mt-4 max-w-md">
+            Download the Axoora app or message our team on WhatsApp to stay ahead of our merchant, agent, and aggregator rollout.
+          </p>
+
+          <StoreButtons
+            tone="onBlueAlt"
+            onApp={handleApp}
+            onWhatsApp={onOpenWhatsApp}
+            className="mt-8 justify-center"
+          />
         </div>
       </section>
     </div>

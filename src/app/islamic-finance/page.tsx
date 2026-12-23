@@ -4,7 +4,7 @@ import IslamicFinanceClient from './IslamicFinanceClient';
 export const metadata: Metadata = {
   title: 'Islamic Finance | Axoora Business',
   description:
-    'Shariah-compliant Murabaha inventory and equipment financing for Nigerian businesses. Zero compounding interest, fixed transparent markup.',
+    'Sharia-compliant SME and equipment asset financing—including solar panels, hybrid energy systems, and inventory—structured via the right Sharia-compliant investment vehicle with zero compound interest.',
 };
 
 export default function IslamicFinancePage() {

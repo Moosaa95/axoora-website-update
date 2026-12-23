@@ -5,7 +5,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { ScreenType } from '../types';
 
 export type PersonalNavHeroType = 'send' | 'cards' | 'savings' | 'ajo' | 'lifestyle';
-export type BusinessNavHeroType = 'business' | 'payouts' | 'islamic-finance';
+export type BusinessNavHeroType = 'business' | 'pos-agents' | 'islamic-finance';
 
 export const SCREEN_ROUTES: Record<ScreenType, string> = {
   home: '/',

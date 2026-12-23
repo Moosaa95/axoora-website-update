@@ -179,14 +179,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     ),
                   },
                   {
-                    label: 'Many', title: 'Bulk Payouts', body: 'Pay your whole team from one file.',
+                    label: 'Business', title: 'Axoora Business', body: 'SME financing, solar assets & smart POS.',
                     foot: (
                       <button
                         type="button"
                         onClick={() => handleSegmentChange('business')}
                         className="h-[46px] w-full rounded-[10px] bg-[#0976da] hover:bg-[#043e97] transition text-white text-[14px] font-medium cursor-pointer"
                       >
-                        18 paid · ₦412,000
+                        Explore Business · Coming Soon
                       </button>
                     ),
                   },

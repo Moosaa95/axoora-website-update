@@ -65,9 +65,9 @@ export interface ContentState {
 }
 
 const DEFAULT_HERO: AdminHeroConfig = {
-  headlineBusiness: 'Pay Everyone at Once. From One File.',
+  headlineBusiness: 'Built for Businesses That Move Money.',
   subheadlineBusiness:
-    'Upload a list, fix the rows that fail, and send the rest. On the account you already have.',
+    'Business banking, Sharia-compliant SME & equipment financing, and intelligent POS terminals with aggregator networks — built to grow Nigerian commerce.',
   headlinePersonal: 'Your Everyday Money, Finally In One Place.',
   subheadlinePersonal:
     'One account for your daily spending, another for your savings, a physical and virtual card that actually works, and group contributions that track themselves.',
@@ -89,10 +89,10 @@ const DEFAULT_HERO: AdminHeroConfig = {
       route: '/personal',
     },
     business: {
-      tag: 'Business',
-      headline: 'Pay Everyone at Once. From One File.',
+      tag: 'Axoora Business',
+      headline: 'Built for Businesses That Move Money.',
       subheadline:
-        'Upload a list, fix the rows that fail, and send the rest. On the account you already have.',
+        'Business banking, Sharia-compliant SME & equipment financing, and intelligent POS terminals with aggregator networks — built to grow Nigerian commerce.',
       cta_primary: 'Get the app',
       cta_secondary: 'Start on WhatsApp',
       route: '/business',
@@ -328,7 +328,7 @@ const DEFAULT_PRODUCTS: AdminProductItem[] = [
     id: 'prod-capital',
     name: 'Non-Interest Financing',
     category: 'capital',
-    headline: 'Murabaha inventory financing without compound interest.',
+    headline: 'Sharia-compliant SME & asset financing without compound interest.',
     feeStructure: 'Cost-plus transparent margin • 0% compounding interest',
     status: 'coming-soon',
     highlight: 'CBN approved Islamic financing framework.',

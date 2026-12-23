@@ -87,7 +87,7 @@ export const PAGE_HERO_TABS = [
   { id: 'cards', label: 'Cards', route: '/cards', tag: 'Cards', icon: CreditCard },
   { id: 'savings', label: 'Savings & Ajo', route: '/savings', tag: 'Savings', icon: Wallet },
   { id: 'business', label: 'Business', route: '/business', tag: 'Business', icon: Building2 },
-  { id: 'payouts', label: 'Bulk Payouts', route: '/payouts', tag: 'Payouts', icon: Send },
+  { id: 'pos-agents', label: 'POS & Aggregator', route: '/pos-agents', tag: 'POS & Aggregator', icon: Send },
   { id: 'islamic-finance', label: 'Islamic Finance', route: '/islamic-finance', tag: 'Islamic Finance', icon: ShieldCheck },
   { id: 'fees', label: 'Bank Transfer Fees', route: '/fees', tag: 'Fees', icon: Percent },
   { id: 'security', label: 'Security', route: '/security', tag: 'Security', icon: Lock },
@@ -629,7 +629,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                         },
                         {
                           group: 'Business',
-                          title: 'Business & Bulk Payouts',
+                          title: 'Business & POS Network',
                           path: '/payouts',
                           heroKey: 'payouts',
                           desc: 'Commercial account, CSV bulk payouts & row-by-row checks',
@@ -639,7 +639,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                           title: 'Islamic Finance',
                           path: '/islamic-finance',
                           heroKey: 'islamic-finance',
-                          desc: 'Shariah-compliant Murabaha inventory & equipment financing',
+                          desc: 'Sharia-compliant SME, solar & equipment asset financing',
                         },
                         {
                           group: 'Compliance',

@@ -214,10 +214,10 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
               </div>
               <div className="p-5 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#dde3ea] dark:border-slate-700">
                 <span className="font-bold text-[#161c22] dark:text-white block mb-1.5">
-                  Non-Interest Islamic Finance (Murabaha)
+                  Non-Interest Islamic Finance
                 </span>
                 <p className="text-sm">
-                  Business trade and inventory financing is available on transparent Cost-Plus Murabaha terms with fixed markups agreed upfront and strictly zero compounding interest.
+                  SME working capital, inventory, and equipment financing (including solar panels and hybrid energy systems) are structured through the appropriate Sharia-compliant investment vehicle for each transaction, with strictly zero compound interest.
                 </p>
               </div>
             </div>
