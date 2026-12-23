@@ -115,7 +115,7 @@ export const FaqAccordionItem: React.FC<FaqAccordionItemProps> = ({
 
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
-    const textToCopy = `Q: ${item.question}\nA: ${item.answer}\nSource: Axoora Help Centre (https://wa.me/2349110002966)`;
+    const textToCopy = `Q: ${item.question}\nA: ${item.answer}\nSource: Axoora Help Centre (https://wa.me/2348138076729)`;
     navigator.clipboard.writeText(textToCopy).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
@@ -138,7 +138,7 @@ export const FaqAccordionItem: React.FC<FaqAccordionItemProps> = ({
     } else if (item.actionLink.action === 'navigate' && item.actionLink.screen && onNavigate) {
       onNavigate(item.actionLink.screen);
     } else if (item.actionLink.action === 'email') {
-      window.location.href = 'mailto:support@axoora.ai?subject=Inquiry from Axoora Help Centre';
+      window.location.href = 'mailto:Support@axoora.ai?subject=Inquiry from Axoora Help Centre';
     }
   };
 

@@ -26,11 +26,11 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
   const { theme } = useTheme();
   const { hero } = useCms();
   const isLight = theme === 'light';
-  const supportEmail = hero.siteSettings?.supportEmail || 'support@axoora.ai';
-  const supportPhone = hero.siteSettings?.supportPhone || '+2348138076729';
+  const supportEmail = hero.siteSettings?.supportEmail || 'Support@axoora.ai';
+  const supportPhone = hero.siteSettings?.supportPhone || '08138076729';
   const officeAddress =
     hero.siteSettings?.officeAddress ||
-    'Suite 08 Block C, Cappador Mall, 85 Aguiyi Ironsi Street Maitama, Abuja';
+    'Suite 08 Block C, Cappador Mall. 85 Aguiyi Ironsi Street Maitama. Abuja';
   const [activeTab, setActiveTab] = useState<LegalTab>(initialTab);
 
   useEffect(() => {
@@ -163,10 +163,10 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
                 </span>
                 <p className="text-sm">
                   To exercise any data subject right under the NDPA, contact our designated DPO at{' '}
-                  <a href="mailto:support@axoora.ai" className="text-[#0976da] underline">
-                    support@axoora.ai
+                  <a href={`mailto:${supportEmail}`} className="text-[#0976da] underline">
+                    {supportEmail}
                   </a>{' '}
-                  or call <strong className="text-[#161c22] dark:text-white">+2348138076729</strong>.
+                  or call <strong className="text-[#161c22] dark:text-white">{supportPhone}</strong>.
                 </p>
               </div>
             </div>
@@ -286,10 +286,10 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
             </h2>
             <p>
               We are committed to resolving complaints promptly and fairly. Submit any complaint via the in-app support feature, email{' '}
-              <a href="mailto:support@axoora.ai" className="text-[#0976da] underline">
-                support@axoora.ai
+              <a href={`mailto:${supportEmail}`} className="text-[#0976da] underline">
+                {supportEmail}
               </a>
-              , or telephone <strong className="text-[#161c22] dark:text-white">+2348138076729</strong>.
+              , or telephone <strong className="text-[#161c22] dark:text-white">{supportPhone}</strong>.
             </p>
             <div className="flex flex-col gap-4">
               <div className="p-4 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#dde3ea] dark:border-slate-700">

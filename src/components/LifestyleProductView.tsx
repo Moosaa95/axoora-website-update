@@ -232,7 +232,7 @@ export const LifestyleProductView: React.FC = () => {
             className="flex flex-col justify-center lg:pt-[52px] lg:pb-[48px]"
           >
             <span className="text-[13px] font-bold leading-[17px] tracking-[0.04em] text-[#d6ebff] block">
-              {lifestyleHero?.tag || 'Lifestyle'}
+              {lifestyleHero?.tag || 'Axoora Lifestyle'}
             </span>
 
             <h1 className="mt-[20px] text-[44px] sm:text-[56px] lg:text-[64px] leading-[1.04] tracking-[-0.04em] font-bold text-white!">

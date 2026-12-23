@@ -87,7 +87,7 @@ export const CareersView: React.FC = () => {
                     Apply by Email
                   </a>
                   <a
-                    href={`https://wa.me/2349110002966?text=Hello%20Axoora%20Team%2C%20I%20am%20applying%20for%20the%20role%20of%20${encodeURIComponent(role.title)}`}
+                    href={`https://wa.me/2348138076729?text=Hello%20Axoora%20Team%2C%20I%20am%20applying%20for%20the%20role%20of%20${encodeURIComponent(role.title)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full sm:w-auto px-4 py-2.5 rounded-full bg-[#14294F] hover:bg-[#1E3A6B] text-xs font-semibold text-[#00DF8F] text-center transition-colors flex items-center justify-center gap-1"

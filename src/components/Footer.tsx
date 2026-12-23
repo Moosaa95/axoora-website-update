@@ -25,11 +25,23 @@ export const Footer: React.FC<FooterProps> = ({
   const { openDownloadApp } = useNavigation();
   const { hero } = useCms();
   const social = {
-    instagram: hero.siteSettings?.instagramUrl || 'https://instagram.com/axoora_ai',
-    x: hero.siteSettings?.xUrl || 'https://x.com/axoora_ai',
-    facebook: hero.siteSettings?.facebookUrl || 'https://facebook.com/axoora.ai',
-    linkedin: hero.siteSettings?.linkedinUrl || 'https://linkedin.com/company/axoora',
+    instagram:
+      hero.siteSettings?.instagramUrl ||
+      'https://www.instagram.com/ai.axoora?knvt=YjBqZ2QzODE5Z2ht',
+    x: hero.siteSettings?.xUrl || 'https://x.com/axoora_ai?s=11',
+    facebook:
+      hero.siteSettings?.facebookUrl ||
+      'https://www.facebook.com/share/1DqN5nWgGj/?mibextid=wwXIfr',
+    linkedin:
+      hero.siteSettings?.linkedinUrl ||
+      'https://www.linkedin.com/company/orange-pay-nigeria/',
   };
+  const officeAddress =
+    hero.siteSettings?.officeAddress ||
+    'Suite 08 Block C, Cappador Mall. 85 Aguiyi Ironsi Street Maitama. Abuja';
+  const supportEmail = hero.siteSettings?.supportEmail || 'Support@axoora.ai';
+  const whatsappNumber = hero.siteSettings?.whatsappNumber || '08138076729';
+  const whatsappUrl = hero.siteSettings?.whatsappUrl || 'https://wa.me/2348138076729';
 
   const handleNav = (screen: ScreenType) => {
     onNavigate(screen);
@@ -91,7 +103,7 @@ export const Footer: React.FC<FooterProps> = ({
                 onClick={() => handleNav('lifestyle')}
                 className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
               >
-                Lifestyle
+                Axoora Lifestyle
               </button>
               <button
                 type="button"
@@ -245,11 +257,30 @@ export const Footer: React.FC<FooterProps> = ({
 
         {/* Legal & Compliance Badges Row */}
         <div className="mt-14 pt-8 border-t border-slate-700/60 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 text-[13px] sm:text-[14px] text-slate-300">
-          <div className="flex flex-col gap-1">
+          <div className="flex flex-col gap-1.5">
             <p className="text-slate-200 font-medium">Axoora Financial Technologies Limited · axoora.ai</p>
             <p className="text-xs text-slate-400">
-              Banking via CBN-licensed Rubies MFB · Insured by NDIC
+              {officeAddress}
             </p>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-300">
+              <a
+                href={`mailto:${supportEmail}`}
+                className="hover:text-white underline-offset-4 hover:underline transition"
+              >
+                {supportEmail}
+              </a>
+              <span className="text-slate-600">·</span>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-white underline-offset-4 hover:underline transition"
+              >
+                WhatsApp: {whatsappNumber}
+              </a>
+              <span className="text-slate-600">·</span>
+              <span className="text-slate-400">Banking via CBN-licensed Rubies MFB · Insured by NDIC</span>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">

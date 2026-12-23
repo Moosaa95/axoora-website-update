@@ -188,7 +188,7 @@ export const Header: React.FC<HeaderProps> = ({
                       : 'hover:text-blue-600 dark:hover:text-white'
                   }`}
                 >
-                  Lifestyle
+                  Axoora Lifestyle
                 </button>
                 <button
                   type="button"
@@ -319,7 +319,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <button onClick={handleSendClick} className={`text-left py-1 ${isSendActive ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Send (Bank on WhatsApp)</button>
                   <button onClick={handleCardsClick} className={`text-left py-1 ${isCardsActive ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Cards (Naira & USD)</button>
                   <button onClick={handleSavingsClick} className={`text-left py-1 ${isSavingsActive ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Savings & Ajo</button>
-                  <button onClick={handleLifestyleClick} className={`text-left py-1 ${isLifestyleActive ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Lifestyle</button>
+                  <button onClick={handleLifestyleClick} className={`text-left py-1 ${isLifestyleActive ? 'text-[#0976da] font-bold' : 'hover:text-blue-600'}`}>Axoora Lifestyle</button>
                   <button onClick={() => handleNav('help')} className="text-left py-1 hover:text-blue-600">Help & Support</button>
                   <button onClick={() => handleNav('about')} className="text-left py-1 hover:text-blue-600">About Us</button>
                 </>

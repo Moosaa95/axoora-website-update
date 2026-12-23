@@ -394,7 +394,7 @@ export const PersonalProductView: React.FC<PersonalProductViewProps> = ({
               onClick={() => onNavigate?.('lifestyle')}
               className="px-5 py-2.5 rounded-full bg-white text-[#0976da] font-bold text-xs sm:text-sm hover:bg-slate-50 transition flex items-center gap-1.5 shrink-0 cursor-pointer shadow-xs"
             >
-              <span>Explore Lifestyle</span>
+              <span>Explore Axoora Lifestyle</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

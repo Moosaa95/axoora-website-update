@@ -5,7 +5,7 @@ import { SITE_URL, getBreadcrumbSchema } from '../../lib/seo';
 export const metadata: Metadata = {
   title: 'Contact Us — Abuja Headquarters, WhatsApp Hotline & Support Desk',
   description:
-    'Get in touch with Axoora. Headquarters: Suite 08 Block C, Cappador Mall, 85 Aguiyi Ironsi Street, Maitama, Abuja. Support inbox: support@axoora.ai. Official WhatsApp desk: +234 911 000 2966.',
+    'Get in touch with Axoora. Headquarters: Suite 08 Block C, Cappador Mall. 85 Aguiyi Ironsi Street Maitama. Abuja. Support inbox: Support@axoora.ai. Official WhatsApp desk: 08138076729.',
   keywords: [
     'contact Axoora',
     'Axoora phone number',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     title: 'Contact Axoora Customer Desk',
     description:
-      'Suite 08 Block C, Cappador Mall, Maitama, Abuja. WhatsApp and email response within minutes.',
+      'Suite 08 Block C, Cappador Mall. 85 Aguiyi Ironsi Street Maitama. Abuja. WhatsApp and email response within minutes.',
   },
 };
 

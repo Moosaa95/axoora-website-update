@@ -610,7 +610,7 @@ export const HumanBankingPillars: React.FC<HumanBankingPillarsProps> = ({
                   <button
                     onClick={() => {
                       if (onOpenWhatsApp) onOpenWhatsApp();
-                      else window.open('https://wa.me/2349110002966?text=Hi%20Axoora', '_blank');
+                      else window.open('https://wa.me/2348138076729?text=Hi%20Axoora', '_blank');
                     }}
                     className="w-full py-3.5 rounded-xl bg-[#25D366] hover:bg-[#20BA5A] text-white font-extrabold text-sm flex items-center justify-center gap-2 transition-all cursor-pointer shadow-lg shadow-[#25D366]/25"
                   >

@@ -400,7 +400,7 @@ export const ApplyOnboardingView: React.FC<ApplyOnboardingViewProps> = ({
 
                 <div className="w-full flex flex-col gap-2.5 pt-2">
                   <a
-                    href={`https://wa.me/2349012345678?text=${encodeURIComponent(
+                    href={`https://wa.me/2348138076729?text=${encodeURIComponent(
                       `Hi Axoora! I just submitted my details (${fullName}, ${phone}).`
                     )}`}
                     target="_blank"

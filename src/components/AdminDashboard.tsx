@@ -83,7 +83,7 @@ const PRESET_MERCHANT_PHOTOS = [
 
 export const PAGE_HERO_TABS = [
   { id: 'personal', label: 'Personal & Send', route: '/send', tag: 'Personal', icon: Smartphone },
-  { id: 'lifestyle', label: 'Lifestyle', route: '/lifestyle', tag: 'Lifestyle', icon: Compass },
+  { id: 'lifestyle', label: 'Axoora Lifestyle', route: '/lifestyle', tag: 'Axoora Lifestyle', icon: Compass },
   { id: 'cards', label: 'Cards', route: '/cards', tag: 'Cards', icon: CreditCard },
   { id: 'savings', label: 'Savings & Ajo', route: '/savings', tag: 'Savings', icon: Wallet },
   { id: 'business', label: 'Business', route: '/business', tag: 'Business', icon: Building2 },
@@ -615,7 +615,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                         },
                         {
                           group: 'Personal',
-                          title: 'Lifestyle',
+                          title: 'Axoora Lifestyle',
                           path: '/lifestyle',
                           heroKey: 'lifestyle',
                           desc: 'Flight booking, ride booking, event booking & hotel booking',

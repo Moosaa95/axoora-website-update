@@ -554,7 +554,7 @@ export const DRAWER_FAQS: DrawerFaqItem[] = [
     id: 'dfaq-1',
     question: 'How do I start banking on WhatsApp with Axoora?',
     answer:
-      'Simply send "Hi" to our verified WhatsApp number (+234 911 000 2966). Our automated AI onboarding will guide you through identity verification, issue your dedicated NUBAN, and set your private 4-digit transfer PIN in less than 60 seconds.',
+      'Simply send "Hi" to our verified WhatsApp number (08138076729). Our automated AI onboarding will guide you through identity verification, issue your dedicated NUBAN, and set your private 4-digit transfer PIN in less than 60 seconds.',
     category: 'Getting Started',
     tag: 'Quick Setup',
     actionPrompt: 'Hi Axoora, I want to open an account',
@@ -661,7 +661,7 @@ export const WhatsAppCommandFaqDrawer: React.FC<WhatsAppCommandFaqDrawerProps> =
       .replace(/"$/, '')
       .replace(/\[Photo Attached\]/g, '')
       .trim();
-    const url = `https://wa.me/2349110002966?text=${encodeURIComponent(cleaned)}`;
+    const url = `https://wa.me/2348138076729?text=${encodeURIComponent(cleaned)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
@@ -713,7 +713,7 @@ export const WhatsAppCommandFaqDrawer: React.FC<WhatsAppCommandFaqDrawerProps> =
                 </span>
               </div>
               <p className={`text-xs ${isLight ? 'text-slate-500' : 'text-slate-400'}`}>
-                Send money, pay bills, and manage your account by chatting · +234 911 000 2966
+                Send money, pay bills, and manage your account by chatting · 08138076729
               </p>
             </div>
           </div>
@@ -1027,7 +1027,7 @@ export const WhatsAppCommandFaqDrawer: React.FC<WhatsAppCommandFaqDrawerProps> =
 
                     <div className="flex items-center gap-2 text-white/80">
                       <span className="text-[10px] font-mono hidden sm:inline">
-                        +234 911 000 2966
+                        08138076729
                       </span>
                     </div>
                   </div>
@@ -1231,7 +1231,7 @@ export const WhatsAppCommandFaqDrawer: React.FC<WhatsAppCommandFaqDrawerProps> =
             className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-white text-xs font-bold flex items-center justify-center gap-2 transition-transform hover:scale-102 shadow-md cursor-pointer"
           >
             <span className="material-symbols-outlined text-[16px]">chat</span>
-            <span>Chat with Axoora AI (+234 911 000 2966)</span>
+            <span>Chat with Axoora AI (08138076729)</span>
           </button>
         </div>
       </motion.div>

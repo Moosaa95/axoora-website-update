@@ -292,7 +292,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
             {
               label: 'Open WhatsApp with Officer',
               action: 'open_url',
-              url: `https://wa.me/2349110002966?text=Hello%20Axoora%20Desk!%20I%20am%20requesting%20human%20agent%20escalation.%20Ticket%20%23${ticketCode}`,
+              url: `https://wa.me/2348138076729?text=Hello%20Axoora%20Desk!%20I%20am%20requesting%20human%20agent%20escalation.%20Ticket%20%23${ticketCode}`,
               primary: true,
             },
             { label: 'Submit Phone for Callback', action: 'show_escalation_form' },
@@ -315,9 +315,9 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
             { label: 'Talk to Human Agent Now', action: 'escalate_human', primary: true },
           ];
         } else if (lower.includes('whatsapp')) {
-          reply = 'You can bank with Axoora AI directly on WhatsApp (+234 911 000 2966) — check your balance, make hands-free transfers, and buy airtime in English or Pidgin!';
+          reply = 'You can bank with Axoora AI directly on WhatsApp (08138076729) — check your balance, make hands-free transfers, and buy airtime in English or Pidgin!';
           actions = [
-            { label: 'Open WhatsApp Banking', action: 'open_url', url: 'https://wa.me/2349110002966', primary: true },
+            { label: 'Open WhatsApp Banking', action: 'open_url', url: 'https://wa.me/2348138076729', primary: true },
           ];
         } else if (lower.includes('halal') || lower.includes('riba') || lower.includes('interest')) {
           reply = 'Axoora operates on certified non-interest Islamic finance principles (Mudarabah/Murabaha). We charge 0% interest and ₦0 account maintenance fees.';
@@ -398,7 +398,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
     if (!escalateName.trim() || !escalatePhone.trim()) return;
 
     setIsSubmittingEscalation(true);
-    const waUrl = `https://wa.me/2349110002966?text=Hello%20Axoora%20Desk!%20I%20am%20${encodeURIComponent(escalateName)}%20(${encodeURIComponent(escalatePhone)}).%20I%20need%20human%20agent%20assistance%20for%20Ticket%20%23${ticketCode}.`;
+    const waUrl = `https://wa.me/2348138076729?text=Hello%20Axoora%20Desk!%20I%20am%20${encodeURIComponent(escalateName)}%20(${encodeURIComponent(escalatePhone)}).%20I%20need%20human%20agent%20assistance%20for%20Ticket%20%23${ticketCode}.`;
 
     try {
       if (sessionId) {
@@ -691,7 +691,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
 
                   <div className="pt-1.5 border-t border-[#edf1f7] text-center">
                     <a
-                      href={`https://wa.me/2349110002966?text=Hello%20Axoora%20Desk!%20I%20want%20to%20speak%20with%20a%20human%20agent.%20Ticket%20%23${ticketCode}`}
+                      href={`https://wa.me/2348138076729?text=Hello%20Axoora%20Desk!%20I%20want%20to%20speak%20with%20a%20human%20agent.%20Ticket%20%23${ticketCode}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[11px] text-[#0976da] hover:underline font-bold flex items-center justify-center gap-1"
@@ -824,7 +824,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                     <span>Start New Chat</span>
                   </button>
                   <a
-                    href={`https://wa.me/2349110002966?text=Hello%20Axoora%20Desk!%20I%20am%20following%20up%20on%20my%20chat%20session%20(Ticket%20%23${ticketCode})`}
+                    href={`https://wa.me/2348138076729?text=Hello%20Axoora%20Desk!%20I%20am%20following%20up%20on%20my%20chat%20session%20(Ticket%20%23${ticketCode})`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="py-2.5 px-3.5 rounded-xl bg-[#e6f4ea] hover:bg-[#d1edd9] text-[#137333] font-bold text-xs transition-colors flex items-center gap-1"

@@ -29,7 +29,8 @@ export const WhatsAppBankingModal: React.FC<WhatsAppBankingModalProps> = ({
 
   if (!isOpen) return null;
 
-  const phoneDigits = (COMPANY_INFO.whatsappNumber || '+2349110002966').replace(/\D/g, '');
+  const rawDigits = (COMPANY_INFO.whatsappNumber || '08138076729').replace(/\D/g, '');
+  const phoneDigits = rawDigits.startsWith('0') ? `234${rawDigits.slice(1)}` : rawDigits;
   const activeWhatsAppUrl = `https://wa.me/${phoneDigits}?text=${encodeURIComponent(selectedPrompt)}`;
 
   return (
