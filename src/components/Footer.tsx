@@ -226,64 +226,128 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        {/* Legal Statement Row */}
-        <div className="mt-14 pt-8 border-t border-slate-200/60 dark:border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] sm:text-[14px] text-[#6c7a89] dark:text-slate-400">
-          <p>Axoora Financial Technologies Limited · axoora.ai</p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+        {/* Legal & Compliance Badges Row */}
+        <div className="mt-14 pt-8 border-t border-slate-700/60 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 text-[13px] sm:text-[14px] text-slate-300">
+          <p className="text-slate-300">Axoora Financial Technologies Limited · axoora.ai</p>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {/* NDPR Certificate Badge with Logo */}
             <button
               type="button"
               onClick={() => handleLegalTab('ndpr')}
-              className="hover:text-blue-600 dark:hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white transition cursor-pointer"
             >
-              NDPR Certified
+              <img
+                src="/images/regulatory/ndpr.svg"
+                alt="NDPR Certified"
+                width={20}
+                height={20}
+                className="w-5 h-5 rounded-md shrink-0"
+              />
+              <span className="text-xs font-semibold">NDPR Certified</span>
             </button>
-            <span className="opacity-40">·</span>
+
+            {/* Authorized Lender License Badge with Logo */}
             <button
               type="button"
               onClick={() => handleLegalTab('lender')}
-              className="hover:text-blue-600 dark:hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 hover:text-white transition cursor-pointer"
             >
-              Authorized Lender Licence
+              <img
+                src="/images/regulatory/lender.svg"
+                alt="Authorized Lender Licence"
+                width={20}
+                height={20}
+                className="w-5 h-5 rounded-md shrink-0"
+              />
+              <span className="text-xs font-semibold">Authorized Lender Licence</span>
             </button>
-            <span className="opacity-40">·</span>
+
             <button
               type="button"
               onClick={() => handleLegalTab('terms')}
-              className="hover:text-blue-600 dark:hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
+              className="px-2 py-1 text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
             >
               Terms &amp; Conditions
             </button>
-            <span className="opacity-40">·</span>
+            <span className="text-slate-600">·</span>
             <button
               type="button"
               onClick={() => handleLegalTab('privacy')}
-              className="hover:text-blue-600 dark:hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
+              className="px-2 py-1 text-xs font-medium text-slate-300 hover:text-white transition cursor-pointer underline-offset-4 hover:underline"
             >
               Privacy Policy
             </button>
           </div>
         </div>
 
-        {/* Logo Lockup */}
-        <div className="mt-6">
+        {/* Bottom Row: High-Contrast Axoora Logo Lockup + Social Links */}
+        <div className="mt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
           <button
             type="button"
             onClick={() => handleNav('home')}
             className="cursor-pointer focus:outline-none flex items-center shrink-0"
             aria-label="Axoora Home"
           >
-            {isLight ? (
-              <img
-                src="/brand/lockup-light.svg"
-                alt="Axoora"
-                width={108}
-                height={27}
-                className="h-[27px] w-auto block"
-              />
-            ) : (
-              <AxooraLogo size="sm" theme="auto" />
-            )}
+            <AxooraLogo size="sm" theme="dark" />
           </button>
+
+          {/* Official Social Links: Instagram, X (Twitter), Facebook, LinkedIn */}
+          <div className="flex items-center gap-2.5">
+            {/* Instagram */}
+            <a
+              href="https://instagram.com/axoora_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Axoora on Instagram"
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-slate-200 hover:text-white flex items-center justify-center transition"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" className="w-4 h-4">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+
+            {/* X (formerly Twitter) */}
+            <a
+              href="https://x.com/axoora_ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Axoora on X (Twitter)"
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-slate-200 hover:text-white flex items-center justify-center transition"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-3.5 h-3.5">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+
+            {/* Facebook */}
+            <a
+              href="https://facebook.com/axoora.ai"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Axoora on Facebook"
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-slate-200 hover:text-white flex items-center justify-center transition"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.5V21h3.3z" />
+              </svg>
+            </a>
+
+            {/* LinkedIn */}
+            <a
+              href="https://linkedin.com/company/axoora"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Axoora on LinkedIn"
+              className="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-slate-200 hover:text-white flex items-center justify-center transition"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+                <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </footer>

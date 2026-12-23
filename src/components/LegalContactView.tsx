@@ -112,14 +112,23 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
 
         {activeTab === 'ndpr' && (
           <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-6 sm:p-10 shadow-xs flex flex-col gap-6 text-[15px] text-[#4c5866] dark:text-slate-300 leading-relaxed">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#edf1f7] dark:border-slate-800">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block">
-                  Data Protection Compliance
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white mt-1">
-                  NDPR Data Protection License
-                </h2>
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#edf1f7] dark:border-slate-800">
+              <div className="flex items-center gap-3.5">
+                <img
+                  src="/images/regulatory/ndpr.svg"
+                  alt="NDPR Certified Seal"
+                  width={48}
+                  height={48}
+                  className="w-12 h-12 rounded-xl shadow-xs shrink-0"
+                />
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block">
+                    Data Protection Compliance
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white mt-0.5">
+                    NDPR Data Protection License
+                  </h2>
+                </div>
               </div>
               <span className="px-3.5 py-1.5 rounded-full bg-[#e6f4ea] text-[#137333] text-xs font-bold">
                 NDPC / NDPA 2023 Compliant
@@ -159,14 +168,23 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
 
         {activeTab === 'lender' && (
           <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-6 sm:p-10 shadow-xs flex flex-col gap-6 text-[15px] text-[#4c5866] dark:text-slate-300 leading-relaxed">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#edf1f7] dark:border-slate-800">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block">
-                  Regulated Banking &amp; Financing
-                </span>
-                <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white mt-1">
-                  Authorized Lender &amp; MFB Partnership License
-                </h2>
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#edf1f7] dark:border-slate-800">
+              <div className="flex items-center gap-3.5">
+                <img
+                  src="/images/regulatory/lender.svg"
+                  alt="Authorized Lender License Seal"
+                  width={48}
+                  height={48}
+                  className="w-12 h-12 rounded-xl shadow-xs shrink-0"
+                />
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block">
+                    Regulated Banking &amp; Financing
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white mt-0.5">
+                    Authorized Lender &amp; MFB Partnership License
+                  </h2>
+                </div>
               </div>
               <span className="px-3.5 py-1.5 rounded-full bg-[#ebf5ff] text-[#043e97] text-xs font-bold">
                 Rubies MFB · CBN Licensed
