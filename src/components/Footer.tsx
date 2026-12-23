@@ -6,6 +6,7 @@ import { ScreenType } from '../types';
 import { AxooraLogo } from './AxooraLogo';
 import { useTheme } from '../context/ThemeContext';
 import { useNavigation } from '../context/NavigationContext';
+import { useCms } from '../context/CmsContext';
 
 interface FooterProps {
   onNavigate: (screen: ScreenType) => void;
@@ -22,6 +23,13 @@ export const Footer: React.FC<FooterProps> = ({
   const isLight = theme === 'light';
   const router = useRouter();
   const { openDownloadApp } = useNavigation();
+  const { hero } = useCms();
+  const social = {
+    instagram: hero.siteSettings?.instagramUrl || 'https://instagram.com/axoora_ai',
+    x: hero.siteSettings?.xUrl || 'https://x.com/axoora_ai',
+    facebook: hero.siteSettings?.facebookUrl || 'https://facebook.com/axoora.ai',
+    linkedin: hero.siteSettings?.linkedinUrl || 'https://linkedin.com/company/axoora',
+  };
 
   const handleNav = (screen: ScreenType) => {
     onNavigate(screen);
@@ -298,7 +306,7 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="flex items-center gap-2.5">
             {/* Instagram */}
             <a
-              href="https://instagram.com/axoora_ai"
+              href={social.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Axoora on Instagram"
@@ -313,7 +321,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* X (formerly Twitter) */}
             <a
-              href="https://x.com/axoora_ai"
+              href={social.x}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Axoora on X (Twitter)"
@@ -326,7 +334,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* Facebook */}
             <a
-              href="https://facebook.com/axoora.ai"
+              href={social.facebook}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Axoora on Facebook"
@@ -339,7 +347,7 @@ export const Footer: React.FC<FooterProps> = ({
 
             {/* LinkedIn */}
             <a
-              href="https://linkedin.com/company/axoora"
+              href={social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Axoora on LinkedIn"

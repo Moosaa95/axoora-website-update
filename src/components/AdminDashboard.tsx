@@ -47,6 +47,7 @@ import { WaitlistDataTable } from './WaitlistDataTable';
 import { TeamManagementTab } from './TeamManagementTab';
 import { LiveChatAdminTab } from './LiveChatAdminTab';
 import { FaqManagementTab } from './FaqManagementTab';
+import { SiteContentManagerTab } from './SiteContentManagerTab';
 import { WysiwygArticleEditor } from './WysiwygArticleEditor';
 import { ConfirmModal } from './ConfirmModal';
 import { AdminCardsSkeleton } from './AdminSkeleton';
@@ -67,6 +68,7 @@ interface AdminDashboardProps {
 export type AdminTab =
   | 'overview'
   | 'hero'
+  | 'site-content'
   | 'chat'
   | 'team'
   | 'faqs';
@@ -126,6 +128,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       const validTabs: AdminTab[] = [
         'overview',
         'hero',
+        'site-content',
         'chat',
         'team',
         'faqs',
@@ -247,6 +250,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       icon: Megaphone,
       badge: hero.announcementActive ? 'Live' : 'Off',
       reflectsOn: 'Personal, Lifestyle, Business, Payouts & Islamic Finance',
+    },
+    {
+      id: 'site-content',
+      label: 'Fees, Links & Settings',
+      icon: Percent,
+      badge: 'Live',
+      reflectsOn: 'Bank Transfer Fees, App Store URLs, Social Links & Contact',
     },
     {
       id: 'faqs',
@@ -973,6 +983,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
                   </form>
                 );
               })()}
+
+              {/* ========================================================= */}
+              {/* 7. FEES, LINKS & WEBSITE SETTINGS */}
+              {/* ========================================================= */}
+              {activeTab === 'site-content' && <SiteContentManagerTab showToast={showToast} />}
 
               {/* ========================================================= */}
               {/* 8. LIVE CHAT & AI ESCALATION DESK */}

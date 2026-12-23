@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useNavigation } from '../context/NavigationContext';
+import { useCms } from '../context/CmsContext';
 import { StoreButtons, CheckBullet, PhoneFrame, PhoneStatusBar } from './home/shared';
 
 const IslamicFinancePhone: React.FC = () => {
@@ -150,6 +151,11 @@ export const IslamicFinanceProductView: React.FC = () => {
   const { theme } = useTheme();
   const isLight = theme === 'light';
   const { openWhatsApp, openDownloadApp } = useNavigation();
+  const { hero } = useCms();
+  const islamicHero = hero.pageHeroes?.['islamic-finance'];
+  const sampleCost = hero.siteSettings?.murabahaSampleAmount || '₦2,500,000.00';
+  const sampleMarkup = hero.siteSettings?.murabahaSampleMarkup || '₦225,000.00';
+  const sampleTenor = hero.siteSettings?.murabahaSampleTenor || '6 Monthly Instalments';
 
   return (
     <div
@@ -175,7 +181,7 @@ export const IslamicFinanceProductView: React.FC = () => {
               transition={{ duration: 0.4, delay: 0.1 }}
               className="text-[13px] font-bold leading-[17px] tracking-[0.04em] text-[#d6ebff] block"
             >
-              Islamic Finance
+              {islamicHero?.tag || 'Islamic Finance'}
             </motion.span>
 
             <motion.h1
@@ -184,7 +190,7 @@ export const IslamicFinanceProductView: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="mt-[20px] text-[44px] sm:text-[56px] lg:text-[64px] leading-[1.04] tracking-[-0.04em] font-bold text-white!"
             >
-              Grow Your Trade. Zero Interest.
+              {islamicHero?.headline || 'Grow Your Trade. Zero Interest.'}
             </motion.h1>
 
             <motion.p
@@ -193,7 +199,8 @@ export const IslamicFinanceProductView: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="mt-5 text-[18px] leading-[1.6] text-[#d6ebff] max-w-[540px]"
             >
-              Shariah-compliant Murabaha inventory and equipment financing. Axoora buys from your supplier and sells to you at a fixed, transparent markup agreed before you sign.
+              {islamicHero?.subheadline ||
+                'Shariah-compliant Murabaha inventory and equipment financing. Axoora buys from your supplier and sells to you at a fixed, transparent markup agreed before you sign.'}
             </motion.p>
 
             <motion.div
@@ -322,10 +329,9 @@ export const IslamicFinanceProductView: React.FC = () => {
 
               <div className="divide-y divide-[#edf1f7] dark:divide-slate-800 mt-2 text-[14px]">
                 {[
-                  { label: 'Asset / Invoice Cost Paid to Supplier', value: '₦2,500,000.00' },
-                  { label: 'Agreed Fixed Murabaha Markup', value: '₦225,000.00' },
-                  { label: 'Total Contract Price (Locked)', value: '₦2,725,000.00' },
-                  { label: 'Repayment Schedule', value: '6 × ₦454,166.67 / mo' },
+                  { label: 'Asset / Invoice Cost Paid to Supplier', value: sampleCost },
+                  { label: 'Agreed Fixed Murabaha Markup', value: sampleMarkup },
+                  { label: 'Repayment Schedule', value: sampleTenor },
                   { label: 'Compounding Interest / Hidden Fees', value: '₦0.00' },
                 ].map((row) => (
                   <div key={row.label} className="py-3.5 flex items-center justify-between gap-4">

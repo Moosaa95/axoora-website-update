@@ -3,6 +3,7 @@
 import React from 'react';
 import { ScreenType } from '../types';
 import { useTheme } from '../context/ThemeContext';
+import { useNavigation } from '../context/NavigationContext';
 import { BusinessHome } from './home/BusinessHome';
 
 interface BusinessProductViewProps {
@@ -13,11 +14,11 @@ interface BusinessProductViewProps {
 }
 
 export const BusinessProductView: React.FC<BusinessProductViewProps> = ({
-  onOpenWaitlist,
   onOpenWhatsApp,
   onOpenDownloadApp,
 }) => {
   const { theme } = useTheme();
+  const { openDownloadApp } = useNavigation();
   const isLight = theme === 'light';
 
   return (
@@ -27,7 +28,7 @@ export const BusinessProductView: React.FC<BusinessProductViewProps> = ({
       }`}
     >
       <BusinessHome
-        onOpenDownloadApp={onOpenDownloadApp ?? (() => onOpenWaitlist('business'))}
+        onOpenDownloadApp={onOpenDownloadApp ?? openDownloadApp}
         onOpenWhatsApp={onOpenWhatsApp}
       />
     </div>

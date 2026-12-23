@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useNavigation } from '../context/NavigationContext';
+import { useCms } from '../context/CmsContext';
 import { StoreButtons, CheckBullet, PhoneFrame, PhoneStatusBar } from './home/shared';
 
 const LifestyleBookingPhone: React.FC = () => {
@@ -183,6 +184,8 @@ export const LifestyleProductView: React.FC = () => {
   const { theme } = useTheme();
   const isLight = theme === 'light';
   const { openWhatsApp, openDownloadApp } = useNavigation();
+  const { hero } = useCms();
+  const lifestyleHero = hero.pageHeroes?.lifestyle;
 
   const offerings = [
     {
@@ -229,15 +232,16 @@ export const LifestyleProductView: React.FC = () => {
             className="flex flex-col justify-center lg:pt-[52px] lg:pb-[48px]"
           >
             <span className="text-[13px] font-bold leading-[17px] tracking-[0.04em] text-[#d6ebff] block">
-              Lifestyle
+              {lifestyleHero?.tag || 'Lifestyle'}
             </span>
 
             <h1 className="mt-[20px] text-[44px] sm:text-[56px] lg:text-[64px] leading-[1.04] tracking-[-0.04em] font-bold text-white!">
-              Flights, Rides, Events &amp; Hotels. One Wallet.
+              {lifestyleHero?.headline || 'Flights, Rides, Events & Hotels. One Wallet.'}
             </h1>
 
             <p className="mt-5 text-[18px] leading-[1.6] text-[#d6ebff] max-w-[540px]">
-              Book flights, hail rides, grab event tickets, and reserve hotels without switching apps or typing card details twice.
+              {lifestyleHero?.subheadline ||
+                'Book flights, hail rides, grab event tickets, and reserve hotels without switching apps or typing card details twice.'}
             </p>
 
             <StoreButtons

@@ -14,7 +14,44 @@ import {
   AdminStepItem,
   AdminMerchantItem,
   AdminProductItem,
+  SiteSettingsConfig,
 } from '../../context/CmsContext';
+
+export const DEFAULT_SITE_SETTINGS: SiteSettingsConfig = {
+  bankTransferFees: [
+    { what: 'Transfer between Axoora accounts', cost: 'Free (₦0)' },
+    { what: 'Transfer to other Nigerian banks (up to ₦5,000)', cost: '₦10.00 + VAT' },
+    { what: 'Transfer to other Nigerian banks (₦5,001 – ₦50,000)', cost: '₦25.00 + VAT' },
+    { what: 'Transfer to other Nigerian banks (above ₦50,000)', cost: '₦50.00 + VAT' },
+    { what: 'Bulk payout transfers (per recipient)', cost: 'Standard NIP tier fee' },
+    { what: 'Electronic Money Transfer Levy (₦10,000+ inflows)', cost: '₦50.00 (CBN statutory)' },
+    { what: 'A transfer that fails or is reversed', cost: '₦0 (Instant full refund)' },
+  ],
+  everydayFees: [
+    { what: 'Account opening & monthly maintenance', cost: 'Free (₦0)' },
+    { what: 'SMS & WhatsApp transaction alerts', cost: 'Free (₦0)' },
+    { what: 'Airtime and mobile data', cost: 'Free (₦0)' },
+    { what: 'Electricity, TV and water bills', cost: '₦100.00' },
+    { what: 'Savings plan, to open & maintain', cost: 'Free (₦0)' },
+    { what: 'Ajo circle, to run', cost: 'Free (₦0)' },
+    { what: 'Naira card issuance & replacement', cost: '₦1,000.00' },
+    { what: 'Dollar virtual card issuance', cost: '$3.00 one-time' },
+  ],
+  appStoreUrl: 'https://apps.apple.com',
+  googlePlayUrl: 'https://play.google.com/store',
+  whatsappNumber: '+2348138076729',
+  whatsappUrl: 'https://wa.me/2348138076729',
+  supportEmail: 'support@axoora.ai',
+  supportPhone: '+2348138076729',
+  officeAddress: 'Suite 08 Block C, Cappador Mall, 85 Aguiyi Ironsi Street Maitama, Abuja',
+  instagramUrl: 'https://instagram.com/axoora_ai',
+  xUrl: 'https://x.com/axoora_ai',
+  facebookUrl: 'https://facebook.com/axoora.ai',
+  linkedinUrl: 'https://linkedin.com/company/axoora',
+  murabahaSampleAmount: '₦2,500,000.00',
+  murabahaSampleMarkup: '₦225,000.00',
+  murabahaSampleTenor: '6 Monthly Instalments',
+};
 
 export interface ContentState {
   hero: AdminHeroConfig;
@@ -40,6 +77,7 @@ const DEFAULT_HERO: AdminHeroConfig = {
   ctaTextPrimary: 'Get the app',
   ctaTextSecondary: 'Start on WhatsApp',
   trustLine: COMPANY_INFO.trustLine,
+  siteSettings: DEFAULT_SITE_SETTINGS,
   pageHeroes: {
     personal: {
       tag: 'Personal',
@@ -393,6 +431,11 @@ export const fetchBackendCmsThunk = createAsyncThunk<
     let steps: AdminStepItem[] | null = null;
     if (data?.hero?.headline_business) {
       const h: HeroConfigApi = data.hero;
+      const rawPageHeroes: Record<string, any> = (h.page_heroes as any) || {};
+      const extractedSiteSettings: SiteSettingsConfig = rawPageHeroes._site_settings
+        ? { ...DEFAULT_SITE_SETTINGS, ...rawPageHeroes._site_settings }
+        : DEFAULT_SITE_SETTINGS;
+      const { _site_settings: _ignored, ...cleanPageHeroes } = rawPageHeroes;
       hero = {
         headlineBusiness: h.headline_business,
         subheadlineBusiness: h.subheadline_business,
@@ -403,7 +446,11 @@ export const fetchBackendCmsThunk = createAsyncThunk<
         ctaTextPrimary: h.cta_text_primary,
         ctaTextSecondary: h.cta_text_secondary,
         trustLine: h.trust_line,
-        pageHeroes: (h.page_heroes as any) || DEFAULT_HERO.pageHeroes,
+        pageHeroes:
+          Object.keys(cleanPageHeroes).length > 0
+            ? (cleanPageHeroes as any)
+            : DEFAULT_HERO.pageHeroes,
+        siteSettings: extractedSiteSettings,
       };
       if (
         Array.isArray(h.onboarding_steps) &&

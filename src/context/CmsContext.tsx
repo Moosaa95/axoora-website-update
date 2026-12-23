@@ -69,6 +69,30 @@ export interface PageHeroItem {
   route?: string;
 }
 
+export interface FeeRowConfig {
+  what: string;
+  cost: string;
+}
+
+export interface SiteSettingsConfig {
+  bankTransferFees: FeeRowConfig[];
+  everydayFees: FeeRowConfig[];
+  appStoreUrl: string;
+  googlePlayUrl: string;
+  whatsappNumber: string;
+  whatsappUrl: string;
+  supportEmail: string;
+  supportPhone: string;
+  officeAddress: string;
+  instagramUrl: string;
+  xUrl: string;
+  facebookUrl: string;
+  linkedinUrl: string;
+  murabahaSampleAmount: string;
+  murabahaSampleMarkup: string;
+  murabahaSampleTenor: string;
+}
+
 export interface AdminHeroConfig {
   headlineBusiness: string;
   subheadlineBusiness: string;
@@ -80,6 +104,7 @@ export interface AdminHeroConfig {
   ctaTextSecondary: string;
   trustLine: string;
   pageHeroes?: Record<string, PageHeroItem>;
+  siteSettings?: SiteSettingsConfig;
 }
 
 export interface AdminLeadItem {
@@ -149,6 +174,10 @@ export const CmsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const updateHero = (patch: Partial<AdminHeroConfig>) => {
     dispatch(updateHeroAction(patch));
     const merged = { ...hero, ...patch };
+    const serializedPageHeroes: Record<string, any> = {
+      ...(merged.pageHeroes || {}),
+      ...(merged.siteSettings ? { _site_settings: merged.siteSettings } : {}),
+    };
     contentApi
       .updateHero({
         headline_business: merged.headlineBusiness,
@@ -160,7 +189,7 @@ export const CmsProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         cta_text_primary: merged.ctaTextPrimary,
         cta_text_secondary: merged.ctaTextSecondary,
         trust_line: merged.trustLine,
-        page_heroes: merged.pageHeroes as any,
+        page_heroes: serializedPageHeroes,
       })
       .catch(() => {});
   };

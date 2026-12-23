@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { AlertTriangle, ChevronDown } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useNavigation } from '../context/NavigationContext';
+import { useCms } from '../context/CmsContext';
 import { StoreButtons } from './home/shared';
 
 interface FeeRow {
@@ -64,6 +65,15 @@ export const FeesProductView: React.FC = () => {
   const { theme } = useTheme();
   const isLight = theme === 'light';
   const { openWhatsApp, openDownloadApp } = useNavigation();
+  const { hero } = useCms();
+
+  const liveBankTransferFees = hero.siteSettings?.bankTransferFees?.length
+    ? hero.siteSettings.bankTransferFees
+    : bankTransferFees;
+  const liveEverydayFees = hero.siteSettings?.everydayFees?.length
+    ? hero.siteSettings.everydayFees
+    : feeData;
+  const feesHero = hero.pageHeroes?.fees;
 
   // Keep all FAQs open by default matching Figma Image 10, with toggle capability
   const [openFaqs, setOpenFaqs] = useState<Record<string, boolean>>({
@@ -91,15 +101,15 @@ export const FeesProductView: React.FC = () => {
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-2 pb-8">
         <div className="bg-[#043e97] rounded-[28px] overflow-hidden py-16 sm:py-20 lg:py-24 px-6 sm:px-12 text-white shadow-[0_20px_50px_rgba(2,15,46,0.1)] flex flex-col items-center justify-center text-center">
           <span className="text-[13px] font-bold text-[#d6ebff] tracking-wide block mb-3">
-            Fees
+            {feesHero?.tag || 'Fees'}
           </span>
 
           <h1 className="text-[52px] sm:text-[72px] lg:text-[84px] font-bold leading-[0.96] tracking-[-0.04em] select-none text-white! mb-6">
-            What It Costs.
+            {feesHero?.headline || 'What It Costs.'}
           </h1>
 
           <p className="text-[18px] sm:text-[20px] text-[#d6ebff] font-normal leading-[1.6] max-w-2xl mx-auto">
-            One table, in plain words. You see any fee on the confirm screen before you agree to it.
+            {feesHero?.subheadline || 'One table, in plain words. You see any fee on the confirm screen before you agree to it.'}
           </p>
         </div>
       </section>
@@ -121,7 +131,7 @@ export const FeesProductView: React.FC = () => {
 
           {/* Table Body */}
           <div className="divide-y divide-[#edf1f7] dark:divide-slate-800/80">
-            {bankTransferFees.map((item, idx) => (
+            {liveBankTransferFees.map((item, idx) => (
               <div
                 key={idx}
                 className="flex justify-between items-center py-4.5 transition hover:bg-slate-50/50 dark:hover:bg-slate-800/30 px-1 -mx-1 rounded-lg gap-4"
@@ -155,7 +165,7 @@ export const FeesProductView: React.FC = () => {
 
           {/* Table Body */}
           <div className="divide-y divide-[#edf1f7] dark:divide-slate-800/80">
-            {feeData.map((item, idx) => (
+            {liveEverydayFees.map((item, idx) => (
               <div
                 key={idx}
                 className="flex justify-between items-center py-4.5 transition hover:bg-slate-50/50 dark:hover:bg-slate-800/30 px-1 -mx-1 rounded-lg"

@@ -4,6 +4,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { AppleAppStoreBadge, GooglePlayBadge } from './StoreBadges';
 import { useTheme } from '../context/ThemeContext';
+import { useCms } from '../context/CmsContext';
 
 interface AppDownloadModalProps {
   isOpen: boolean;
@@ -19,7 +20,11 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
   isBusiness = false,
 }) => {
   const { theme } = useTheme();
+  const { hero } = useCms();
   const isLight = theme === 'light';
+  const appStoreUrl = hero.siteSettings?.appStoreUrl || 'https://apps.apple.com';
+  const googlePlayUrl = hero.siteSettings?.googlePlayUrl || 'https://play.google.com/store';
+  const whatsappBaseUrl = hero.siteSettings?.whatsappUrl || 'https://wa.me/2348138076729';
 
   if (!isOpen) return null;
 
@@ -110,7 +115,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
 
         {/* Direct 1-Tap WhatsApp AI Launch */}
         <a
-          href={`https://wa.me/2349012345678?text=${encodeURIComponent(
+          href={`${whatsappBaseUrl}?text=${encodeURIComponent(
             'Hi Axoora AI! I want to open an Axoora account and activate zero-fee transfers.'
           )}`}
           target="_blank"
@@ -125,7 +130,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
         {/* Store Badges */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
           <a
-            href="https://apps.apple.com"
+            href={appStoreUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}
@@ -137,7 +142,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
             />
           </a>
           <a
-            href="https://play.google.com/store"
+            href={googlePlayUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={onClose}

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { COMPANY_INFO } from '../data/mockData';
 import { useTheme } from '../context/ThemeContext';
+import { useCms } from '../context/CmsContext';
 import { TermsOfServiceContent } from './legal/TermsOfServiceContent';
 import { PrivacyPolicyContent } from './legal/PrivacyPolicyContent';
 
@@ -23,7 +24,13 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
   initialTab = 'terms',
 }) => {
   const { theme } = useTheme();
+  const { hero } = useCms();
   const isLight = theme === 'light';
+  const supportEmail = hero.siteSettings?.supportEmail || 'support@axoora.ai';
+  const supportPhone = hero.siteSettings?.supportPhone || '+2348138076729';
+  const officeAddress =
+    hero.siteSettings?.officeAddress ||
+    'Suite 08 Block C, Cappador Mall, 85 Aguiyi Ironsi Street Maitama, Abuja';
   const [activeTab, setActiveTab] = useState<LegalTab>(initialTab);
 
   useEffect(() => {
@@ -231,14 +238,14 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
                 <span className="font-bold text-[#161c22] dark:text-white">
                   Axoora Financial Technologies Limited
                 </span>
-                <span>Suite 08 Block C, Cappador Mall, 85 Aguiyi Ironsi Street Maitama, Abuja</span>
+                <span>{officeAddress}</span>
               </div>
 
               <div className="flex flex-col gap-1.5">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0976da]">
                   Telephone &amp; Support Desk
                 </span>
-                <span className="font-bold text-[#161c22] dark:text-white">+2348138076729</span>
+                <span className="font-bold text-[#161c22] dark:text-white">{supportPhone}</span>
                 <span>In-app support, WhatsApp banking &amp; complaints desk</span>
               </div>
 
@@ -246,8 +253,8 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
                 <span className="text-xs font-bold uppercase tracking-wider text-[#0976da]">
                   Customer Support &amp; DPO
                 </span>
-                <a href="mailto:support@axoora.ai" className="text-[#0976da] font-semibold underline">
-                  support@axoora.ai
+                <a href={`mailto:${supportEmail}`} className="text-[#0976da] font-semibold underline">
+                  {supportEmail}
                 </a>
                 <span>Account inquiries, NDPA rights requests &amp; dispute resolution</span>
               </div>
