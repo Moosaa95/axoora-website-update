@@ -225,23 +225,30 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   <div className="border border-white/15 bg-white/5 rounded-[14px] px-4 py-4 flex flex-col gap-3">
                     <p className="text-[13px] leading-[21px] text-[#d6ebff]">
                       <strong className="text-white font-bold">Licence &amp; Deposit Protection:</strong>{' '}
-                      Banking services are provided through <strong className="text-white">Rubies Microfinance Bank Limited</strong>, licensed by the <strong className="text-white">Central Bank of Nigeria (CBN)</strong>. Eligible deposits are insured by the <strong className="text-white">NDIC</strong> up to ₦200,000 per depositor. Data protection is regulated by the <strong className="text-white">NDPC</strong> under the NDPA 2023.
+                      Banking services are provided through <strong className="text-white">Rubies Microfinance Bank Limited</strong>, licensed by the <strong className="text-white">Central Bank of Nigeria (CBN)</strong> and insured by the <strong className="text-white">NDIC</strong>.
                     </p>
                     <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white text-[#161c22]">
+                      <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white text-[#161c22]">
+                        <img
+                          src="/images/regulatory/cbn.svg"
+                          alt="Central Bank of Nigeria (CBN)"
+                          className="h-5 w-auto object-contain"
+                        />
+                        <span className="text-[11px] font-bold text-[#161c22]">CBN Licensed</span>
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-[#161c22]">
+                        <img
+                          src="/images/regulatory/ndic.svg"
+                          alt="Nigeria Deposit Insurance Corporation (NDIC)"
+                          className="h-4 w-auto object-contain"
+                        />
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white text-[#161c22]">
                         <img
                           src="/images/regulatory/ndpc-logo.jpg"
                           alt="NDPC - Nigeria Data Protection Commission"
-                          className="h-5 w-auto object-contain"
+                          className="h-4.5 w-auto object-contain"
                         />
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-[11px] font-bold text-white">
-                        <img
-                          src="/images/regulatory/lender.svg"
-                          alt="Authorized Lender Licence"
-                          className="w-4 h-4 rounded-xs"
-                        />
-                        <span>CBN-Licensed MFB Partner · NDIC Insured</span>
                       </span>
                     </div>
                   </div>

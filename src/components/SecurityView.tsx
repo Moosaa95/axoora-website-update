@@ -358,31 +358,33 @@ export const SecurityView: React.FC = () => {
               Regulated Banking. NDIC Insured. NDPC Compliant.
             </h3>
             <p className="mt-3 text-[15px] leading-relaxed text-[#4c5866] dark:text-slate-300">
-              Banking services are delivered in partnership with Rubies Microfinance Bank Limited (CBN-licensed). Eligible deposits are insured by the NDIC up to ₦200,000 per depositor under the NDIC Act 2023.
+              Banking services are delivered in partnership with Rubies Microfinance Bank Limited, licensed by the Central Bank of Nigeria (CBN) and insured by the NDIC.
             </p>
           </div>
 
-          <div className="border border-[#dde3ea] dark:border-slate-700 rounded-2xl p-6 bg-[#f7f9fb] dark:bg-slate-800/40 flex flex-col gap-4">
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="bg-white px-3 py-1.5 rounded-xl border border-[#dde3ea] shadow-2xs">
-                <img
-                  src="/images/regulatory/ndpc-logo.jpg"
-                  alt="NDPC - Nigeria Data Protection Commission"
-                  className="h-7 w-auto object-contain"
-                />
-              </div>
-              <div className="inline-flex items-center gap-2 bg-white px-3 py-2 rounded-xl border border-[#dde3ea] shadow-2xs">
-                <img
-                  src="/images/regulatory/lender.svg"
-                  alt="Authorized Lender Licence"
-                  className="w-5 h-5 rounded-sm"
-                />
-                <span className="text-xs font-bold text-[#161c22]">Authorized Lender &amp; MFB Partner</span>
-              </div>
+          <div className="border border-[#dde3ea] dark:border-slate-700 rounded-2xl p-6 bg-[#f7f9fb] dark:bg-slate-800/40 flex flex-wrap items-center gap-3">
+            <div className="inline-flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl border border-[#dde3ea] shadow-2xs">
+              <img
+                src="/images/regulatory/cbn.svg"
+                alt="Central Bank of Nigeria (CBN)"
+                className="h-6 w-auto object-contain"
+              />
+              <span className="text-xs font-bold text-[#161c22]">CBN Licensed</span>
             </div>
-            <p className="text-[13px] leading-relaxed text-[#4c5866] dark:text-slate-300">
-              Data protection and privacy are governed under the Nigeria Data Protection Act 2023 (NDPA) and supervised by the Nigeria Data Protection Commission (NDPC).
-            </p>
+            <div className="inline-flex items-center bg-white px-3.5 py-2.5 rounded-xl border border-[#dde3ea] shadow-2xs">
+              <img
+                src="/images/regulatory/ndic.svg"
+                alt="Nigeria Deposit Insurance Corporation (NDIC)"
+                className="h-5 w-auto object-contain"
+              />
+            </div>
+            <div className="inline-flex items-center bg-white px-3 py-1.5 rounded-xl border border-[#dde3ea] shadow-2xs">
+              <img
+                src="/images/regulatory/ndpc-logo.jpg"
+                alt="NDPC - Nigeria Data Protection Commission"
+                className="h-6 w-auto object-contain"
+              />
+            </div>
           </div>
         </div>
       </section>
