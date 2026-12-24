@@ -17,6 +17,7 @@ import {
 import { useTheme } from '../context/ThemeContext';
 import { useNavigation } from '../context/NavigationContext';
 import { useCms } from '../context/CmsContext';
+import { FAQ_LIST } from '../data/mockData';
 import { StoreButtons } from './home/shared';
 
 interface TopicItem {
@@ -34,7 +35,7 @@ const topics: TopicItem[] = [
   {
     icon: ArrowUpRight,
     title: 'Sending Money',
-    desc: 'Transfers, schedules, bulk payouts and failures.',
+    desc: 'Instant transfers, bill payments, automations, and receipts.',
   },
   {
     icon: CreditCard,
@@ -64,28 +65,11 @@ interface FaqItem {
   a: string;
 }
 
-const defaultHelpFaqs: FaqItem[] = [
-  {
-    id: 'faq-transfer-pending',
-    q: 'My transfer is still pending. What now?',
-    a: 'A stalled transfer gets a deadline. It settles by then, or it is reversed to your wallet.',
-  },
-  {
-    id: 'faq-name-mismatch',
-    q: 'The name on the account did not match. Can I still send?',
-    a: 'You will see the name the bank returned. If it is not who you meant, stop and check before you approve.',
-  },
-  {
-    id: 'faq-raise-limit',
-    q: 'How do I raise my limit?',
-    a: 'Your tier sets your limit. Account in the app shows your tier and what the next one gives you.',
-  },
-  {
-    id: 'faq-money-not-arrive',
-    q: 'Someone sent money and it did not arrive.',
-    a: 'If it would push you past your tier cap it is turned back at the sender, so it never lands.',
-  },
-];
+const defaultHelpFaqs: FaqItem[] = FAQ_LIST.map((f) => ({
+  id: f.id,
+  q: f.question,
+  a: f.answer,
+}));
 
 export const HelpView: React.FC = () => {
   const { theme } = useTheme();
@@ -243,7 +227,7 @@ export const HelpView: React.FC = () => {
                       transition={{ duration: 0.2 }}
                       className="overflow-hidden"
                     >
-                      <p className="text-[15px] leading-relaxed text-[#4c5866] dark:text-slate-300 mt-3 pt-1">
+                      <p className="text-[15px] leading-relaxed text-[#4c5866] dark:text-slate-300 mt-3 pt-1 whitespace-pre-line">
                         {faq.a}
                       </p>
                     </motion.div>
