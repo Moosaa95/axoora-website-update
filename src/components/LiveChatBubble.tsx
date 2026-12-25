@@ -3,6 +3,8 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { COMPANY_INFO } from '../data/mockData';
+import { useCms } from '../context/CmsContext';
+import { answerFromKnowledgeBase } from '../lib/axooraKnowledge';
 import {
   sendChatMessage,
   escalateChatToHuman,
@@ -28,6 +30,7 @@ interface Message {
   time: string;
   suggestedActions?: SuggestedAction[];
   isEscalationTrigger?: boolean;
+  feedback?: 'up' | 'down';
 }
 
 interface LiveChatBubbleProps {
@@ -40,6 +43,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
   onOpenWhatsApp,
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const { faqs: cmsFaqs, hero: cmsHero } = useCms();
   const [isDismissed, setIsDismissed] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>('');
   const [rated, setRated] = useState<'good' | 'bad' | null>(null);
@@ -234,107 +238,116 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
     if (!textToSend) setInputValue('');
     setIsTyping(true);
 
-    try {
-      // 1. Send to Django REST Framework backend
-      const res = await sendChatMessage({
-        text: userText,
-        sessionId: sessionId,
-      });
+    // Build recent conversation turns for AI memory
+    const historyTurns = messages
+      .filter((m) => m.sender === 'user' || m.sender === 'bot')
+      .slice(-8)
+      .map((m) => ({
+        role: m.sender === 'user' ? ('user' as const) : ('assistant' as const),
+        content: m.text,
+      }));
 
-      if (res.session_id) {
-        setSessionId(res.session_id);
-        try {
-          sessionStorage.setItem('axoora_chat_session', res.session_id);
-        } catch {}
-      }
+    // If escalated to a live human officer, route through Django Live Chat Desk
+    if (isEscalated) {
+      try {
+        const res = await sendChatMessage({
+          text: userText,
+          sessionId: sessionId,
+        });
 
-      if (res.ticket_code) {
-        setTicketCode(res.ticket_code);
-      }
+        if (res.session_id) {
+          setSessionId(res.session_id);
+          try {
+            sessionStorage.setItem('axoora_chat_session', res.session_id);
+          } catch {}
+        }
 
-      if (res.status === 'escalated' || res.status === 'human_active' || res.reply.is_escalation_trigger) {
-        setIsEscalated(true);
-      } else {
-        setIsEscalated(false);
-      }
-
-      setIsTyping(false);
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: res.reply.id || (Date.now() + 1).toString(),
-          sender: res.reply.sender === 'agent' ? 'agent' : res.reply.sender === 'system' ? 'system' : 'bot',
-          text: res.reply.text,
-          time: res.reply.time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          suggestedActions: res.reply.suggested_actions,
-          isEscalationTrigger: res.reply.is_escalation_trigger,
-        },
-      ]);
-    } catch {
-      // 2. Intelligent local fallback if backend server is connecting or offline
-      setTimeout(() => {
-        let reply = 'Thank you for reaching out! Our team is processing your inquiry with NIBSS verification.';
-        let actions: SuggestedAction[] = [
-          { label: '👤 Talk to Human Agent', action: 'escalate_human', primary: true },
-        ];
-        const lower = userText.toLowerCase();
-
-        if (
-          lower.includes('human') ||
-          lower.includes('agent') ||
-          lower.includes('person') ||
-          lower.includes('speak to someone') ||
-          lower.includes('talk to someone')
-        ) {
-          setIsEscalated(true);
-          reply = `I understand you would like to speak directly with an actual human support agent! I have initiated priority escalation (Ticket #${ticketCode}). You can chat with our Maitama desk directly on WhatsApp or enter your phone number below for an instant callback.`;
-          actions = [
-            {
-              label: 'Open WhatsApp with Officer',
-              action: 'open_url',
-              url: `https://wa.me/2348138076729?text=Hello%20Axoora%20Desk!%20I%20am%20requesting%20human%20agent%20escalation.%20Ticket%20%23${ticketCode}`,
-              primary: true,
-            },
-            { label: 'Submit Phone for Callback', action: 'show_escalation_form' },
-          ];
-        } else if (lower.includes('pos') || lower.includes('terminal')) {
-          reply = 'The Apex POS terminal includes dual-eSIM (MTN & Airtel) with 0.4% flat capped rate and instant 0s NIBSS settlement. Delivery takes under 48 hours to any Nigerian state.';
-          actions = [
-            { label: 'Request Apex POS', action: 'open_apply', interest: 'pos-agent' },
-            { label: 'Talk to Human Agent', action: 'escalate_human' },
-          ];
-        } else if (lower.includes('account') || lower.includes('open') || lower.includes('business')) {
-          reply = 'You can open a verified Business or Personal account in under 2 minutes with your phone number and BVN/NIN. All deposits are insured by NDIC.';
-          actions = [
-            { label: 'Join Waitlist', action: 'open_waitlist' },
-            { label: 'Talk to Human Agent', action: 'escalate_human' },
-          ];
-        } else if (lower.includes('transfer') || lower.includes('fail') || lower.includes('pending') || lower.includes('dispute')) {
-          reply = 'Transfers settle within 0.9s on our direct NIBSS bridge. If a recipient bank experiences external downtime, we generate an instant verifiable session ID proof you can share immediately.';
-          actions = [
-            { label: 'Talk to Human Agent Now', action: 'escalate_human', primary: true },
-          ];
-        } else if (lower.includes('whatsapp')) {
-          reply = 'You can bank with Axoora AI directly on WhatsApp (08138076729) — check your balance, make hands-free transfers, and buy airtime in English or Pidgin!';
-          actions = [
-            { label: 'Open WhatsApp Banking', action: 'open_url', url: 'https://wa.me/2348138076729', primary: true },
-          ];
-        } else if (lower.includes('halal') || lower.includes('riba') || lower.includes('interest')) {
-          reply = 'Axoora structures SME and asset financing (including solar panels, hybrid energy systems, and inventory) using the appropriate Sharia-compliant investment vehicle for each transaction, with zero compound interest.';
+        if (res.ticket_code) {
+          setTicketCode(res.ticket_code);
         }
 
         setIsTyping(false);
         setMessages((prev) => [
           ...prev,
           {
-            id: (Date.now() + 1).toString(),
-            sender: 'bot',
-            text: reply,
-            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            suggestedActions: actions,
+            id: res.reply.id || (Date.now() + 1).toString(),
+            sender: res.reply.sender === 'agent' ? 'agent' : res.reply.sender === 'system' ? 'system' : 'bot',
+            text: res.reply.text,
+            time: res.reply.time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            suggestedActions: res.reply.suggested_actions,
+            isEscalationTrigger: res.reply.is_escalation_trigger,
           },
         ]);
-      }, 700);
+        return;
+      } catch {
+        // Fall through to /api/chat if backend is offline
+      }
+    }
+
+    try {
+      // Primary AI route: Next.js /api/chat (OpenAI -> Gemini -> Built-in Axoora Knowledge Engine)
+      const apiRes = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: userText,
+          history: historyTurns,
+          faqs: cmsFaqs.map((f) => ({
+            question: f.question,
+            answer: f.answer,
+            category: f.category,
+          })),
+          siteSettings: cmsHero.siteSettings,
+          ticketCode,
+        }),
+      });
+
+      if (!apiRes.ok) throw new Error('Chat API error');
+      const data = await apiRes.json();
+
+      if (data.isEscalationTrigger) {
+        setIsEscalated(true);
+      }
+
+      setIsTyping(false);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: (Date.now() + 1).toString(),
+          sender: 'bot',
+          text: data.reply,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          suggestedActions: data.suggestedActions,
+          isEscalationTrigger: data.isEscalationTrigger,
+        },
+      ]);
+    } catch {
+      // Resilient client-side Axoora Knowledge Engine fallback
+      const kb = answerFromKnowledgeBase(
+        userText,
+        ticketCode,
+        cmsFaqs.map((f) => ({
+          question: f.question,
+          answer: f.answer,
+          category: f.category,
+        })),
+        cmsHero.siteSettings
+      );
+      if (kb.isEscalationTrigger) {
+        setIsEscalated(true);
+      }
+      setIsTyping(false);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: (Date.now() + 1).toString(),
+          sender: 'bot',
+          text: kb.reply,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          suggestedActions: kb.suggestedActions,
+          isEscalationTrigger: kb.isEscalationTrigger,
+        },
+      ]);
     }
   };
 
@@ -589,7 +602,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                   }`}
                 >
                   <div
-                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 shadow-2xs leading-relaxed ${
+                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 shadow-2xs leading-relaxed whitespace-pre-line ${
                       m.sender === 'user'
                         ? 'bg-[#043e97] text-white font-medium rounded-br-sm'
                         : m.sender === 'system'
@@ -621,9 +634,52 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                       </div>
                     )}
                   </div>
-                  <span className="text-[10px] text-[#6c7a89] mt-1 px-1 font-medium">
-                    {m.time}
-                  </span>
+                  <div className="flex items-center gap-2 mt-1 px-1">
+                    <span className="text-[10px] text-[#6c7a89] font-medium">
+                      {m.time}
+                    </span>
+                    {m.sender === 'bot' && m.id !== 'welcome' && (
+                      <div className="flex items-center gap-1">
+                        <button
+                          type="button"
+                          aria-label="Helpful response"
+                          onClick={() =>
+                            setMessages((prev) =>
+                              prev.map((item) =>
+                                item.id === m.id ? { ...item, feedback: 'up' } : item
+                              )
+                            )
+                          }
+                          className={`text-[11px] px-1.5 py-0.5 rounded-md transition cursor-pointer ${
+                            m.feedback === 'up'
+                              ? 'bg-[#e6f4ea] text-[#137333] font-bold'
+                              : 'text-[#8492a6] hover:text-[#161c22] hover:bg-[#edf1f7]'
+                          }`}
+                        >
+                          👍
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Not helpful"
+                          onClick={() => {
+                            setMessages((prev) =>
+                              prev.map((item) =>
+                                item.id === m.id ? { ...item, feedback: 'down' } : item
+                              )
+                            );
+                            setShowEscalationModal(true);
+                          }}
+                          className={`text-[11px] px-1.5 py-0.5 rounded-md transition cursor-pointer ${
+                            m.feedback === 'down'
+                              ? 'bg-[#fce8e6] text-[#c5221f] font-bold'
+                              : 'text-[#8492a6] hover:text-[#161c22] hover:bg-[#edf1f7]'
+                          }`}
+                        >
+                          👎
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
 
