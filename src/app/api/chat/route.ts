@@ -62,11 +62,21 @@ async function callGemini(
   systemPrompt: string,
   history: ChatHistoryTurn[],
   userMessage: string
-): Promise<string | null> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return null;
+): Promise<{ text: string | null; model?: string; error?: string }> {
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  if (!apiKey) return { text: null, error: 'no_gemini_key' };
 
-  const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+  const candidateModels = Array.from(
+    new Set(
+      [
+        process.env.GEMINI_MODEL,
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash',
+      ].filter((m): m is string => Boolean(m))
+    )
+  );
+
   const contents = [
     ...history.slice(-8).map((m) => ({
       role: m.role === 'assistant' ? 'model' : 'user',
@@ -75,27 +85,46 @@ async function callGemini(
     { role: 'user', parts: [{ text: userMessage }] },
   ];
 
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
-      model
-    )}:generateContent?key=${encodeURIComponent(apiKey)}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents,
-        generationConfig: {
-          temperature: 0.35,
-          maxOutputTokens: 320,
-        },
-      }),
-    }
-  );
+  let lastError = 'unknown_gemini_error';
 
-  if (!response.ok) return null;
-  const data = await response.json();
-  return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null;
+  for (const model of candidateModels) {
+    try {
+      const response = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(
+          model
+        )}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            system_instruction: { parts: [{ text: systemPrompt }] },
+            contents,
+            generationConfig: {
+              temperature: 0.35,
+              maxOutputTokens: 360,
+            },
+          }),
+        }
+      );
+
+      if (!response.ok) {
+        const errBody = await response.text().catch(() => '');
+        lastError = `${model}:http_${response.status}:${errBody.slice(0, 140)}`;
+        continue;
+      }
+
+      const data = await response.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || null;
+      if (text) {
+        return { text, model };
+      }
+      lastError = `${model}:empty_candidate`;
+    } catch (e) {
+      lastError = `${model}:fetch_error:${e instanceof Error ? e.message : 'network'}`;
+    }
+  }
+
+  return { text: null, error: lastError };
 }
 
 export async function POST(req: NextRequest) {
@@ -116,6 +145,8 @@ export async function POST(req: NextRequest) {
       body.siteSettings
     );
 
+    const debugReasons: string[] = [];
+
     // 1. Try OpenAI if OPENAI_API_KEY is configured
     if (process.env.OPENAI_API_KEY) {
       try {
@@ -128,26 +159,27 @@ export async function POST(req: NextRequest) {
             provider: 'openai',
           });
         }
+        debugReasons.push('openai_empty_or_failed');
       } catch {
-        // Fall through to next provider
+        debugReasons.push('openai_exception');
       }
     }
 
-    // 2. Try Google Gemini if GEMINI_API_KEY is configured
-    if (process.env.GEMINI_API_KEY) {
-      try {
-        const aiText = await callGemini(systemPrompt, history, message);
-        if (aiText) {
-          return NextResponse.json({
-            reply: aiText,
-            suggestedActions: actions,
-            isEscalationTrigger: isEscalation || detectEscalationIntent(message),
-            provider: 'gemini',
-          });
-        }
-      } catch {
-        // Fall through to local knowledge base
+    // 2. Try Google Gemini if GEMINI_API_KEY or GOOGLE_API_KEY is configured
+    if (process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY) {
+      const gemini = await callGemini(systemPrompt, history, message);
+      if (gemini.text) {
+        return NextResponse.json({
+          reply: gemini.text,
+          suggestedActions: actions,
+          isEscalationTrigger: isEscalation || detectEscalationIntent(message),
+          provider: 'gemini',
+          model: gemini.model,
+        });
       }
+      if (gemini.error) debugReasons.push(gemini.error);
+    } else if (!process.env.OPENAI_API_KEY) {
+      debugReasons.push('no_llm_api_key_in_env');
     }
 
     // 3. Built-in Axoora Knowledge Engine (always works with zero keys)
@@ -157,6 +189,7 @@ export async function POST(req: NextRequest) {
       suggestedActions: kb.suggestedActions,
       isEscalationTrigger: kb.isEscalationTrigger,
       provider: 'knowledge_base',
+      fallbackReason: debugReasons.join(' | ') || undefined,
     });
   } catch {
     return NextResponse.json(

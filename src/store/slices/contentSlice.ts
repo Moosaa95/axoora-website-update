@@ -337,6 +337,8 @@ const DEFAULT_PRODUCTS: AdminProductItem[] = [
   },
 ];
 
+const CMS_CACHE_VERSION = '2026-12-25-v2';
+
 // Helper to load cached state from localStorage in browser environment
 function loadInitialState(): ContentState {
   if (typeof window === 'undefined') {
@@ -353,6 +355,14 @@ function loadInitialState(): ContentState {
   }
 
   try {
+    // Automatically clear stale browser cache when official site defaults update
+    const cachedVersion = localStorage.getItem('axoora_cms_version');
+    if (cachedVersion !== CMS_CACHE_VERSION) {
+      localStorage.removeItem('axoora_cms_hero');
+      localStorage.removeItem('axoora_cms_faqs');
+      localStorage.setItem('axoora_cms_version', CMS_CACHE_VERSION);
+    }
+
     const hero = localStorage.getItem('axoora_cms_hero');
     const steps = localStorage.getItem('axoora_cms_steps');
     const merchants = localStorage.getItem('axoora_cms_merchants');
