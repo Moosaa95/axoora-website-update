@@ -23,7 +23,10 @@ import {
   sendAgentReply,
   updateChatSession,
   deleteChatSession,
+  getAIProviderConfig,
+  updateAIProviderConfig,
   type ChatSessionApi,
+  type AIProviderConfigApi,
 } from '../lib/api';
 import { ConfirmModal } from './ConfirmModal';
 import { AdminChatInboxSkeleton } from './AdminSkeleton';
@@ -52,6 +55,43 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
   const [replyText, setReplyText] = useState<string>('');
   const [sendingReply, setSendingReply] = useState<boolean>(false);
   const [deleteTarget, setDeleteTarget] = useState<ChatSessionApi | null>(null);
+  const [aiConfig, setAiConfig] = useState<AIProviderConfigApi | null>(null);
+  const [updatingAi, setUpdatingAi] = useState<boolean>(false);
+
+  const loadAiConfig = useCallback(async () => {
+    try {
+      const cfg = await getAIProviderConfig();
+      setAiConfig(cfg);
+    } catch {
+      // Backend offline
+    }
+  }, []);
+
+  useEffect(() => {
+    loadAiConfig();
+  }, [loadAiConfig]);
+
+  const handleSwitchAiProvider = async (mode: 'auto' | 'pinned', providerName?: string) => {
+    setUpdatingAi(true);
+    try {
+      const res = await updateAIProviderConfig({
+        mode,
+        ...(providerName ? { active_provider: providerName } : {}),
+      });
+      if (res?.data) {
+        setAiConfig(res.data);
+        onShowToast?.(
+          mode === 'auto'
+            ? `AI Engine set to Automatic Failover (primary: ${res.data.active_provider})`
+            : `AI Engine manually pinned to ${res.data.active_provider}`
+        );
+      }
+    } catch {
+      onShowToast?.('Could not reach backend to update AI provider.');
+    } finally {
+      setUpdatingAi(false);
+    }
+  };
 
   // Resolve Ticket Modal state
   const [resolvingTicket, setResolvingTicket] = useState<ChatSessionApi | null>(null);
@@ -337,6 +377,99 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
           </button>
         </div>
       </div>
+
+      {/* =================================================================== */}
+      {/* AI ENGINE PROVIDER CONTROL BAR (AUTO-FAILOVER + MANUAL OVERRIDE)    */}
+      {/* =================================================================== */}
+      {aiConfig && (
+        <div className="bg-white border border-[#dde3ea] rounded-2xl p-4 shadow-2xs flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#0976da]">
+                Backend AI Engine · Pluggable Providers
+              </span>
+              <p className="text-xs text-[#4c5866] mt-0.5">
+                {aiConfig.mode === 'auto'
+                  ? 'Automatic failover is ON — switches providers automatically if one hits a limit or error.'
+                  : `Manual override active — pinned to "${aiConfig.active_provider}".`}
+                {aiConfig.last_used_provider ? (
+                  <span className="ml-2 font-semibold text-[#161c22]">
+                    Last reply: {aiConfig.last_used_provider}
+                    {aiConfig.last_used_model ? ` (${aiConfig.last_used_model})` : ''}
+                  </span>
+                ) : null}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={updatingAi}
+                onClick={() => handleSwitchAiProvider('auto')}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer border ${
+                  aiConfig.mode === 'auto'
+                    ? 'bg-[#043e97] text-white border-[#043e97]'
+                    : 'bg-[#f7f9fb] text-[#4c5866] border-[#dde3ea] hover:text-[#161c22]'
+                }`}
+              >
+                Auto-Failover (Default)
+              </button>
+              <button
+                type="button"
+                disabled={updatingAi}
+                onClick={loadAiConfig}
+                className="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#f7f9fb] text-[#4c5866] border border-[#dde3ea] hover:text-[#161c22] cursor-pointer"
+                title="Refresh provider health"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${updatingAi ? 'animate-spin' : ''}`} />
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {aiConfig.providers.map((p) => {
+              const isSelected = aiConfig.active_provider === p.name;
+              const badgeColor =
+                p.health === 'healthy'
+                  ? 'bg-[#e6f4ea] text-[#137333]'
+                  : p.health === 'error'
+                  ? 'bg-[#fce8e6] text-[#c5221f]'
+                  : p.configured
+                  ? 'bg-[#ebf5ff] text-[#043e97]'
+                  : 'bg-[#f1f5f9] text-[#64748b]';
+              return (
+                <button
+                  key={p.name}
+                  type="button"
+                  disabled={updatingAi}
+                  onClick={() => handleSwitchAiProvider('pinned', p.name)}
+                  title={
+                    p.last_error
+                      ? `Last error: ${p.last_error}`
+                      : `Click to pin AI Engine to ${p.label}`
+                  }
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition cursor-pointer flex items-center gap-2 ${
+                    isSelected
+                      ? 'bg-[#ebf5ff] border-[#043e97] text-[#043e97] font-bold'
+                      : 'bg-white border-[#dde3ea] text-[#161c22] hover:border-[#0976da]'
+                  }`}
+                >
+                  <span>{p.label}</span>
+                  <span className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${badgeColor}`}>
+                    {p.health === 'healthy'
+                      ? 'Healthy'
+                      : p.health === 'error'
+                      ? 'Error'
+                      : p.configured
+                      ? 'Ready'
+                      : 'No Key'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* =================================================================== */}
       {/* VIEW MODE 1: LIVE CHAT INBOX                                       */}

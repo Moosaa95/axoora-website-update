@@ -338,3 +338,51 @@ export async function submitContactInquiry(data: {
 
   return res.json();
 }
+
+export interface AIProviderInfo {
+  name: string;
+  label: string;
+  configured: boolean;
+  env_vars: string[];
+  health: 'healthy' | 'ready' | 'error' | 'unconfigured' | string;
+  last_model?: string;
+  last_error?: string;
+  last_success_at?: string | null;
+  last_error_at?: string | null;
+}
+
+export interface AIProviderConfigApi {
+  mode: 'auto' | 'pinned';
+  active_provider: string;
+  fallback_order: string[];
+  last_used_provider: string;
+  last_used_model: string;
+  providers: AIProviderInfo[];
+}
+
+export async function getAIProviderConfig(): Promise<AIProviderConfigApi> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/chat/ai-config/`, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  });
+  if (!res.ok) {
+    throw new Error(`AI config fetch error: ${res.status}`);
+  }
+  return res.json();
+}
+
+export async function updateAIProviderConfig(payload: {
+  mode?: 'auto' | 'pinned';
+  active_provider?: string;
+  fallback_order?: string[];
+}): Promise<{ success: boolean; data: AIProviderConfigApi }> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/chat/ai-config/`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    throw new Error(`AI config update error: ${res.status}`);
+  }
+  return res.json();
+}

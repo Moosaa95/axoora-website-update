@@ -239,7 +239,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
     if (!textToSend) setInputValue('');
     setIsTyping(true);
 
-    // Build recent conversation turns for AI memory
+    // Build recent conversation turns for AI memory (used if backend is unreachable)
     const historyTurns = messages
       .filter((m) => m.sender === 'user' || m.sender === 'bot')
       .slice(-8)
@@ -248,45 +248,50 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
         content: m.text,
       }));
 
-    // If escalated to a live human officer, route through Django Live Chat Desk
-    if (isEscalated) {
-      try {
-        const res = await sendChatMessage({
-          text: userText,
-          sessionId: sessionId,
-        });
+    // 1. Primary: Route through Django backend pluggable AI engine & Live Chat Desk
+    //    (saves full transcript in DB, uses Admin AI provider config + live DB FAQs)
+    try {
+      const res = await sendChatMessage({
+        text: userText,
+        sessionId: sessionId,
+      });
 
-        if (res.session_id) {
-          setSessionId(res.session_id);
-          try {
-            sessionStorage.setItem('axoora_chat_session', res.session_id);
-          } catch {}
-        }
-
-        if (res.ticket_code) {
-          setTicketCode(res.ticket_code);
-        }
-
-        setIsTyping(false);
-        setMessages((prev) => [
-          ...prev,
-          {
-            id: res.reply.id || (Date.now() + 1).toString(),
-            sender: res.reply.sender === 'agent' ? 'agent' : res.reply.sender === 'system' ? 'system' : 'bot',
-            text: res.reply.text,
-            time: res.reply.time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-            suggestedActions: res.reply.suggested_actions,
-            isEscalationTrigger: res.reply.is_escalation_trigger,
-          },
-        ]);
-        return;
-      } catch {
-        // Fall through to /api/chat if backend is offline
+      if (res.session_id) {
+        setSessionId(res.session_id);
+        try {
+          sessionStorage.setItem('axoora_chat_session', res.session_id);
+        } catch {}
       }
+
+      if (res.ticket_code) {
+        setTicketCode(res.ticket_code);
+      }
+
+      if (res.status === 'escalated' || res.status === 'human_active' || res.reply?.is_escalation_trigger) {
+        setIsEscalated(true);
+      } else {
+        setIsEscalated(false);
+      }
+
+      setIsTyping(false);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: res.reply.id || (Date.now() + 1).toString(),
+          sender: res.reply.sender === 'agent' ? 'agent' : res.reply.sender === 'system' ? 'system' : 'bot',
+          text: res.reply.text,
+          time: res.reply.time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          suggestedActions: res.reply.suggested_actions,
+          isEscalationTrigger: res.reply.is_escalation_trigger,
+        },
+      ]);
+      return;
+    } catch {
+      // Django backend unreachable/sleeping — seamlessly fall back to Vercel /api/chat
     }
 
     try {
-      // Primary AI route: Next.js /api/chat (OpenAI -> Gemini -> Built-in Axoora Knowledge Engine)
+      // 2. Fallback AI route: Next.js /api/chat (OpenAI -> Gemini -> Groq -> Knowledge Engine)
       const apiRes = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
