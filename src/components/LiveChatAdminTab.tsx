@@ -17,6 +17,7 @@ import {
   Trash2,
   Check,
   RotateCcw,
+  BookOpen,
 } from 'lucide-react';
 import {
   getChatSessions,
@@ -30,6 +31,7 @@ import {
 } from '../lib/api';
 import { ConfirmModal } from './ConfirmModal';
 import { AdminChatInboxSkeleton } from './AdminSkeleton';
+import { AIKnowledgeTrainingPanel } from './AIKnowledgeTrainingPanel';
 import { useAppSelector } from '../store';
 
 interface LiveChatAdminTabProps {
@@ -44,7 +46,7 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
     currentUser?.username?.trim() ||
     'Support Officer';
 
-  const [viewMode, setViewMode] = useState<'chat' | 'tickets'>('chat');
+  const [viewMode, setViewMode] = useState<'chat' | 'tickets' | 'knowledge'>('chat');
   const [sessions, setSessions] = useState<ChatSessionApi[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [statusFilter, setStatusFilter] = useState<string>('all');
@@ -375,6 +377,18 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
               {ticketList.length}
             </span>
           </button>
+
+          <button
+            onClick={() => setViewMode('knowledge')}
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
+              viewMode === 'knowledge'
+                ? 'bg-[#043e97] text-white shadow-sm'
+                : 'text-slate-300 hover:text-white'
+            }`}
+          >
+            <BookOpen className="w-3.5 h-3.5" />
+            <span>AI Knowledge &amp; Training</span>
+          </button>
         </div>
       </div>
 
@@ -472,9 +486,11 @@ export const LiveChatAdminTab: React.FC<LiveChatAdminTabProps> = ({ onShowToast 
       )}
 
       {/* =================================================================== */}
-      {/* VIEW MODE 1: LIVE CHAT INBOX                                       */}
+      {/* VIEW MODE 1: LIVE CHAT INBOX / KNOWLEDGE / TICKETS                  */}
       {/* =================================================================== */}
-      {viewMode === 'chat' ? (
+      {viewMode === 'knowledge' ? (
+        <AIKnowledgeTrainingPanel onShowToast={onShowToast} />
+      ) : viewMode === 'chat' ? (
         <div className="space-y-4">
           {/* Chat Filter Chips */}
           <div className="flex flex-wrap items-center justify-between gap-3">

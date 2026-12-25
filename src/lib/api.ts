@@ -386,3 +386,100 @@ export async function updateAIProviderConfig(payload: {
   }
   return res.json();
 }
+
+export interface KnowledgeDocumentApi {
+  id: string;
+  title: string;
+  slug: string;
+  category: string;
+  content: string;
+  source_url?: string;
+  is_active: boolean;
+  chunks_count: number;
+  updated_at?: string | null;
+}
+
+export interface NeedsTrainingItemApi {
+  id: string;
+  session_id: string;
+  ticket_code: string;
+  question: string;
+  ai_reply: string;
+  created_at?: string | null;
+}
+
+export async function getKnowledgeDocuments(): Promise<{ results: KnowledgeDocumentApi[] }> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/chat/knowledge/`, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  });
+  if (!res.ok) throw new Error(`Knowledge fetch error: ${res.status}`);
+  return res.json();
+}
+
+export async function createKnowledgeDocument(payload: {
+  title: string;
+  category: string;
+  content: string;
+}): Promise<{ success: boolean; data: KnowledgeDocumentApi }> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/chat/knowledge/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Knowledge create error: ${res.status}`);
+  return res.json();
+}
+
+export async function updateKnowledgeDocument(
+  docId: string,
+  payload: Partial<{ title: string; category: string; content: string; is_active: boolean }>
+): Promise<{ success: boolean; data: KnowledgeDocumentApi }> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/chat/knowledge/${docId}/`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Knowledge update error: ${res.status}`);
+  return res.json();
+}
+
+export async function deleteKnowledgeDocument(docId: string): Promise<{ success: boolean }> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/chat/knowledge/${docId}/`, {
+    method: 'DELETE',
+    headers: { 'Content-Type': 'application/json' },
+  });
+  if (!res.ok) throw new Error(`Knowledge delete error: ${res.status}`);
+  return res.json();
+}
+
+export async function teachAIAnswer(payload: {
+  question: string;
+  answer: string;
+  category?: string;
+}): Promise<{ success: boolean; data: { id: string; title: string; chunks_count: number } }> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/chat/teach/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) throw new Error(`Teach AI error: ${res.status}`);
+  return res.json();
+}
+
+export async function submitChatFeedback(messageId: string, feedback: 'up' | 'down'): Promise<void> {
+  await fetch(`${API_BASE_URL}/api/v1/chat/feedback/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ message_id: messageId, feedback }),
+  });
+}
+
+export async function getNeedsTrainingFeedback(): Promise<{ results: NeedsTrainingItemApi[] }> {
+  const res = await fetch(`${API_BASE_URL}/api/v1/chat/feedback/`, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' },
+  });
+  if (!res.ok) throw new Error(`Feedback fetch error: ${res.status}`);
+  return res.json();
+}

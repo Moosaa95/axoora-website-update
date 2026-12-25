@@ -12,6 +12,7 @@ import {
   getChatHistory,
   updateChatSession,
   sendChatInactivityEvent,
+  submitChatFeedback,
   type ChatTranscriptMessageApi,
 } from '../lib/api';
 
@@ -683,13 +684,14 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                         <button
                           type="button"
                           aria-label="Helpful response"
-                          onClick={() =>
+                          onClick={() => {
                             setMessages((prev) =>
                               prev.map((item) =>
                                 item.id === m.id ? { ...item, feedback: 'up' } : item
                               )
-                            )
-                          }
+                            );
+                            submitChatFeedback(m.id, 'up').catch(() => {});
+                          }}
                           className={`text-[11px] px-1.5 py-0.5 rounded-md transition cursor-pointer ${
                             m.feedback === 'up'
                               ? 'bg-[#e6f4ea] text-[#137333] font-bold'
@@ -707,6 +709,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                                 item.id === m.id ? { ...item, feedback: 'down' } : item
                               )
                             );
+                            submitChatFeedback(m.id, 'down').catch(() => {});
                             setShowEscalationModal(true);
                           }}
                           className={`text-[11px] px-1.5 py-0.5 rounded-md transition cursor-pointer ${
