@@ -5,7 +5,10 @@ export const BRAND_LOGO_URL = 'https://raw.githubusercontent.com/shadcn-ui/ui/ma
 export const COMPANY_INFO = {
   name: 'AXOORA FINANCIAL TECHNOLOGIES LTD',
   brand: 'Axoora',
-  rcNumber: 'RC 1894231',
+  rcNumber: 'RC 9375796',
+  scumlNumber: 'SC 151515497',
+  ndpcNumber: 'NDPC/DCP/14747',
+  lenderLicences: 'MLK/W22/157/2026 & MLK/W22/107/2026',
   office: 'Suite 08 Block C, Cappador Mall. 85 Aguiyi Ironsi Street Maitama. Abuja',
   supportEmail: 'Support@axoora.ai',
   pressEmail: 'press@axoora.ai',

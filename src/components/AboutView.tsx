@@ -152,6 +152,91 @@ export const AboutView: React.FC<AboutViewProps> = () => {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
+          SECTION 4B: COMPLIANCE-FIRST STANDING & LEADERSHIP TEAM
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-2 pb-12">
+        <div className="mb-8 max-w-2xl">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block mb-2">
+            Compliance-First From Day One
+          </span>
+          <h2 className="text-[34px] sm:text-[40px] font-bold tracking-tight text-[#161c22] dark:text-white leading-tight">
+            Verified Corporate &amp; Regulatory Standing
+          </h2>
+          <p className="text-[16px] leading-relaxed text-[#4c5866] dark:text-slate-300 mt-3">
+            Our vision is to build Africa&apos;s most trusted, Sharia-friendly digital bank for everyday people and businesses — starting with full legal and regulatory compliance.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { label: 'CAC Registration', value: 'RC 9375796', sub: 'AXOORA Financial Technologies Ltd' },
+            { label: 'SCUML (AML/CFT)', value: 'SC 151515497', sub: 'Anti-Money Laundering Registered' },
+            { label: 'NDPC (Data Privacy)', value: 'NDPC/DCP/14747', sub: 'Nigeria Data Protection Certified' },
+            { label: 'FCT Money Lenders', value: 'MLK/W22/157 & 107/2026', sub: 'Active Lending Licences' },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-6 shadow-xs flex flex-col justify-between gap-2"
+            >
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#0976da]">
+                {item.label}
+              </span>
+              <span className="text-[18px] font-bold text-[#161c22] dark:text-white tracking-tight">
+                {item.value}
+              </span>
+              <span className="text-xs text-[#4c5866] dark:text-slate-400">
+                {item.sub}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-2 pb-14">
+        <div className="mb-8">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block mb-2">
+            Leadership
+          </span>
+          <h2 className="text-[34px] sm:text-[40px] font-bold tracking-tight text-[#161c22] dark:text-white leading-tight">
+            The Team Building Axoora
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {[
+            { name: 'Engr. Khalil Sagir Koki', role: 'Founder & CEO' },
+            { name: 'Salim Yakub Alhassan', role: 'Chief Technology Officer (CTO)' },
+            { name: 'Bamidele Olanrewaju Osunrinade', role: 'Head of Finance' },
+            { name: 'Pamela Ojiego', role: 'Chief Legal & Compliance' },
+            { name: 'Emmanuel Adindu', role: 'Product Manager' },
+            { name: 'Alice Olumide', role: 'Operations & Admin' },
+          ].map((leader) => (
+            <div
+              key={leader.name}
+              className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-6 shadow-xs flex items-center gap-4"
+            >
+              <div className="w-11 h-11 rounded-2xl bg-[#ebf5ff] dark:bg-slate-800 text-[#043e97] dark:text-[#53a8f5] font-bold text-sm flex items-center justify-center shrink-0">
+                {leader.name
+                  .replace(/^Engr\.\s*/, '')
+                  .split(' ')
+                  .slice(0, 2)
+                  .map((n) => n[0])
+                  .join('')}
+              </div>
+              <div>
+                <h3 className="text-[16px] font-bold text-[#161c22] dark:text-white leading-snug">
+                  {leader.name}
+                </h3>
+                <p className="text-xs font-semibold text-[#0976da] mt-0.5">
+                  {leader.role}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
           SECTION 5: CLOSING CTA · Come and See. (Image 9)
           ═══════════════════════════════════════════════════════════ */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-4 pb-20">

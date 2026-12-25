@@ -143,9 +143,8 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
             </div>
 
             <p>
-              Axoora Financial Technologies Limited operates in strict compliance with the{' '}
-              <strong className="text-[#161c22] dark:text-white">Nigeria Data Protection Act 2023 (NDPA)</strong> and the{' '}
-              <strong className="text-[#161c22] dark:text-white">Nigeria Data Protection Regulation (NDPR)</strong> administered by the Nigeria Data Protection Commission (NDPC).
+              Axoora Financial Technologies Limited (CAC Registration: <strong className="text-[#161c22] dark:text-white">RC 9375796</strong>) holds active NDPC Data Protection certification (<strong className="text-[#161c22] dark:text-white">NDPC/DCP/14747</strong>) and operates in strict compliance with the{' '}
+              <strong className="text-[#161c22] dark:text-white">Nigeria Data Protection Act 2023 (NDPA)</strong> administered by the Nigeria Data Protection Commission (NDPC).
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -199,8 +198,8 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
             </div>
 
             <p>
-              Axoora Financial Technologies Limited delivers deposit-taking, microlending, and regulated banking services through a strategic partnership with{' '}
-              <strong className="text-[#161c22] dark:text-white">Rubies Microfinance Bank Limited</strong>, a Microfinance Bank duly licensed by the Central Bank of Nigeria (CBN) under BOFIA and insured by the Nigeria Deposit Insurance Corporation (NDIC up to ₦200,000 per depositor).
+              Axoora Financial Technologies Limited (<strong className="text-[#161c22] dark:text-white">RC 9375796</strong>) holds active FCT Money Lenders Licences (<strong className="text-[#161c22] dark:text-white">MLK/W22/157/2026 &amp; MLK/W22/107/2026</strong>), SCUML AML/CFT registration (<strong className="text-[#161c22] dark:text-white">SC 151515497</strong>), and delivers regulated deposit-taking and banking services through a strategic partnership with{' '}
+              <strong className="text-[#161c22] dark:text-white">Rubies Microfinance Bank Limited</strong>, a Microfinance Bank duly licensed by the Central Bank of Nigeria (CBN) and insured by the Nigeria Deposit Insurance Corporation (NDIC).
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -274,7 +273,7 @@ export const LegalContactView: React.FC<LegalContactViewProps> = ({
             </div>
 
             <div className="p-5 rounded-2xl bg-[#f7f9fb] dark:bg-slate-800/60 border border-[#dde3ea] dark:border-slate-700 text-xs leading-relaxed">
-              <strong className="text-[#161c22] dark:text-white">Regulatory Status:</strong> Axoora Financial Technologies Limited delivers banking services in partnership with Rubies Microfinance Bank Limited, licensed by the Central Bank of Nigeria (CBN). Eligible customer deposits are insured by the NDIC up to ₦200,000 per depositor.
+              <strong className="text-[#161c22] dark:text-white">Regulatory Standing:</strong> Axoora Financial Technologies Limited (CAC: RC 9375796 · SCUML: SC 151515497 · NDPC: NDPC/DCP/14747 · FCT Money Lenders: MLK/W22/157/2026 &amp; MLK/W22/107/2026) delivers banking services in partnership with CBN-licensed, NDIC-insured Rubies Microfinance Bank Limited.
             </div>
           </div>
         )}
