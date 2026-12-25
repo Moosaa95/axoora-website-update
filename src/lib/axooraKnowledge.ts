@@ -8,7 +8,7 @@ export interface KnowledgeFaq {
 
 export interface ChatActionButton {
   label: string;
-  action: 'open_url' | 'open_apply' | 'open_waitlist' | 'escalate_human' | 'show_escalation_form' | 'continue_ai' | 'quick_reply';
+  action: 'open_url' | 'open_app' | 'open_apply' | 'open_waitlist' | 'escalate_human' | 'show_escalation_form' | 'continue_ai' | 'quick_reply';
   url?: string;
   interest?: 'personal' | 'business' | 'pos-agent' | 'aggregator';
   text?: string;
@@ -149,8 +149,8 @@ export function suggestActionsForMessage(
     return {
       isEscalation: false,
       actions: [
-        { label: 'Android (Google Play)', action: 'open_url', url: links.googlePlayUrl, primary: true },
-        { label: 'iOS (TestFlight)', action: 'open_url', url: links.appStoreUrl },
+        { label: 'Get the App', action: 'open_app', primary: true },
+        { label: 'Talk to Human Agent', action: 'escalate_human' },
       ],
     };
   }
@@ -168,7 +168,7 @@ export function suggestActionsForMessage(
   return {
     isEscalation: false,
     actions: [
-      { label: 'Get the App (Android)', action: 'open_url', url: links.googlePlayUrl },
+      { label: 'Get the App', action: 'open_app' },
       { label: 'Talk to Human Agent', action: 'escalate_human' },
     ],
   };

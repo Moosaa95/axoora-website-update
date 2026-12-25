@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { COMPANY_INFO } from '../data/mockData';
 import { useCms } from '../context/CmsContext';
 import { answerFromKnowledgeBase } from '../lib/axooraKnowledge';
+import { getSmartAppStoreUrl, openSmartAppStore } from '../lib/appStore';
 import {
   sendChatMessage,
   escalateChatToHuman,
@@ -381,8 +382,16 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
       return;
     }
 
+    if (actionItem.action === 'open_app') {
+      openSmartAppStore(cmsHero.siteSettings);
+      return;
+    }
+
     if (actionItem.action === 'open_url' && actionItem.url) {
-      window.open(actionItem.url, '_blank', 'noopener,noreferrer');
+      const opened = window.open(actionItem.url, '_blank', 'noopener,noreferrer');
+      if (!opened) {
+        window.location.href = actionItem.url;
+      }
       return;
     }
 
@@ -617,20 +626,46 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                     {/* Suggested Action Buttons within message */}
                     {m.suggestedActions && m.suggestedActions.length > 0 && (
                       <div className="mt-2.5 pt-2.5 border-t border-[#edf1f7] flex flex-col gap-1.5">
-                        {m.suggestedActions.map((act, idx) => (
-                          <button
-                            key={idx}
-                            onClick={() => handleActionClick(act)}
-                            className={`text-left px-3 py-2 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer flex items-center justify-between ${
-                              act.primary
-                                ? 'bg-[#043e97] text-white hover:bg-[#0976da]'
-                                : 'bg-[#f7f9fb] hover:bg-[#ebf5ff] text-[#161c22] hover:text-[#043e97] border border-[#dde3ea]'
-                            }`}
-                          >
-                            <span>{act.label}</span>
-                            <span className="text-[12px]">→</span>
-                          </button>
-                        ))}
+                        {m.suggestedActions.map((act, idx) => {
+                          const resolvedHref =
+                            act.action === 'open_app'
+                              ? getSmartAppStoreUrl(cmsHero.siteSettings)
+                              : act.action === 'open_url' && act.url
+                              ? act.url
+                              : null;
+                          const btnClass = `text-left px-3 py-2 rounded-xl text-[11.5px] font-bold transition-all cursor-pointer flex items-center justify-between ${
+                            act.primary
+                              ? 'bg-[#043e97] text-white hover:bg-[#0976da]'
+                              : 'bg-[#f7f9fb] hover:bg-[#ebf5ff] text-[#161c22] hover:text-[#043e97] border border-[#dde3ea]'
+                          }`;
+
+                          if (resolvedHref) {
+                            return (
+                              <a
+                                key={idx}
+                                href={resolvedHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={btnClass}
+                              >
+                                <span>{act.label}</span>
+                                <span className="text-[12px]">→</span>
+                              </a>
+                            );
+                          }
+
+                          return (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => handleActionClick(act)}
+                              className={btnClass}
+                            >
+                              <span>{act.label}</span>
+                              <span className="text-[12px]">→</span>
+                            </button>
+                          );
+                        })}
                       </div>
                     )}
                   </div>

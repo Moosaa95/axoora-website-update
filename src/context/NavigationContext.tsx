@@ -3,6 +3,8 @@
 import React, { createContext, useContext, useState, useMemo } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { ScreenType } from '../types';
+import { useAppSelector } from '../store';
+import { openSmartAppStore } from '../lib/appStore';
 
 export type PersonalNavHeroType = 'send' | 'cards' | 'savings' | 'ajo' | 'lifestyle';
 export type BusinessNavHeroType = 'business' | 'pos-agents' | 'islamic-finance';
@@ -65,6 +67,7 @@ const NavigationContext = createContext<NavigationContextType | undefined>(undef
 export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const pathname = usePathname();
   const router = useRouter();
+  const siteSettings = useAppSelector((state) => state.content.hero.siteSettings);
 
   const [waitlistInterest, setWaitlistInterest] = useState<'personal' | 'business' | 'pos-agent' | 'aggregator'>('business');
   const [whatsappModalOpen, setWhatsappModalOpen] = useState(false);
@@ -112,7 +115,7 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const openCommandDrawer = () => setCommandDrawerOpen(true);
   const closeCommandDrawer = () => setCommandDrawerOpen(false);
 
-  const openDownloadApp = () => setDownloadModalOpen(true);
+  const openDownloadApp = () => openSmartAppStore(siteSettings);
   const closeDownloadApp = () => setDownloadModalOpen(false);
 
   return (
