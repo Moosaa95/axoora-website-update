@@ -251,8 +251,32 @@ export function answerFromKnowledgeBase(
     };
   }
 
-  // Score against the 10 official FAQs by meaningful token overlap
-  const stopWords = new Set(['what', 'is', 'the', 'how', 'do', 'i', 'can', 'on', 'with', 'are', 'there', 'any', 'for', 'my', 'to', 'a', 'an', 'and', 'or', 'in', 'of']);
+  // Dedicated Tier / KYC limits handler (so it always returns accurate Tier 1-3 limits)
+  if (lower.includes('tier') || lower.includes('limit') || lower.includes('kyc')) {
+    return {
+      reply:
+        'Limits are tier-based depending on your KYC level:\n• Tier 1 (Basic): Daily limit of ₦50,000\n• Tier 2 (Standard — BVN and NIN verified): Daily limit of ₦200,000\n• Tier 3 (Full KYC — including address verification): Daily limit of ₦5,000,000\nYou can upgrade your tier in the app by submitting your government-issued ID, BVN, and proof of address.',
+      suggestedActions: actions,
+      isEscalationTrigger: false,
+    };
+  }
+
+  // Merge official 10 FAQs with any non-legacy CMS FAQs
+  const mergedFaqs: KnowledgeFaq[] = [
+    ...FAQ_LIST,
+    ...activeFaqs.filter(
+      (f) =>
+        !f.answer.includes('911 000 2966') &&
+        !FAQ_LIST.some((o) => o.question.toLowerCase() === f.question.toLowerCase())
+    ),
+  ];
+
+  // Score against FAQs by meaningful token overlap
+  const stopWords = new Set([
+    'what', 'is', 'the', 'how', 'do', 'i', 'can', 'on', 'with', 'are', 'there', 'any',
+    'for', 'my', 'to', 'a', 'an', 'and', 'or', 'in', 'of', 'explain', 'tell', 'about',
+    'nigeria', 'nigerian', 'pidgin', 'english', 'axoora', 'please',
+  ]);
   const tokens = lower
     .replace(/[^a-z0-9\s]/g, ' ')
     .split(/\s+/)
@@ -261,7 +285,7 @@ export function answerFromKnowledgeBase(
   let bestFaq: KnowledgeFaq | null = null;
   let bestScore = 0;
 
-  for (const faq of activeFaqs) {
+  for (const faq of mergedFaqs) {
     const haystack = `${faq.question} ${faq.answer}`.toLowerCase();
     let score = 0;
     for (const token of tokens) {

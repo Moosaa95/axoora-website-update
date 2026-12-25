@@ -23,7 +23,6 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsConfig = {
     { what: 'Transfer to other Nigerian banks (up to ₦5,000)', cost: '₦10.00 + VAT' },
     { what: 'Transfer to other Nigerian banks (₦5,001 – ₦50,000)', cost: '₦25.00 + VAT' },
     { what: 'Transfer to other Nigerian banks (above ₦50,000)', cost: '₦50.00 + VAT' },
-    { what: 'Bulk payout transfers (per recipient)', cost: 'Standard NIP tier fee' },
     { what: 'Electronic Money Transfer Levy (₦10,000+ inflows)', cost: '₦50.00 (CBN statutory)' },
     { what: 'A transfer that fails or is reversed', cost: '₦0 (Instant full refund)' },
   ],
@@ -729,9 +728,14 @@ export const contentSlice = createSlice({
         }
       }
       if (action.payload.faqs && action.payload.faqs.length > 0) {
-        state.faqs = action.payload.faqs;
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('axoora_cms_faqs', JSON.stringify(state.faqs));
+        const hasLegacySeed = action.payload.faqs.some(
+          (f) => f.answer && f.answer.includes('911 000 2966')
+        );
+        if (!hasLegacySeed) {
+          state.faqs = action.payload.faqs;
+          if (typeof window !== 'undefined') {
+            localStorage.setItem('axoora_cms_faqs', JSON.stringify(state.faqs));
+          }
         }
       }
     });

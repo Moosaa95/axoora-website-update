@@ -127,6 +127,55 @@ async function callGemini(
   return { text: null, error: lastError };
 }
 
+async function callGroq(
+  systemPrompt: string,
+  history: ChatHistoryTurn[],
+  userMessage: string
+): Promise<{ text: string | null; model?: string; error?: string }> {
+  const apiKey = process.env.GROQ_API_KEY;
+  if (!apiKey) return { text: null, error: 'no_groq_key' };
+
+  const model = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+  const messages = [
+    { role: 'system', content: systemPrompt },
+    ...history.slice(-8).map((m) => ({
+      role: m.role === 'assistant' ? 'assistant' : 'user',
+      content: m.content,
+    })),
+    { role: 'user', content: userMessage },
+  ];
+
+  try {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`,
+      },
+      body: JSON.stringify({
+        model,
+        messages,
+        temperature: 0.35,
+        max_tokens: 360,
+      }),
+    });
+
+    if (!response.ok) {
+      const errBody = await response.text().catch(() => '');
+      return { text: null, error: `groq:http_${response.status}:${errBody.slice(0, 140)}` };
+    }
+
+    const data = await response.json();
+    const text = data?.choices?.[0]?.message?.content?.trim() || null;
+    return text ? { text, model } : { text: null, error: 'groq:empty_response' };
+  } catch (e) {
+    return {
+      text: null,
+      error: `groq:fetch_error:${e instanceof Error ? e.message : 'network'}`,
+    };
+  }
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as ChatRequestBody;
@@ -178,7 +227,24 @@ export async function POST(req: NextRequest) {
         });
       }
       if (gemini.error) debugReasons.push(gemini.error);
-    } else if (!process.env.OPENAI_API_KEY) {
+    }
+
+    // 3. Try Groq (free tier Llama 3.3 70B) if GROQ_API_KEY is configured
+    if (process.env.GROQ_API_KEY) {
+      const groq = await callGroq(systemPrompt, history, message);
+      if (groq.text) {
+        return NextResponse.json({
+          reply: groq.text,
+          suggestedActions: actions,
+          isEscalationTrigger: isEscalation || detectEscalationIntent(message),
+          provider: 'groq',
+          model: groq.model,
+        });
+      }
+      if (groq.error) debugReasons.push(groq.error);
+    }
+
+    if (!process.env.OPENAI_API_KEY && !process.env.GEMINI_API_KEY && !process.env.GOOGLE_API_KEY && !process.env.GROQ_API_KEY) {
       debugReasons.push('no_llm_api_key_in_env');
     }
 
