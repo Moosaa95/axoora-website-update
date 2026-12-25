@@ -135,7 +135,6 @@ async function callGroq(
   const apiKey = process.env.GROQ_API_KEY;
   if (!apiKey) return { text: null, error: 'no_groq_key' };
 
-  const model = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
   const messages = [
     { role: 'system', content: systemPrompt },
     ...history.slice(-8).map((m) => ({
@@ -145,35 +144,84 @@ async function callGroq(
     { role: 'user', content: userMessage },
   ];
 
+  // Start with explicit override + reliable current Groq free-tier chat models
+  const candidates = new Set<string>(
+    [
+      process.env.GROQ_MODEL,
+      'llama-3.1-8b-instant',
+      'meta-llama/llama-4-scout-17b-16e-instruct',
+      'openai/gpt-oss-20b',
+      'qwen/qwen3-32b',
+      'llama-3.3-70b-versatile',
+    ].filter((m): m is string => Boolean(m))
+  );
+
+  // Also auto-discover active text models on this exact Groq account
   try {
-    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model,
-        messages,
-        temperature: 0.35,
-        max_tokens: 360,
-      }),
+    const modelsRes = await fetch('https://api.groq.com/openai/v1/models', {
+      headers: { Authorization: `Bearer ${apiKey}` },
     });
-
-    if (!response.ok) {
-      const errBody = await response.text().catch(() => '');
-      return { text: null, error: `groq:http_${response.status}:${errBody.slice(0, 140)}` };
+    if (modelsRes.ok) {
+      const modelsData = await modelsRes.json();
+      const list: { id?: string; active?: boolean }[] = Array.isArray(modelsData?.data)
+        ? modelsData.data
+        : [];
+      for (const m of list) {
+        const id = m?.id || '';
+        if (
+          id &&
+          m.active !== false &&
+          !id.includes('whisper') &&
+          !id.includes('tts') &&
+          !id.includes('guard') &&
+          !id.includes('safeguard') &&
+          !id.includes('prompt-guard')
+        ) {
+          candidates.add(id);
+        }
+      }
     }
-
-    const data = await response.json();
-    const text = data?.choices?.[0]?.message?.content?.trim() || null;
-    return text ? { text, model } : { text: null, error: 'groq:empty_response' };
-  } catch (e) {
-    return {
-      text: null,
-      error: `groq:fetch_error:${e instanceof Error ? e.message : 'network'}`,
-    };
+  } catch {
+    // Proceed with default candidate list
   }
+
+  let lastError = 'groq:no_working_model';
+
+  for (const model of Array.from(candidates)) {
+    try {
+      const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${apiKey}`,
+        },
+        body: JSON.stringify({
+          model,
+          messages,
+          temperature: 0.35,
+          max_tokens: 360,
+        }),
+      });
+
+      if (!response.ok) {
+        const errBody = await response.text().catch(() => '');
+        lastError = `groq(${model}):http_${response.status}:${errBody.slice(0, 120)}`;
+        if (response.status === 401 || response.status === 402) {
+          break;
+        }
+        continue;
+      }
+
+      const data = await response.json();
+      const text = data?.choices?.[0]?.message?.content?.trim() || null;
+      if (text) return { text, model };
+      lastError = `groq(${model}):empty_response`;
+    } catch (e) {
+      lastError = `groq(${model}):fetch_error:${e instanceof Error ? e.message : 'network'}`;
+    }
+  }
+
+  return { text: null, error: lastError };
 }
 
 export async function POST(req: NextRequest) {
