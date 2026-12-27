@@ -80,28 +80,34 @@ export const WhatsAppBankingModal: React.FC<WhatsAppBankingModalProps> = ({
 
         {/* Desktop QR Scan / Mobile Bridge */}
         <div
-          className={`w-full p-4 rounded-2xl border flex items-center gap-3.5 text-left ${
+          className={`w-full p-4 rounded-2xl border flex items-center gap-4 text-left ${
             isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#020F2E] border-[#14294F]'
           }`}
         >
-          <div className="w-20 h-20 rounded-xl bg-white p-1.5 border border-slate-200 shrink-0 flex items-center justify-center shadow-xs">
-            <div className="w-full h-full bg-slate-900 rounded-xs p-1 grid grid-cols-4 grid-rows-4 gap-0.5">
-              <div className="bg-white rounded-xs col-span-2 row-span-2" />
-              <div className="bg-[#00DF8F] rounded-xs" />
-              <div className="bg-white rounded-xs" />
-              <div className="bg-white rounded-xs" />
-              <div className="bg-[#00DF8F] rounded-xs col-span-2" />
-              <div className="bg-white rounded-xs col-span-2 row-span-2" />
-              <div className="bg-white rounded-xs" />
-            </div>
-          </div>
+          <a
+            href={activeWhatsAppUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Scan or click QR code to chat on WhatsApp"
+            className="w-28 h-28 rounded-xl bg-white p-1.5 border border-slate-200 shrink-0 flex items-center justify-center shadow-xs overflow-hidden"
+          >
+            <img
+              src={`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&ecc=M&data=${encodeURIComponent(
+                activeWhatsAppUrl
+              )}`}
+              alt="Scan QR code to open Axoora WhatsApp chat"
+              width={112}
+              height={112}
+              className="w-full h-full object-contain rounded-sm"
+            />
+          </a>
           <div className="flex flex-col gap-1">
             <span className="text-xs font-extrabold flex items-center gap-1.5 text-[#00A884] dark:text-[#00DF8F]">
               <span className="w-2 h-2 rounded-full bg-[#00DF8F] animate-pulse" />
               Scan or Tap to Chat
             </span>
-            <p className={`text-[11px] leading-relaxed ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
-              Scan with your phone camera to chat instantly, or select a prompt below to launch WhatsApp.
+            <p className={`text-[11.5px] leading-relaxed ${isLight ? 'text-slate-600' : 'text-[#A8BBD6]'}`}>
+              Point your phone camera at this QR code to open WhatsApp with your selected message pre-filled.
             </p>
           </div>
         </div>
