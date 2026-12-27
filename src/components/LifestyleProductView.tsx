@@ -19,6 +19,7 @@ import { StoreButtons, CheckBullet, PhoneFrame, PhoneStatusBar } from './home/sh
 
 const LifestyleBookingPhone: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [userInteracted, setUserInteracted] = useState(false);
 
   const items = [
     {
@@ -60,21 +61,18 @@ const LifestyleBookingPhone: React.FC = () => {
   ];
 
   useEffect(() => {
+    if (userInteracted) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % items.length);
-    }, 3200);
+    }, 4500);
     return () => clearInterval(timer);
-  }, [items.length]);
+  }, [items.length, userInteracted]);
 
   const current = items[activeIndex];
   const CurrentIcon = current.Icon;
 
   return (
-    <motion.div
-      animate={{ y: [0, -6, 0] }}
-      transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-      className="relative will-change-transform"
-    >
+    <div className="relative">
       <div className="absolute -inset-4 bg-gradient-to-tr from-blue-400/20 via-sky-300/10 to-transparent rounded-[52px] blur-xl -z-10 pointer-events-none" />
 
       <PhoneFrame width={315} height={530} radius={44} className="shadow-[0_25px_60px_rgba(2,15,46,0.35)]">
@@ -103,7 +101,10 @@ const LifestyleBookingPhone: React.FC = () => {
                   <button
                     key={item.id}
                     type="button"
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => {
+                      setUserInteracted(true);
+                      setActiveIndex(idx);
+                    }}
                     className={`flex flex-col items-center gap-1 p-2 rounded-xl transition cursor-pointer ${
                       active
                         ? 'bg-[#043e97] text-white shadow-xs'
@@ -125,17 +126,15 @@ const LifestyleBookingPhone: React.FC = () => {
               })}
             </div>
 
-            {/* Animated Active Booking Card */}
+            {/* Active Booking Card — instant crossfade with zero blank gap */}
             <div className="mt-4">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.25 }}
-                  className="bg-[#f7f9fb] border border-[#dde3ea] rounded-2xl p-4"
-                >
+              <motion.div
+                key={current.id}
+                initial={{ opacity: 0.4, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.14, ease: 'easeOut' }}
+                className="bg-[#f7f9fb] border border-[#dde3ea] rounded-2xl p-4"
+              >
                   <div className="flex items-center justify-between mb-2">
                     <span className="inline-flex items-center gap-1 text-[10px] font-bold text-[#0976da]">
                       <CurrentIcon className="w-3.5 h-3.5" />
@@ -159,8 +158,7 @@ const LifestyleBookingPhone: React.FC = () => {
                     <span className="text-[10px] text-[#6c7a89]">Paid from Naira Wallet</span>
                     <span className="text-[13px] font-bold text-[#161c22]">{current.price}</span>
                   </div>
-                </motion.div>
-              </AnimatePresence>
+              </motion.div>
             </div>
           </div>
 
@@ -176,7 +174,7 @@ const LifestyleBookingPhone: React.FC = () => {
           </div>
         </div>
       </PhoneFrame>
-    </motion.div>
+    </div>
   );
 };
 
@@ -197,7 +195,7 @@ export const LifestyleProductView: React.FC = () => {
     {
       Icon: Car,
       title: 'Ride Booking',
-      body: 'Request reliable city rides and airport pickups paid directly from your Axoora balance—no failed card prompts at drop-off.',
+      body: 'Request reliable city rides and airport pickups paid directly from your Axoora balance—no declined cards at drop-off.',
       tag: 'City & Airport',
     },
     {
@@ -241,7 +239,7 @@ export const LifestyleProductView: React.FC = () => {
 
             <p className="mt-5 text-[18px] leading-[1.6] text-[#d6ebff] max-w-[540px]">
               {lifestyleHero?.subheadline ||
-                'Book flights, hail rides, grab event tickets, and reserve hotels without switching apps or typing card details twice.'}
+                'Book flights, hail rides, grab event tickets, and reserve hotels without leaving Axoora or re-entering your payment details.'}
             </p>
 
             <StoreButtons
@@ -311,7 +309,7 @@ export const LifestyleProductView: React.FC = () => {
               If a Booking Fails, You Know Immediately.
             </h2>
             <p className="text-[16px] leading-[1.65] text-[#4c5866] dark:text-slate-300">
-              No waiting 7 business days wondering if your airline or hotel ticket went through. Every Lifestyle booking tells you whether you were charged and tracks automatic refunds right in your transaction feed.
+              If a booking fails, we tell you right away whether you were charged and track your refund in your transactions.
             </p>
           </div>
           <div className="lg:col-span-5">

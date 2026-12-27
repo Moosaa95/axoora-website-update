@@ -143,7 +143,7 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
 
           {/* Desktop Navigation Links matching Figma node 3216:645 */}
-          <nav className="hidden md:flex items-center gap-7 text-[15px] font-normal text-[#343e4a] dark:text-slate-300">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-7 text-[14px] lg:text-[15px] font-normal text-[#343e4a] dark:text-slate-300 whitespace-nowrap">
             {!isBusiness ? (
               <>
                 <button

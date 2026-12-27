@@ -5,7 +5,7 @@ import { SITE_URL, getBreadcrumbSchema } from '../../lib/seo';
 export const metadata: Metadata = {
   title: 'Governance & Regulatory Compliance — Licensed by CBN, Insured by NDIC',
   description:
-    'Institutional governance framework: Licensed by the Central Bank of Nigeria (CBN), insured by the Nigeria Deposit Insurance Corporation (NDIC). Adherence to AML/CFT statutory compliance and NDPR data privacy laws.',
+    'Institutional governance framework: Banking services provided in partnership with CBN-licensed, NDIC-insured Rubies Microfinance Bank Limited. Adherence to AML/CFT statutory compliance and NDPA 2023 data privacy laws.',
   keywords: [
     'CBN license Axoora',
     'NDIC insured microfinance bank',
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     title: 'Axoora Governance & Regulation',
     description:
-      'Licensed by the Central Bank of Nigeria (CBN). Eligible deposits insured by NDIC.',
+      'Banking services provided in partnership with CBN-licensed, NDIC-insured Rubies Microfinance Bank Limited.',
   },
 };
 

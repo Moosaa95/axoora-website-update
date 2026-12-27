@@ -2,7 +2,7 @@ export const SITE_URL = 'https://axoora.ai';
 export const SITE_NAME = 'Axoora';
 export const SITE_TAGLINE = 'Sovereign Fintech & Street-Level Banking for Nigeria';
 export const SITE_DESCRIPTION =
-  'AXOORA Financial Technologies Limited. Licensed by the Central Bank of Nigeria (CBN). Eligible deposits insured by the NDIC. 0% transfer fee personal banking, dedicated shop NUBANs, non-interest Save & Earn, and dual-SIM 4G Apex POS terminals.';
+  'AXOORA Financial Technologies Limited — AI-powered digital banking, transfers, Savings Spaces, Pay Circles, and Axoora Lifestyle. Banking services provided in partnership with CBN-licensed, NDIC-insured Rubies Microfinance Bank Limited.';
 
 export const SEO_DEFAULTS = {
   title: `${SITE_NAME} — ${SITE_TAGLINE}`,
@@ -13,21 +13,18 @@ export const SEO_DEFAULTS = {
   twitterHandle: '@axoora_ai',
   keywords: [
     'Axoora',
-    'Axoora MFB',
     'Axoora AI',
+    'Axoora Lifestyle',
     'Nigerian fintech',
-    'CBN licensed microfinance bank',
-    'NDIC insured bank Nigeria',
-    'zero transfer fees Nigeria',
+    'Rubies Microfinance Bank partner',
+    'NDIC insured deposits Nigeria',
+    'AI digital banking Nigeria',
     'virtual dollar card Nigeria',
     'WhatsApp banking Nigeria',
-    'shop NUBAN account',
-    'halal savings Nigeria',
-    'non-interest banking',
-    'Apex POS terminal',
-    'POS machine Abuja',
-    'dual-SIM POS terminal',
-    'NIBSS instant settlement',
+    'Pay Circles Ajo Nigeria',
+    'Sharia-compliant business financing Nigeria',
+    'non-interest banking Nigeria',
+    'NIBSS instant transfers',
     'Maitama Abuja fintech',
   ],
 };
@@ -36,10 +33,10 @@ export const SEO_DEFAULTS = {
 export function getOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Organization', 'FinancialService', 'BankOrCreditUnion'],
+    '@type': ['Organization', 'FinancialService'],
     '@id': `${SITE_URL}/#organization`,
     name: 'AXOORA Financial Technologies Limited',
-    alternateName: ['Axoora', 'Axoora Bank', 'Axoora AI'],
+    alternateName: ['Axoora', 'Axoora AI'],
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',

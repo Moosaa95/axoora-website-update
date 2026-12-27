@@ -27,12 +27,12 @@ export interface KnowledgeSiteContext {
 }
 
 const DEFAULT_LINKS = {
-  appStoreUrl: 'https://testflight.apple.com/join/GJ4CJBpM',
+  appStoreUrl: 'https://apps.apple.com/ng/app/axoora-ai/id6772727620',
   googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.axoora.ai',
-  whatsappNumber: '08138076729',
+  whatsappNumber: '+234 813 807 6729',
   whatsappUrl: 'https://wa.me/2348138076729',
-  supportEmail: 'Support@axoora.ai',
-  officeAddress: COMPANY_INFO.office,
+  supportEmail: 'support@axoora.ai',
+  officeAddress: 'Suite 08, Block C, Cappador Mall, 85 Aguiyi Ironsi Street, Maitama, Abuja',
 };
 
 export function buildAxooraSystemPrompt(

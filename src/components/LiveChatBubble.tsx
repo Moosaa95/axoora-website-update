@@ -46,6 +46,49 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
 }) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const { faqs: cmsFaqs, hero: cmsHero } = useCms();
+
+  // Allow footer "Ask Axoora AI" button to open the chat drawer directly
+  useEffect(() => {
+    const openHandler = () => {
+      setIsDismissed(false);
+      setIsOpen(true);
+    };
+    window.addEventListener('axoora:open-ai-chat', openHandler);
+    return () => window.removeEventListener('axoora:open-ai-chat', openHandler);
+  }, []);
+
+  const formatChatTime = (raw?: string): string => {
+    if (raw) {
+      const m24 = raw.trim().match(/^(\d{1,2}):(\d{2})$/);
+      if (m24) {
+        const h = parseInt(m24[1], 10);
+        const mins = m24[2];
+        const ampm = h >= 12 ? 'PM' : 'AM';
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        return `${h12}:${mins} ${ampm}`;
+      }
+      return raw;
+    }
+    return new Date().toLocaleTimeString('en-US', {
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    });
+  };
+
+  const renderMarkdownText = (text: string) => {
+    const parts = text.split(/(\*\*[^*]+\*\*)/g);
+    return parts.map((part, i) => {
+      if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+        return (
+          <strong key={i} className="font-bold">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      return <React.Fragment key={i}>{part}</React.Fragment>;
+    });
+  };
   const [isDismissed, setIsDismissed] = useState<boolean>(false);
   const [inputValue, setInputValue] = useState<string>('');
   const [rated, setRated] = useState<'good' | 'bad' | null>(null);
@@ -281,7 +324,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
           id: res.reply.id || (Date.now() + 1).toString(),
           sender: res.reply.sender === 'agent' ? 'agent' : res.reply.sender === 'system' ? 'system' : 'bot',
           text: res.reply.text,
-          time: res.reply.time || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          time: formatChatTime(res.reply.time),
           suggestedActions: res.reply.suggested_actions,
           isEscalationTrigger: res.reply.is_escalation_trigger,
         },
@@ -467,37 +510,54 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
 
   return (
     <>
-      {/* Floating Pill on bottom right */}
+      {/* Floating Trigger on bottom right: compact circular icon on mobile, pill on desktop */}
       {!isOpen && !isDismissed && (
         <motion.div
           initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           transition={{ duration: 0.3 }}
-          className="fixed bottom-6 right-6 z-40 flex items-center shadow-2xl"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center"
         >
-          <div
-            onClick={() => setIsOpen(true)}
-            className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white text-[#0F172A] border border-[#CBD5E1] shadow-xl hover:shadow-2xl hover:border-[#043e97] transition-all cursor-pointer select-none group"
-          >
-            <span className="w-6 h-6 rounded-full bg-[#043e97] text-white text-[10px] font-bold flex items-center justify-center">
-              AI
-            </span>
-            <span className="text-xs font-bold text-[#161c22] group-hover:text-[#043e97] transition-colors">
-              Ask Axoora AI
-            </span>
-            <div className="w-2 h-2 rounded-full bg-[#00DF8F] animate-pulse" />
-          </div>
-
+          {/* Compact circular icon on mobile (< sm) so it never overlaps hero controls or cookie banner */}
           <button
-            onClick={(e) => {
-              e.stopPropagation();
-              setIsDismissed(true);
-            }}
-            className="ml-1 w-6 h-6 rounded-full bg-white border border-[#dde3ea] text-[#4c5866] hover:text-[#161c22] shadow-sm flex items-center justify-center text-xs transition-colors cursor-pointer"
-            title="Dismiss bubble"
+            type="button"
+            onClick={() => setIsOpen(true)}
+            aria-label="Open Axoora AI Chat"
+            className="sm:hidden w-12 h-12 rounded-full bg-[#043e97] hover:bg-[#0976da] text-white shadow-xl flex items-center justify-center relative cursor-pointer border-2 border-white/80"
           >
-            ✕
+            <span className="text-xs font-extrabold tracking-tight">AI</span>
+            <span className="absolute -top-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#00DF8F] border-2 border-white" />
           </button>
+
+          {/* Desktop/Tablet pill */}
+          <div className="hidden sm:flex items-center shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setIsOpen(true)}
+              className="flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-white text-[#0F172A] border border-[#CBD5E1] shadow-xl hover:shadow-2xl hover:border-[#043e97] transition-all cursor-pointer select-none group"
+            >
+              <span className="w-6 h-6 rounded-full bg-[#043e97] text-white text-[10px] font-bold flex items-center justify-center">
+                AI
+              </span>
+              <span className="text-xs font-bold text-[#161c22] group-hover:text-[#043e97] transition-colors">
+                Ask Axoora AI
+              </span>
+              <div className="w-2 h-2 rounded-full bg-[#00DF8F] animate-pulse" />
+            </button>
+
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsDismissed(true);
+              }}
+              aria-label="Dismiss Axoora AI button"
+              className="ml-1 w-6 h-6 rounded-full bg-white border border-[#dde3ea] text-[#4c5866] hover:text-[#161c22] shadow-sm flex items-center justify-center text-xs transition-colors cursor-pointer"
+              title="Dismiss bubble"
+            >
+              ✕
+            </button>
+          </div>
         </motion.div>
       )}
 
@@ -627,7 +687,7 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                         : 'bg-white border border-[#dde3ea] text-[#161c22] rounded-bl-sm'
                     }`}
                   >
-                    {m.text}
+                    {renderMarkdownText(m.text)}
 
                     {/* Suggested Action Buttons within message */}
                     {m.suggestedActions && m.suggestedActions.length > 0 && (
@@ -752,6 +812,8 @@ export const LiveChatBubble: React.FC<LiveChatBubbleProps> = ({
                       <span>Connect with Human Agent</span>
                     </div>
                     <button
+                      type="button"
+                      aria-label="Close escalation form"
                       onClick={() => setShowEscalationModal(false)}
                       className="text-xs text-[#4c5866] hover:text-[#161c22] cursor-pointer font-bold"
                     >

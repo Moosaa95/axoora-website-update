@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ScreenType } from '../types';
 import { AxooraLogo } from './AxooraLogo';
@@ -38,10 +39,16 @@ export const Footer: React.FC<FooterProps> = ({
   };
   const officeAddress =
     hero.siteSettings?.officeAddress ||
-    'Suite 08 Block C, Cappador Mall. 85 Aguiyi Ironsi Street Maitama. Abuja';
-  const supportEmail = hero.siteSettings?.supportEmail || 'Support@axoora.ai';
-  const whatsappNumber = hero.siteSettings?.whatsappNumber || '08138076729';
+    'Suite 08, Block C, Cappador Mall, 85 Aguiyi Ironsi Street, Maitama, Abuja';
+  const supportEmail = hero.siteSettings?.supportEmail || 'support@axoora.ai';
+  const whatsappNumber = hero.siteSettings?.whatsappNumber || '+234 813 807 6729';
   const whatsappUrl = hero.siteSettings?.whatsappUrl || 'https://wa.me/2348138076729';
+
+  const handleOpenAiChat = () => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('axoora:open-ai-chat'));
+    }
+  };
 
   const handleNav = (screen: ScreenType) => {
     onNavigate(screen);
@@ -61,225 +68,149 @@ export const Footer: React.FC<FooterProps> = ({
           : 'bg-[#020F2E] border-slate-800 text-[#F2F5F9]'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-16 pt-16 pb-16 flex flex-col">
+      <div className="max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-16 pt-16 pb-28 sm:pb-24 flex flex-col">
         {/* 4 Navigation Columns matching Figma design */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-14 w-full text-left">
           {/* Column 1: Products */}
-          <div className="flex flex-col gap-3.5">
-            <h4 className="font-bold text-[14px] sm:text-[15px] leading-[22px] text-[#161c22] dark:text-white">
+          <div className="flex flex-col gap-2">
+            <h4 className="font-bold text-[14px] sm:text-[15px] leading-[22px] text-[#161c22] dark:text-white mb-1">
               Products
             </h4>
-            <div className="flex flex-col gap-3 text-[14px] sm:text-[15px] text-[#4c5866] dark:text-slate-400">
-              <button
-                type="button"
-                onClick={() => handleNav('personal')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+            <div className="flex flex-col gap-1 text-[14px] sm:text-[15px] text-[#334155] dark:text-slate-200">
+              <Link href="/personal" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Current Account
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('savings')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
-                Savings
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('cards')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/savings" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
+                Savings &amp; Ajo
+              </Link>
+              <Link href="/cards" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Cards
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('savings')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
-                Ajo
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('lifestyle')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/lifestyle" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Axoora Lifestyle
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('islamic-finance')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/business" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
+                Axoora Business
+              </Link>
+              <Link href="/islamic-finance" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Islamic Finance
-              </button>
+              </Link>
             </div>
           </div>
 
           {/* Column 2: Using Axoora */}
-          <div className="flex flex-col gap-3.5">
-            <h4 className="font-bold text-[14px] sm:text-[15px] leading-[22px] text-[#161c22] dark:text-white">
+          <div className="flex flex-col gap-2">
+            <h4 className="font-bold text-[14px] sm:text-[15px] leading-[22px] text-[#161c22] dark:text-white mb-1">
               Using Axoora
             </h4>
-            <div className="flex flex-col gap-3 text-[14px] sm:text-[15px] text-[#4c5866] dark:text-slate-400">
+            <div className="flex flex-col gap-1 text-[14px] sm:text-[15px] text-[#334155] dark:text-slate-200">
               <button
                 type="button"
                 onClick={() => openDownloadApp()}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
+                className="min-h-[38px] sm:min-h-[32px] py-1.5 text-left inline-flex items-center hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
               >
                 Getting Started
               </button>
-              <button
-                type="button"
-                onClick={onOpenWhatsApp}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
-                Refer a Friend
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('security')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              <Link href="/pos-agents" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
+                POS &amp; Aggregator
+              </Link>
+              <Link href="/security" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Security
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('fees')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/fees" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Fees
-              </button>
+              </Link>
             </div>
           </div>
 
           {/* Column 3: Company */}
-          <div className="flex flex-col gap-3.5">
-            <h4 className="font-bold text-[14px] sm:text-[15px] leading-[22px] text-[#161c22] dark:text-white">
+          <div className="flex flex-col gap-2">
+            <h4 className="font-bold text-[14px] sm:text-[15px] leading-[22px] text-[#161c22] dark:text-white mb-1">
               Company
             </h4>
-            <div className="flex flex-col gap-3 text-[14px] sm:text-[15px] text-[#4c5866] dark:text-slate-400">
-              <button
-                type="button"
-                onClick={() => handleNav('about')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+            <div className="flex flex-col gap-1 text-[14px] sm:text-[15px] text-[#334155] dark:text-slate-200">
+              <Link href="/about" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 About
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('careers')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/careers" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Careers
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('press')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/press" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Press
-              </button>
-              <button
-                type="button"
-                onClick={() => handleLegalTab('ndpr')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/legal?tab=ndpr" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 NDPC License
-              </button>
-              <button
-                type="button"
-                onClick={() => handleLegalTab('lender')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/legal?tab=lender" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Lender License
-              </button>
-              <button
-                type="button"
-                onClick={() => handleLegalTab('terms')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/terms" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Terms &amp; Conditions
-              </button>
-              <button
-                type="button"
-                onClick={() => handleLegalTab('privacy')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/privacy" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Privacy Policy
-              </button>
+              </Link>
             </div>
           </div>
 
           {/* Column 4: Axoora AI & Support */}
-          <div className="flex flex-col gap-3.5">
-            <h4 className="font-bold text-[14px] sm:text-[15px] leading-[22px] text-[#161c22] dark:text-white">
+          <div className="flex flex-col gap-2">
+            <h4 className="font-bold text-[14px] sm:text-[15px] leading-[22px] text-[#161c22] dark:text-white mb-1">
               Axoora AI
             </h4>
-            <div className="flex flex-col gap-3 text-[14px] sm:text-[15px] text-[#4c5866] dark:text-slate-400">
+            <div className="flex flex-col gap-1 text-[14px] sm:text-[15px] text-[#334155] dark:text-slate-200">
               <button
                 type="button"
-                onClick={onOpenWhatsApp}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
+                onClick={handleOpenAiChat}
+                className="min-h-[38px] sm:min-h-[32px] py-1.5 text-left inline-flex items-center hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
               >
                 Ask Axoora AI
               </button>
               <button
                 type="button"
-                onClick={() => handleNav('help')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
+                onClick={onOpenWhatsApp}
+                className="min-h-[38px] sm:min-h-[32px] py-1.5 text-left inline-flex items-center hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
               >
-                Support
+                WhatsApp Banking
               </button>
-              <button
-                type="button"
-                onClick={() => handleNav('help')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
-                Status
-              </button>
-              <button
-                type="button"
-                onClick={() => handleNav('contact')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              <Link href="/help" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
+                Support &amp; FAQs
+              </Link>
+              <Link href="/contact" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Contact
-              </button>
-              <button
-                type="button"
-                onClick={() => handleLegalTab('complaints')}
-                className="text-left hover:text-blue-600 dark:hover:text-white transition cursor-pointer"
-              >
+              </Link>
+              <Link href="/legal?tab=complaints" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Complaints
-              </button>
+              </Link>
             </div>
           </div>
         </div>
 
         {/* Legal & Compliance Badges Row */}
-        <div className="mt-14 pt-8 border-t border-slate-700/60 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 text-[13px] sm:text-[14px] text-slate-300">
+        <div className="mt-14 pt-8 border-t border-slate-700/60 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 text-[13px] sm:text-[14px] text-slate-200">
           <div className="flex flex-col gap-1.5">
-            <p className="text-slate-200 font-medium">Axoora Financial Technologies Limited · axoora.ai</p>
-            <p className="text-xs text-slate-400">
+            <p className="text-white font-semibold">Axoora Financial Technologies Limited · axoora.ai</p>
+            <p className="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
               {officeAddress}
             </p>
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-300">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-[13px] text-slate-200">
               <a
                 href={`mailto:${supportEmail}`}
-                className="hover:text-white underline-offset-4 hover:underline transition"
+                className="min-h-[36px] sm:min-h-[28px] py-1.5 inline-flex items-center hover:text-white underline-offset-4 hover:underline transition"
               >
                 {supportEmail}
               </a>
-              <span className="text-slate-600">·</span>
+              <span className="text-slate-500">·</span>
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-white underline-offset-4 hover:underline transition"
+                className="min-h-[36px] sm:min-h-[28px] py-1.5 inline-flex items-center hover:text-white underline-offset-4 hover:underline transition"
               >
                 WhatsApp: {whatsappNumber}
               </a>
-              <span className="text-slate-600">·</span>
-              <span className="text-slate-400">Banking via CBN-licensed Rubies MFB · Insured by NDIC</span>
+              <span className="text-slate-500">·</span>
+              <span className="text-slate-300">Banking via CBN-licensed Rubies MFB · Insured by NDIC</span>
             </div>
           </div>
 

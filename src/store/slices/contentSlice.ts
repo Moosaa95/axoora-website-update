@@ -36,13 +36,13 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsConfig = {
     { what: 'Naira card issuance & replacement', cost: '₦1,000.00' },
     { what: 'Dollar virtual card issuance', cost: '$3.00 one-time' },
   ],
-  appStoreUrl: 'https://testflight.apple.com/join/GJ4CJBpM',
+  appStoreUrl: 'https://apps.apple.com/ng/app/axoora-ai/id6772727620',
   googlePlayUrl: 'https://play.google.com/store/apps/details?id=com.axoora.ai',
-  whatsappNumber: '08138076729',
+  whatsappNumber: '+234 813 807 6729',
   whatsappUrl: 'https://wa.me/2348138076729',
-  supportEmail: 'Support@axoora.ai',
-  supportPhone: '08138076729',
-  officeAddress: 'Suite 08 Block C, Cappador Mall. 85 Aguiyi Ironsi Street Maitama. Abuja',
+  supportEmail: 'support@axoora.ai',
+  supportPhone: '+234 813 807 6729',
+  officeAddress: 'Suite 08, Block C, Cappador Mall, 85 Aguiyi Ironsi Street, Maitama, Abuja',
   instagramUrl: 'https://www.instagram.com/ai.axoora?knvt=YjBqZ2QzODE5Z2ht',
   xUrl: 'https://x.com/axoora_ai?s=11',
   facebookUrl: 'https://www.facebook.com/share/1DqN5nWgGj/?mibextid=wwXIfr',
@@ -336,7 +336,7 @@ const DEFAULT_PRODUCTS: AdminProductItem[] = [
   },
 ];
 
-const CMS_CACHE_VERSION = '2026-12-25-v2';
+const CMS_CACHE_VERSION = '2026-12-27-v3';
 
 // Helper to load cached state from localStorage in browser environment
 function loadInitialState(): ContentState {

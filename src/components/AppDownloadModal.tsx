@@ -22,7 +22,7 @@ export const AppDownloadModal: React.FC<AppDownloadModalProps> = ({
   const { theme } = useTheme();
   const { hero } = useCms();
   const isLight = theme === 'light';
-  const appStoreUrl = hero.siteSettings?.appStoreUrl || 'https://testflight.apple.com/join/GJ4CJBpM';
+  const appStoreUrl = hero.siteSettings?.appStoreUrl || 'https://apps.apple.com/ng/app/axoora-ai/id6772727620';
   const googlePlayUrl = hero.siteSettings?.googlePlayUrl || 'https://play.google.com/store/apps/details?id=com.axoora.ai';
   const whatsappBaseUrl = hero.siteSettings?.whatsappUrl || 'https://wa.me/2348138076729';
 

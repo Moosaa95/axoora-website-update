@@ -55,7 +55,7 @@ export const CookieBanner: React.FC = () => {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-30 pointer-events-none select-none">
+    <div className="fixed bottom-4 left-4 right-20 sm:right-auto sm:bottom-6 sm:left-6 z-30 pointer-events-none select-none">
       <AnimatePresence mode="wait">
         {isMinimized ? (
           /* Minimized State: Sleek micro-badge that never blocks anything */
@@ -93,7 +93,7 @@ export const CookieBanner: React.FC = () => {
               // Pause auto-minimize if the user is hovering/reading
               if (autoMinimizeTimerRef.current) clearTimeout(autoMinimizeTimerRef.current);
             }}
-            className={`pointer-events-auto max-w-[calc(100vw-32px)] sm:max-w-md p-3.5 sm:p-4 rounded-2xl border shadow-2xl backdrop-blur-xl flex flex-col gap-2.5 transition-colors ${
+            className={`pointer-events-auto w-full sm:max-w-sm p-3 sm:p-3.5 rounded-2xl border shadow-xl backdrop-blur-xl flex flex-col gap-2 transition-colors ${
               isLight
                 ? 'bg-white/95 border-slate-200/90 text-slate-900 shadow-slate-900/10'
                 : 'bg-[#0A1B3D]/90 border-[#14294F] text-[#F2F5F9] shadow-[#01091C]/80'
@@ -117,6 +117,7 @@ export const CookieBanner: React.FC = () => {
                 <button
                   onClick={handleAccept}
                   title="Close"
+                  aria-label="Close cookie banner"
                   className="px-1.5 py-0.5 rounded text-[11px] text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   ✕

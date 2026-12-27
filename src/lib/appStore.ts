@@ -1,4 +1,4 @@
-export const DEFAULT_IOS_STORE_URL = 'https://testflight.apple.com/join/GJ4CJBpM';
+export const DEFAULT_IOS_STORE_URL = 'https://apps.apple.com/ng/app/axoora-ai/id6772727620';
 export const DEFAULT_ANDROID_STORE_URL =
   'https://play.google.com/store/apps/details?id=com.axoora.ai';
 

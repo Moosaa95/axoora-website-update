@@ -5,7 +5,7 @@ import { SITE_URL, getBreadcrumbSchema } from '../../lib/seo';
 export const metadata: Metadata = {
   title: 'About Axoora — Sovereign Fintech Infrastructure & Abuja Headquarters',
   description:
-    'Discover Axoora: our founding thesis, executive leadership, and headquarters at Cappador Mall, Maitama, Abuja. Licensed by the Central Bank of Nigeria (CBN) and insured by the NDIC.',
+    'Discover Axoora: our founding vision, executive leadership, and headquarters at Cappador Mall, Maitama, Abuja. Banking services provided in partnership with CBN-licensed, NDIC-insured Rubies Microfinance Bank Limited.',
   keywords: [
     'About Axoora',
     'Axoora leadership',
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   twitter: {
     title: 'About Axoora — Sovereign Fintech Infrastructure',
     description:
-      'Executive leadership, values, and headquarters in Maitama, Abuja. Licensed by the CBN.',
+      'Executive leadership, values, and headquarters in Maitama, Abuja. Banking via CBN-licensed, NDIC-insured Rubies MFB.',
   },
 };
 
