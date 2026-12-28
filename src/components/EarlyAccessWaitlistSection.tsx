@@ -205,6 +205,7 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
   const googlePlayUrl = hero.siteSettings?.googlePlayUrl || DEFAULT_ANDROID_STORE_URL;
 
   const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
   const [phoneCountry, setPhoneCountry] = useState('+234');
   const [phoneLocal, setPhoneLocal] = useState('');
   const [sameAsPhone, setSameAsPhone] = useState(true);
@@ -316,6 +317,7 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           full_name: trimmedName,
+          email: email.trim().toLowerCase(),
           phone_e164: phoneRes.e164,
           whatsapp_e164: whatsappE164,
           same_as_phone: sameAsPhone,
@@ -490,6 +492,28 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
               {fieldErrors.fullName && (
                 <p className="text-xs font-medium text-[#c5221f]">{fieldErrors.fullName}</p>
               )}
+            </div>
+
+            {/* Optional Email for automated confirmation template */}
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center justify-between">
+                <label
+                  htmlFor="waitlist-email"
+                  className="text-[13px] font-bold text-[#161c22] dark:text-white"
+                >
+                  Email Address
+                </label>
+                <span className="text-[11px] text-[#6c7a89]">Optional · for email confirmation</span>
+              </div>
+              <input
+                id="waitlist-email"
+                type="email"
+                autoComplete="email"
+                placeholder="e.g. amina@example.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl bg-[#f7f9fb] dark:bg-slate-800 border border-[#cbd5e1] dark:border-slate-700 focus:border-[#0976da] focus:bg-white text-[15px] text-[#161c22] dark:text-white placeholder-[#8492a6] outline-none transition"
+              />
             </div>
 
             {/* 2. Phone Number (E.164, default +234) */}

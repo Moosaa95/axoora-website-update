@@ -135,6 +135,7 @@ export async function POST(req: NextRequest) {
 
     const payload = {
       full_name: fullName,
+      email: String(body.email || '').trim().toLowerCase(),
       phone_e164: phoneNorm.value,
       whatsapp_e164: whatsappE164,
       same_as_phone: sameAsPhone,

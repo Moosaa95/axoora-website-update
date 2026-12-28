@@ -12,6 +12,7 @@ import {
   Users,
   HelpCircle,
   MessageSquare,
+  Mail,
   ShieldCheck,
   RefreshCw,
   RotateCcw,
@@ -50,6 +51,7 @@ import { FaqManagementTab } from './FaqManagementTab';
 import { SiteContentManagerTab } from './SiteContentManagerTab';
 import { EarlyAccessAdminTab } from './EarlyAccessAdminTab';
 import { BlogNewsletterAdminTab } from './BlogNewsletterAdminTab';
+import { EmailTemplatesAdminTab } from './EmailTemplatesAdminTab';
 import { WysiwygArticleEditor } from './WysiwygArticleEditor';
 import { ConfirmModal } from './ConfirmModal';
 import { AdminCardsSkeleton } from './AdminSkeleton';
@@ -73,6 +75,7 @@ export type AdminTab =
   | 'site-content'
   | 'waitlist'
   | 'blog-newsletter'
+  | 'email-templates'
   | 'chat'
   | 'team'
   | 'faqs';
@@ -282,6 +285,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       icon: FileText,
       badge: `${articles.length}`,
       reflectsOn: 'Blog (/journal) & Newsletter Subscribers CSV',
+    },
+    {
+      id: 'email-templates',
+      label: 'Email Templates',
+      icon: Mail,
+      badge: 'Auto',
+      reflectsOn: 'Waitlist, Newsletter & Launch automated email templates',
     },
     {
       id: 'chat',
@@ -1012,6 +1022,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
               {/* ========================================================= */}
               {activeTab === 'waitlist' && <EarlyAccessAdminTab onShowToast={showToast} />}
               {activeTab === 'blog-newsletter' && <BlogNewsletterAdminTab onShowToast={showToast} />}
+              {activeTab === 'email-templates' && <EmailTemplatesAdminTab onShowToast={showToast} />}
               {activeTab === 'chat' && <LiveChatAdminTab onShowToast={showToast} />}
 
               {/* ========================================================= */}

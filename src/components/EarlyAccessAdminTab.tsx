@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Download, RefreshCw, Search, Users } from 'lucide-react';
+import { Download, RefreshCw, Search, Users, Eye, X, ExternalLink, Copy, Mail } from 'lucide-react';
 import { API_BASE_URL } from '../lib/api';
 import { EARLY_ACCESS_PRODUCTS } from './EarlyAccessWaitlistSection';
 
 interface EarlyAccessEntry {
   id: string;
   full_name: string;
+  email?: string;
   phone_e164: string;
   whatsapp_e164: string;
   same_as_phone: boolean;
@@ -15,6 +16,7 @@ interface EarlyAccessEntry {
   privacy_notice_version: string;
   source_url: string;
   utm_params?: Record<string, string>;
+  ip_address?: string;
   created_at?: string | null;
   updated_at?: string | null;
 }
@@ -28,6 +30,7 @@ export const EarlyAccessAdminTab: React.FC<EarlyAccessAdminTabProps> = ({ onShow
   const [loading, setLoading] = useState(true);
   const [productFilter, setProductFilter] = useState<string>('');
   const [search, setSearch] = useState<string>('');
+  const [selectedEntry, setSelectedEntry] = useState<EarlyAccessEntry | null>(null);
 
   const loadEntries = useCallback(async () => {
     setLoading(true);
@@ -149,12 +152,13 @@ export const EarlyAccessAdminTab: React.FC<EarlyAccessAdminTabProps> = ({ onShow
                 <th className="px-4 py-3 font-bold">Products of Interest</th>
                 <th className="px-4 py-3 font-bold">NDPA Notice</th>
                 <th className="px-4 py-3 font-bold">Registered</th>
+                <th className="px-4 py-3 font-bold text-right">Details</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#edf1f7]">
               {entries.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-[#6c7a89]">
+                  <td colSpan={7} className="px-4 py-8 text-center text-[#6c7a89]">
                     {loading
                       ? 'Loading waitlist registrations...'
                       : 'No Early Access registrations match your filter yet.'}
@@ -162,8 +166,17 @@ export const EarlyAccessAdminTab: React.FC<EarlyAccessAdminTabProps> = ({ onShow
                 </tr>
               ) : (
                 entries.map((entry) => (
-                  <tr key={entry.id} className="hover:bg-[#f7f9fb]/70">
-                    <td className="px-4 py-3 font-bold text-[#161c22]">{entry.full_name}</td>
+                  <tr
+                    key={entry.id}
+                    onClick={() => setSelectedEntry(entry)}
+                    className="hover:bg-[#f7f9fb] cursor-pointer transition-colors"
+                  >
+                    <td className="px-4 py-3">
+                      <div className="font-bold text-[#161c22]">{entry.full_name}</div>
+                      {entry.email && (
+                        <div className="text-[11px] text-[#6c7a89]">{entry.email}</div>
+                      )}
+                    </td>
                     <td className="px-4 py-3 font-mono text-[#161c22]">{entry.phone_e164}</td>
                     <td className="px-4 py-3 font-mono text-[#4c5866]">
                       {entry.whatsapp_e164}
@@ -193,6 +206,19 @@ export const EarlyAccessAdminTab: React.FC<EarlyAccessAdminTabProps> = ({ onShow
                         ? new Date(entry.created_at).toLocaleString()
                         : '—'}
                     </td>
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          setSelectedEntry(entry);
+                        }}
+                        className="px-2.5 py-1 rounded-lg bg-[#ebf5ff] hover:bg-[#043e97] text-[#043e97] hover:text-white text-[11px] font-bold inline-flex items-center gap-1 transition cursor-pointer"
+                      >
+                        <Eye className="w-3 h-3" />
+                        <span>View</span>
+                      </button>
+                    </td>
                   </tr>
                 ))
               )}
@@ -200,6 +226,162 @@ export const EarlyAccessAdminTab: React.FC<EarlyAccessAdminTabProps> = ({ onShow
           </table>
         </div>
       </div>
+
+      {/* Full Registration Details Modal */}
+      {selectedEntry && (
+        <div
+          onClick={() => setSelectedEntry(null)}
+          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-xl bg-white border border-[#dde3ea] rounded-3xl p-6 sm:p-7 shadow-2xl space-y-5 max-h-[88vh] overflow-y-auto"
+          >
+            <div className="flex items-start justify-between gap-3 pb-4 border-b border-[#edf1f7]">
+              <div>
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#0976da]">
+                  Full Waitlist Registration Record
+                </span>
+                <h3 className="text-xl font-bold text-[#161c22] mt-0.5">
+                  {selectedEntry.full_name}
+                </h3>
+                <p className="text-[11px] font-mono text-[#6c7a89] mt-0.5">
+                  ID: {selectedEntry.id}
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close details"
+                onClick={() => setSelectedEntry(null)}
+                className="w-8 h-8 rounded-full bg-[#f7f9fb] hover:bg-[#edf1f7] text-[#4c5866] flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="p-3.5 rounded-xl bg-[#f7f9fb] border border-[#edf1f7]">
+                <span className="text-[10.5px] font-bold uppercase text-[#6c7a89] block">
+                  Phone Number (E.164)
+                </span>
+                <span className="font-mono font-bold text-sm text-[#161c22] mt-1 block">
+                  {selectedEntry.phone_e164}
+                </span>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-[#f7f9fb] border border-[#edf1f7]">
+                <span className="text-[10.5px] font-bold uppercase text-[#6c7a89] block">
+                  WhatsApp Number
+                </span>
+                <span className="font-mono font-bold text-sm text-[#161c22] mt-1 block">
+                  {selectedEntry.whatsapp_e164}
+                </span>
+                <span className="text-[11px] text-[#4c5866]">
+                  {selectedEntry.same_as_phone ? 'Same as phone number' : 'Separate WhatsApp number'}
+                </span>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-[#f7f9fb] border border-[#edf1f7]">
+                <span className="text-[10.5px] font-bold uppercase text-[#6c7a89] block">
+                  Email Address
+                </span>
+                <span className="font-semibold text-[#161c22] mt-1 block">
+                  {selectedEntry.email || 'Not provided'}
+                </span>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-[#f7f9fb] border border-[#edf1f7]">
+                <span className="text-[10.5px] font-bold uppercase text-[#6c7a89] block">
+                  NDPA Privacy Notice
+                </span>
+                <span className="font-mono font-semibold text-[#161c22] mt-1 block">
+                  Version {selectedEntry.privacy_notice_version}
+                </span>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[#f7f9fb] border border-[#edf1f7]">
+              <span className="text-[10.5px] font-bold uppercase text-[#6c7a89] block mb-2">
+                Products of Interest ({selectedEntry.products_of_interest.length})
+              </span>
+              <div className="flex flex-wrap gap-1.5">
+                {selectedEntry.products_of_interest.map((p) => (
+                  <span
+                    key={p}
+                    className="px-2.5 py-1 rounded-full bg-[#ebf5ff] border border-[#043e97]/20 text-[#043e97] text-xs font-bold"
+                  >
+                    {p}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="p-4 rounded-xl bg-[#f7f9fb] border border-[#edf1f7] space-y-1.5 text-xs">
+              <div>
+                <span className="font-bold text-[#4c5866]">Source URL: </span>
+                <span className="text-[#161c22] break-all">{selectedEntry.source_url || '—'}</span>
+              </div>
+              <div>
+                <span className="font-bold text-[#4c5866]">UTM Params: </span>
+                <span className="font-mono text-[#161c22]">
+                  {selectedEntry.utm_params && Object.keys(selectedEntry.utm_params).length > 0
+                    ? JSON.stringify(selectedEntry.utm_params)
+                    : 'None'}
+                </span>
+              </div>
+              <div>
+                <span className="font-bold text-[#4c5866]">IP Address: </span>
+                <span className="font-mono text-[#161c22]">{selectedEntry.ip_address || '—'}</span>
+              </div>
+              <div>
+                <span className="font-bold text-[#4c5866]">Created At (UTC): </span>
+                <span className="font-mono text-[#161c22]">{selectedEntry.created_at || '—'}</span>
+              </div>
+              <div>
+                <span className="font-bold text-[#4c5866]">Last Updated (UTC): </span>
+                <span className="font-mono text-[#161c22]">{selectedEntry.updated_at || '—'}</span>
+              </div>
+            </div>
+
+            {/* Quick Actions */}
+            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#edf1f7]">
+              <a
+                href={`https://wa.me/${selectedEntry.whatsapp_e164.replace(/\D/g, '')}?text=${encodeURIComponent(
+                  `Hello ${selectedEntry.full_name}, thank you for joining the AXOORA Early Access Waitlist!`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-4 py-2 rounded-xl bg-[#00DF8F] hover:bg-[#00c57d] text-[#003825] text-xs font-bold inline-flex items-center gap-1.5"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Message on WhatsApp</span>
+              </a>
+
+              {selectedEntry.email && (
+                <a
+                  href={`mailto:${selectedEntry.email}`}
+                  className="px-4 py-2 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white text-xs font-bold inline-flex items-center gap-1.5"
+                >
+                  <Mail className="w-3.5 h-3.5" />
+                  <span>Send Email</span>
+                </a>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  navigator.clipboard?.writeText(selectedEntry.phone_e164);
+                  onShowToast?.(`Copied ${selectedEntry.phone_e164}`);
+                }}
+                className="px-3.5 py-2 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] text-[#161c22] text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Copy className="w-3.5 h-3.5" />
+                <span>Copy Phone</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
