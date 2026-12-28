@@ -1,224 +1,187 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useAppSelector } from '../store';
-import { JOURNAL_ARTICLES } from '../data/mockData';
+import { motion, AnimatePresence } from 'framer-motion';
+import { BookOpen, Clock, User, ArrowRight, X, Search } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
+import { useCms } from '../context/CmsContext';
 import { JournalArticle } from '../types';
+import { NewsletterSignupBar } from './NewsletterSignupBar';
 
 export const JournalView: React.FC = () => {
-  const reduxArticles = useAppSelector((state) => state.content.articles);
-  const allArticles = reduxArticles && reduxArticles.length > 0 ? reduxArticles : JOURNAL_ARTICLES;
+  const { theme } = useTheme();
+  const isLight = theme === 'light';
+  const { articles } = useCms();
 
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeArticle, setActiveArticle] = useState<JournalArticle | null>(null);
 
-  const categories = ['All', 'Engineering', 'Technology', 'Business', 'Guides', 'News', 'Press'];
+  const categories = ['All', ...Array.from(new Set(articles.map((a) => a.category).filter(Boolean)))];
 
-  const filteredArticles =
-    selectedCategory === 'All'
-      ? allArticles
-      : allArticles.filter(
-          (a) => a.category.toLowerCase() === selectedCategory.toLowerCase()
-        );
+  const filteredArticles = articles.filter((a) => {
+    const matchesCat = selectedCategory === 'All' || a.category === selectedCategory;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      a.title.toLowerCase().includes(q) ||
+      a.summary.toLowerCase().includes(q) ||
+      a.category.toLowerCase().includes(q);
+    return matchesCat && matchesSearch;
+  });
 
   return (
-    <div className="w-full bg-[#020F2E] text-[#F2F5F9] font-sans selection:bg-[#0D95FE]/30 selection:text-[#F2F5F9]">
-      {/* Header */}
-      <section className="relative px-4 sm:px-8 pt-16 pb-20 border-b border-[#14294F] bg-[#020F2E]">
-        <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-6">
-          <div className="inline-flex items-center gap-2 py-1 px-3.5 rounded-full bg-[#0A1B3D] border border-[#14294F]">
-            <span className="h-2 w-2 rounded-full bg-[#0D95FE]"></span>
-            <span className="font-mono text-xs text-[#0D95FE] uppercase tracking-wider font-semibold">
-              AXOORA PUBLICATION &amp; NEWSROOM
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#F2F5F9] leading-tight">
-            The Axoora Journal &amp; News
+    <div
+      className={`w-full min-h-screen font-['DM_Sans',sans-serif] transition-colors duration-200 ${
+        isLight ? 'bg-[#f7f9fb] text-[#161c22]' : 'bg-[#020F2E] text-[#F2F5F9]'
+      }`}
+    >
+      {/* Hero Banner */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-2 pb-10">
+        <div className="bg-[#043e97] rounded-[28px] overflow-hidden py-14 sm:py-20 px-6 sm:px-12 text-white shadow-[0_20px_50px_rgba(2,15,46,0.1)] flex flex-col items-center text-center">
+          <span className="text-[13px] font-bold text-[#d6ebff] uppercase tracking-wider mb-3 flex items-center gap-1.5">
+            <BookOpen className="w-4 h-4" />
+            Axoora Blog &amp; Journal
+          </span>
+          <h1 className="text-[40px] sm:text-[58px] lg:text-[68px] font-bold leading-[1.03] tracking-[-0.04em] text-white! max-w-3xl">
+            Stories, Product Updates &amp; Financial Insights.
           </h1>
-
-          <p className="text-lg text-[#A8BBD6] leading-relaxed max-w-2xl">
-            Thoughtful essays, technical deep-dives, official news releases, and operational field guides written by our engineers, product leaders, and Islamic finance researchers.
+          <p className="mt-4 text-[17px] sm:text-[19px] text-[#d6ebff] max-w-2xl leading-relaxed">
+            Deep dives on AI-powered banking, Sharia-compliant SME finance, payments infrastructure, and everyday money tips across Nigeria.
           </p>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
-                  selectedCategory.toLowerCase() === cat.toLowerCase()
-                    ? 'bg-[#0D95FE] text-[#00325b] font-bold'
-                    : 'bg-[#0A1B3D] text-[#A8BBD6] hover:text-[#F2F5F9] border border-[#14294F]'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+          {/* Search input */}
+          <div className="mt-7 w-full max-w-md relative">
+            <Search className="w-4 h-4 text-[#4c5866] absolute left-4 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search articles..."
+              className="w-full min-h-[46px] pl-11 pr-4 py-2.5 rounded-full bg-white text-[#161c22] placeholder:text-[#6c7a89] text-sm font-medium outline-none shadow-md"
+            />
           </div>
+        </div>
+      </section>
+
+      {/* Category Filter Pills */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pb-6">
+        <div className="flex flex-wrap items-center gap-2">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`min-h-[38px] px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer border ${
+                selectedCategory === cat
+                  ? 'bg-[#043e97] text-white border-[#043e97] shadow-xs'
+                  : 'bg-white dark:bg-slate-900 text-[#4c5866] dark:text-slate-300 border-[#dde3ea] dark:border-slate-800 hover:border-[#0976da]'
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
       </section>
 
       {/* Articles Grid */}
-      <section className="px-4 sm:px-8 py-16 max-w-5xl mx-auto">
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pb-16">
         {filteredArticles.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center gap-3">
-            <span className="material-symbols-outlined text-[48px] text-[#14294F]">article</span>
-            <p className="text-base font-bold text-[#A8BBD6]">No articles in this category yet</p>
-            <p className="text-xs text-[#7B9CD2]">Switch category or check back soon for updates.</p>
+          <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[24px] p-10 text-center text-[#4c5866] dark:text-slate-300">
+            No articles found matching your filter.
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {filteredArticles.map((article) => {
-              const isNewsOrPress =
-                article.category.toLowerCase() === 'news' ||
-                article.category.toLowerCase() === 'press';
-              return (
-                <div
-                  key={article.id}
-                  onClick={() => setActiveArticle(article)}
-                  className="p-7 rounded-3xl bg-[#0A1B3D] border-2 border-[#14294F] hover:border-[#0D95FE] transition-all cursor-pointer flex flex-col justify-between group"
-                >
-                  <div className="flex flex-col gap-3">
-                    <div className="flex items-center justify-between text-xs font-mono">
-                      <span
-                        className={`uppercase tracking-wider font-semibold px-2 py-0.5 rounded-full text-[10px] ${
-                          isNewsOrPress
-                            ? 'bg-[#F2A93B]/20 text-[#F2A93B]'
-                            : 'bg-[#00DF8F]/20 text-[#00DF8F]'
-                        }`}
-                      >
-                        {article.category}
-                      </span>
-                      <span className="text-[#A8BBD6]">{article.readTime}</span>
-                    </div>
-
-                    <h3 className="text-xl font-bold text-[#F2F5F9] group-hover:text-[#0D95FE] transition-colors leading-snug">
-                      {article.title}
-                    </h3>
-
-                    <p className="text-xs sm:text-sm text-[#A8BBD6] leading-relaxed line-clamp-3">
-                      {article.summary}
-                    </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredArticles.map((article) => (
+              <article
+                key={article.id}
+                onClick={() => setActiveArticle(article)}
+                className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[22px] p-7 shadow-xs hover:shadow-md hover:border-[#0976da]/60 transition-all flex flex-col justify-between gap-5 cursor-pointer group"
+              >
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="px-2.5 py-1 rounded-full bg-[#ebf5ff] dark:bg-blue-950/60 text-[#043e97] dark:text-blue-300 text-[11px] font-bold">
+                      {article.category}
+                    </span>
+                    <span className="text-[11px] text-[#6c7a89] flex items-center gap-1 font-medium">
+                      <Clock className="w-3 h-3" />
+                      {article.readTime}
+                    </span>
                   </div>
 
-                  <div className="flex items-center justify-between pt-6 border-t border-[#14294F] text-xs text-[#A8BBD6] mt-6">
-                    <span>By {article.author}</span>
-                    <span className="font-mono">{article.date}</span>
-                  </div>
+                  <h2 className="text-[20px] font-bold text-[#161c22] dark:text-white leading-snug group-hover:text-[#043e97] dark:group-hover:text-[#53a8f5] transition-colors">
+                    {article.title}
+                  </h2>
+
+                  <p className="text-[14.5px] leading-relaxed text-[#4c5866] dark:text-slate-300 line-clamp-3">
+                    {article.summary}
+                  </p>
                 </div>
-              );
-            })}
+
+                <div className="pt-4 border-t border-[#edf1f7] dark:border-slate-800 flex items-center justify-between text-xs">
+                  <span className="text-[#6c7a89] flex items-center gap-1.5 font-medium">
+                    <User className="w-3.5 h-3.5" />
+                    {article.author} · {article.date}
+                  </span>
+                  <span className="text-[#043e97] dark:text-[#53a8f5] font-bold inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                    Read <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </article>
+            ))}
           </div>
         )}
       </section>
 
-      {/* Article Detail Modal */}
-      {activeArticle && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#01091C]/80 backdrop-blur-md">
-          <div className="w-full max-w-2xl bg-[#0A1B3D] border-2 border-[#14294F] rounded-3xl p-6 sm:p-8 text-[#F2F5F9] relative max-h-[85vh] overflow-y-auto shadow-2xl flex flex-col gap-4">
-            <button
-              onClick={() => setActiveArticle(null)}
-              className="absolute top-5 right-5 w-8 h-8 rounded-full bg-[#14294F] text-[#A8BBD6] hover:text-[#F2F5F9] flex items-center justify-center cursor-pointer"
+      {/* Newsletter Signup Box */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pb-20">
+        <NewsletterSignupBar source="blog_page" variant={isLight ? 'light' : 'dark'} />
+      </section>
+
+      {/* Article Reader Modal */}
+      <AnimatePresence>
+        {activeArticle && (
+          <div
+            onClick={() => setActiveArticle(null)}
+            className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-2xl max-h-[85vh] overflow-y-auto bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[28px] p-6 sm:p-9 shadow-2xl relative text-left"
             >
-              <span className="material-symbols-outlined text-[18px]">close</span>
-            </button>
+              <button
+                type="button"
+                aria-label="Close article"
+                onClick={() => setActiveArticle(null)}
+                className="absolute top-5 right-5 w-9 h-9 rounded-full bg-[#f7f9fb] hover:bg-[#edf1f7] text-[#4c5866] flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
 
-            <div className="flex items-center gap-2 text-xs font-mono text-[#00DF8F]">
-              <span className="uppercase font-bold">{activeArticle.category}</span>
-              <span>&bull;</span>
-              <span>{activeArticle.date}</span>
-              <span>&bull;</span>
-              <span>{activeArticle.readTime}</span>
-            </div>
-
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F2F5F9] leading-tight">
-              {activeArticle.title}
-            </h2>
-
-            <div className="py-2 text-xs text-[#A8BBD6] border-b border-[#14294F] flex items-center justify-between">
-              <span>Author: {activeArticle.author}</span>
-              <span className="font-mono text-[11px] text-[#7B9CD2]">Official Axoora Publication</span>
-            </div>
-
-            <div className="text-sm text-[#A8BBD6] leading-relaxed flex flex-col gap-4 pt-2">
-              <p className="text-base text-[#F2F5F9] font-medium leading-relaxed bg-[#05112A] p-4 rounded-2xl border border-[#14294F]">
-                {activeArticle.summary}
+              <span className="px-3 py-1 rounded-full bg-[#ebf5ff] text-[#043e97] text-xs font-bold">
+                {activeArticle.category}
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#161c22] dark:text-white mt-4 leading-tight">
+                {activeArticle.title}
+              </h2>
+              <p className="text-xs text-[#6c7a89] mt-2 font-medium">
+                {activeArticle.author} · {activeArticle.date} · {activeArticle.readTime}
               </p>
 
-              {activeArticle.content ? (
-                <div className="flex flex-col gap-2.5 text-sm text-[#CAD5E8] leading-relaxed">
-                  {activeArticle.content.split('\n').map((line, idx) => {
-                    const trimmed = line.trim();
-                    if (!trimmed) return <div key={idx} className="h-1.5" />;
-                    if (trimmed.startsWith('### ')) {
-                      return (
-                        <h4 key={idx} className="text-base font-bold text-white mt-3 mb-1 flex items-center gap-2">
-                          <span className="w-1.5 h-3.5 rounded-full bg-[#00DF8F]" />
-                          <span>{trimmed.replace('### ', '')}</span>
-                        </h4>
-                      );
-                    }
-                    if (trimmed.startsWith('## ')) {
-                      return (
-                        <h3 key={idx} className="text-lg font-extrabold text-[#0D95FE] mt-4 mb-1.5 border-b border-[#14294F] pb-1 flex items-center gap-2">
-                          <span className="w-2 h-4 rounded-full bg-[#0D95FE]" />
-                          <span>{trimmed.replace('## ', '')}</span>
-                        </h3>
-                      );
-                    }
-                    if (trimmed.startsWith('# ')) {
-                      return (
-                        <h2 key={idx} className="text-xl font-black text-white mt-5 mb-2">
-                          {trimmed.replace('# ', '')}
-                        </h2>
-                      );
-                    }
-                    if (trimmed.startsWith('> ')) {
-                      return (
-                        <blockquote key={idx} className="pl-3.5 border-l-2 border-[#00DF8F] text-[#E2E8F0] italic my-2 py-2 bg-[#00DF8F]/5 rounded-r-xl text-sm">
-                          {trimmed.replace('> ', '')}
-                        </blockquote>
-                      );
-                    }
-                    if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-                      return (
-                        <li key={idx} className="list-disc list-inside text-sm text-[#CAD5E8] ml-2">
-                          {trimmed.substring(2)}
-                        </li>
-                      );
-                    }
-                    return (
-                      <p key={idx} className="text-sm text-[#CAD5E8] leading-relaxed">
-                        {line}
-                      </p>
-                    );
-                  })}
-                </div>
-              ) : (
-                <>
-                  <p>
-                    Building financial software in emerging markets requires rethinking orthodox assumptions about connectivity, trust, and regulation. At Axoora, every layer of our stack — from the NIBSS ISO 20022 message parsers to the conversational NLP state machines running on WhatsApp — is designed with offline tolerance and sovereign resilience.
-                  </p>
-                  <p>
-                    We publish these notes because financial engineering in Nigeria deserves documentation that is transparent, rigorous, and grounded in the actual lived realities of our markets.
-                  </p>
-                </>
-              )}
-            </div>
-
-            <div className="pt-4 border-t border-[#14294F] flex justify-end">
-              <button
-                onClick={() => setActiveArticle(null)}
-                className="px-5 py-2 rounded-full bg-[#0D95FE] hover:bg-[#0C84E4] text-xs font-bold text-[#002447] cursor-pointer"
-              >
-                Close Article
-              </button>
-            </div>
+              <div className="mt-6 pt-6 border-t border-[#edf1f7] dark:border-slate-800 space-y-4 text-[15.5px] leading-[1.75] text-[#334155] dark:text-slate-200 whitespace-pre-line">
+                <p className="font-medium text-[#161c22] dark:text-white">
+                  {activeArticle.summary}
+                </p>
+                {activeArticle.content && <p>{activeArticle.content}</p>}
+              </div>
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </div>
   );
 };

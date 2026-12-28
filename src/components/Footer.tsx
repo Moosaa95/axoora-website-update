@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ScreenType } from '../types';
 import { AxooraLogo } from './AxooraLogo';
+import { NewsletterSignupBar } from './NewsletterSignupBar';
 import { useTheme } from '../context/ThemeContext';
 import { useNavigation } from '../context/NavigationContext';
 import { useCms } from '../context/CmsContext';
@@ -68,7 +69,12 @@ export const Footer: React.FC<FooterProps> = ({
           : 'bg-[#020F2E] border-slate-800 text-[#F2F5F9]'
       }`}
     >
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-16 pt-16 pb-28 sm:pb-24 flex flex-col">
+      <div className="max-w-[1280px] mx-auto px-6 sm:px-12 lg:px-16 pt-14 pb-28 sm:pb-24 flex flex-col">
+        {/* Newsletter Signup Bar */}
+        <div className="mb-12">
+          <NewsletterSignupBar source="website_footer" variant={isLight ? 'light' : 'dark'} />
+        </div>
+
         {/* 4 Navigation Columns matching Figma design */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-14 w-full text-left">
           {/* Column 1: Products */}
@@ -131,6 +137,9 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="flex flex-col gap-1 text-[14px] sm:text-[15px] text-[#334155] dark:text-slate-200">
               <Link href="/about" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 About
+              </Link>
+              <Link href="/journal" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
+                Blog
               </Link>
               <Link href="/careers" className="min-h-[38px] sm:min-h-[32px] py-1.5 inline-flex items-center hover:text-blue-600 dark:hover:text-white transition">
                 Careers

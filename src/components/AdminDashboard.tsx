@@ -49,6 +49,7 @@ import { LiveChatAdminTab } from './LiveChatAdminTab';
 import { FaqManagementTab } from './FaqManagementTab';
 import { SiteContentManagerTab } from './SiteContentManagerTab';
 import { EarlyAccessAdminTab } from './EarlyAccessAdminTab';
+import { BlogNewsletterAdminTab } from './BlogNewsletterAdminTab';
 import { WysiwygArticleEditor } from './WysiwygArticleEditor';
 import { ConfirmModal } from './ConfirmModal';
 import { AdminCardsSkeleton } from './AdminSkeleton';
@@ -71,6 +72,7 @@ export type AdminTab =
   | 'hero'
   | 'site-content'
   | 'waitlist'
+  | 'blog-newsletter'
   | 'chat'
   | 'team'
   | 'faqs';
@@ -273,6 +275,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       icon: Users,
       badge: 'CSV',
       reflectsOn: 'Spec V1.2 Waitlist (#waitlist) & One-Click CSV Export',
+    },
+    {
+      id: 'blog-newsletter',
+      label: 'Blog & Newsletter',
+      icon: FileText,
+      badge: `${articles.length}`,
+      reflectsOn: 'Blog (/journal) & Newsletter Subscribers CSV',
     },
     {
       id: 'chat',
@@ -1002,6 +1011,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
               {/* 8. LIVE CHAT & AI ESCALATION DESK */}
               {/* ========================================================= */}
               {activeTab === 'waitlist' && <EarlyAccessAdminTab onShowToast={showToast} />}
+              {activeTab === 'blog-newsletter' && <BlogNewsletterAdminTab onShowToast={showToast} />}
               {activeTab === 'chat' && <LiveChatAdminTab onShowToast={showToast} />}
 
               {/* ========================================================= */}

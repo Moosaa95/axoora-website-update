@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Check, ArrowRight, CheckCircle2, Loader2 } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Check, ArrowRight, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import { AppleAppStoreBadge, GooglePlayBadge } from './StoreBadges';
 import { DEFAULT_ANDROID_STORE_URL, DEFAULT_IOS_STORE_URL } from '../lib/appStore';
 import { useCms } from '../context/CmsContext';
@@ -359,10 +360,25 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
       aria-labelledby="waitlist-heading"
       className="w-full max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-16 pb-20 scroll-mt-24 font-['DM_Sans',sans-serif]"
     >
-      <div className="max-w-[560px] mx-auto bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[28px] p-6 sm:p-9 shadow-[0_20px_50px_rgba(2,15,46,0.06)]">
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-60px' }}
+        transition={{ duration: 0.45, ease: 'easeOut' }}
+        className="max-w-[580px] mx-auto bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[28px] p-6 sm:p-10 shadow-[0_24px_60px_rgba(2,15,46,0.07)]"
+      >
+        <AnimatePresence mode="wait">
         {/* Confirmation / Success State */}
         {submitted ? (
-          <div aria-live="polite" className="flex flex-col items-start gap-5 py-2">
+          <motion.div
+            key="waitlist-success"
+            initial={{ opacity: 0, scale: 0.97, y: 8 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.25 }}
+            aria-live="polite"
+            className="flex flex-col items-start gap-5 py-2"
+          >
             <div className="w-12 h-12 rounded-2xl bg-[#e6f4ea] text-[#137333] flex items-center justify-center">
               <CheckCircle2 className="w-6 h-6" />
             </div>
@@ -405,9 +421,18 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
                 </a>
               </div>
             </div>
-          </div>
+          </motion.div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
+          <motion.form
+            key="waitlist-form"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onSubmit={handleSubmit}
+            noValidate
+            className="flex flex-col gap-5"
+          >
             {/* Hidden Honeypot */}
             <div className="hidden" aria-hidden="true">
               <label htmlFor="waitlist-website">Website</label>
@@ -424,9 +449,13 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
 
             {/* Exact Spec Headline & Sub-headline */}
             <div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#ebf5ff] text-[#043e97] text-[11px] font-bold uppercase tracking-wider mb-3">
+                <Sparkles className="w-3 h-3" />
+                Priority Early Access
+              </span>
               <h2
                 id="waitlist-heading"
-                className="text-[26px] sm:text-[30px] font-bold tracking-tight text-[#161c22] dark:text-white leading-[1.15]"
+                className="text-[26px] sm:text-[32px] font-bold tracking-tight text-[#161c22] dark:text-white leading-[1.12]"
               >
                 Early Access to Our Next Release
               </h2>
@@ -539,7 +568,15 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
                 </button>
               </div>
 
+              <AnimatePresence initial={false}>
               {!sameAsPhone && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.2, ease: 'easeOut' }}
+                  className="overflow-hidden"
+                >
                 <div className="pt-2 border-t border-[#dde3ea] dark:border-slate-700 flex flex-col gap-1.5">
                   <label
                     htmlFor="waitlist-whatsapp"
@@ -578,7 +615,9 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
                     <p className="text-xs font-medium text-[#c5221f]">{fieldErrors.whatsapp}</p>
                   )}
                 </div>
+                </motion.div>
               )}
+              </AnimatePresence>
             </div>
 
             {/* 4. Products of Interest (Multi-select, min 1, exact 5 options) */}
@@ -702,9 +741,10 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
                 </a>
               </div>
             </div>
-          </form>
+          </motion.form>
         )}
-      </div>
+        </AnimatePresence>
+      </motion.div>
     </section>
   );
 };
