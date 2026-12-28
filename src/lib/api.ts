@@ -363,6 +363,7 @@ export interface AIProviderConfigApi {
 export async function getAIProviderConfig(): Promise<AIProviderConfigApi> {
   const res = await fetch(`${API_BASE_URL}/api/v1/chat/ai-config/`, {
     method: 'GET',
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
   });
   if (!res.ok) {
@@ -378,6 +379,7 @@ export async function updateAIProviderConfig(payload: {
 }): Promise<{ success: boolean; data: AIProviderConfigApi }> {
   const res = await fetch(`${API_BASE_URL}/api/v1/chat/ai-config/`, {
     method: 'PATCH',
+    credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(payload),
   });

@@ -297,6 +297,55 @@ export const LifestyleProductView: React.FC = () => {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
+          SECTION 2B: How It Works (3-Step Flow)
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-2 pb-12">
+        <div className="mb-8">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#0976da] block mb-2">
+            How It Works
+          </span>
+          <h2 className="text-[32px] sm:text-[38px] font-bold tracking-tight text-[#161c22] dark:text-white leading-tight">
+            From Search to Boarding Pass in Three Steps
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[
+            {
+              step: '01',
+              title: 'Choose Your Service',
+              desc: 'Pick Flights, Rides, Events, or Hotels directly inside the Axoora app—no separate logins required.',
+            },
+            {
+              step: '02',
+              title: 'Pay From Your Wallet',
+              desc: 'Confirm the exact Naira total upfront and authorize with your PIN or biometrics—no card declines.',
+            },
+            {
+              step: '03',
+              title: 'Receive Ticket or QR Code',
+              desc: 'Your e-ticket, ride confirmation, or QR event pass lands immediately in your app and transaction feed.',
+            },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-7 shadow-xs flex flex-col gap-2.5"
+            >
+              <span className="text-xs font-extrabold text-[#0976da] tracking-wider">
+                STEP {item.step}
+              </span>
+              <h3 className="text-[20px] font-bold text-[#161c22] dark:text-white">
+                {item.title}
+              </h3>
+              <p className="text-[14.5px] leading-relaxed text-[#4c5866] dark:text-slate-300">
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════════════════════
           SECTION 3: Booking Protection
           ═══════════════════════════════════════════════════════════ */}
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-16 pt-6 pb-12">

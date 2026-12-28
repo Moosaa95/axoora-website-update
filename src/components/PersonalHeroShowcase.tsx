@@ -214,7 +214,7 @@ export const PersonalHeroShowcase: React.FC<PersonalHeroShowcaseProps> = ({
                 <span className="text-[9px] font-mono text-emerald-400">AUTHORIZED SIGNATURE</span>
               </div>
               <p className="text-[8px] text-slate-400 leading-tight px-1">
-                Issued by Axoora MFB. Licensed by CBN. Insured by NDIC. Call +234 201 888 9990 if found.
+                Banking via CBN-licensed, NDIC-insured Rubies MFB. Call +234 813 807 6729 if found.
               </p>
             </div>
           </motion.div>

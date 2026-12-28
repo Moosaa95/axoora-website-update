@@ -153,7 +153,7 @@ export const COMMAND_CATALOG: CommandItem[] = [
     aiResponse: {
       summary: 'Here is your official Axoora Personal NUBAN ready to copy & share:',
       details: [
-        { label: 'Bank Name', value: 'Axoora MFB / Providus' },
+        { label: 'Bank Name', value: 'Rubies MFB (Axoora Partner)' },
         { label: 'Account Number', value: '9012345678', highlight: true },
         { label: 'Account Name', value: 'Adaeze Bello' },
         { label: 'Axoora ID', value: '@adaeze' },

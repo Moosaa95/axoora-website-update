@@ -447,10 +447,10 @@ export const SecurityTrustRow: React.FC<SecurityTrustRowProps> = ({ isLight = fa
                 <div className={`p-4 rounded-2xl border ${isLight ? 'bg-slate-50 border-slate-200' : 'bg-[#020F2E] border-[#14294F]'}`}>
                   <h4 className="font-bold text-[#00DF8F] text-sm mb-1 flex items-center gap-2">
                     <span className="material-symbols-outlined text-[18px]">account_balance</span>
-                    Licensed by the Central Bank of Nigeria (CBN)
+                    Banking via CBN-Licensed Rubies MFB
                   </h4>
                   <p className={`text-xs leading-relaxed ${isLight ? 'text-slate-600' : 'text-[#F2F5F9]'}`}>
-                    Axoora Financial Technologies Limited operates in full compliance with Nigerian banking regulations. All customer accounts, payment settlement rails, and custodial reserves are maintained with CBN-licensed partner commercial banks and licensed microfinance banking institutions.
+                    Axoora Financial Technologies Limited (RC 9375796) delivers regulated banking services in strategic partnership with Rubies Microfinance Bank Limited, a Microfinance Bank licensed by the Central Bank of Nigeria (CBN) and insured by the NDIC.
                   </p>
                 </div>
 
