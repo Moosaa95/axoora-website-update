@@ -129,23 +129,63 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
     resetAllCmsData,
   } = useCms();
 
+  const VALID_ADMIN_TABS: AdminTab[] = [
+    'overview',
+    'hero',
+    'site-content',
+    'waitlist',
+    'blog-newsletter',
+    'email-templates',
+    'chat',
+    'team',
+    'faqs',
+  ];
+
   const [activeTab, setActiveTabState] = useState<AdminTab>(() => {
     if (typeof window !== 'undefined') {
       const urlTab = new URLSearchParams(window.location.search).get('tab') as AdminTab | null;
-      const validTabs: AdminTab[] = [
-        'overview',
-        'hero',
-        'site-content',
-        'chat',
-        'team',
-        'faqs',
-      ];
-      if (urlTab && validTabs.includes(urlTab)) return urlTab;
+      if (urlTab && VALID_ADMIN_TABS.includes(urlTab)) return urlTab;
       const savedTab = localStorage.getItem('axoora_admin_active_tab') as AdminTab | null;
-      if (savedTab && validTabs.includes(savedTab)) return savedTab;
+      if (savedTab && VALID_ADMIN_TABS.includes(savedTab)) return savedTab;
     }
     return 'overview';
   });
+
+  // Ensure client hydration restores the exact URL/saved tab & scroll position on refresh
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const urlTab = new URLSearchParams(window.location.search).get('tab') as AdminTab | null;
+    const savedTab = localStorage.getItem('axoora_admin_active_tab') as AdminTab | null;
+    const targetTab =
+      (urlTab && VALID_ADMIN_TABS.includes(urlTab) && urlTab) ||
+      (savedTab && VALID_ADMIN_TABS.includes(savedTab) && savedTab) ||
+      'overview';
+
+    setActiveTabState(targetTab);
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('tab') !== targetTab) {
+        url.searchParams.set('tab', targetTab);
+        window.history.replaceState(null, '', url.toString());
+      }
+      const savedScroll = Number(sessionStorage.getItem(`axoora_admin_scroll_${targetTab}`) || '0');
+      if (savedScroll > 0) {
+        requestAnimationFrame(() => window.scrollTo({ top: savedScroll, behavior: 'auto' }));
+      }
+    } catch {}
+  }, []);
+
+  // Persist scroll position for the active tab so browser refresh stays in place
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handleScroll = () => {
+      try {
+        sessionStorage.setItem(`axoora_admin_scroll_${activeTab}`, String(window.scrollY));
+      } catch {}
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [activeTab]);
 
   const setActiveTab = (tab: AdminTab) => {
     setActiveTabState(tab);

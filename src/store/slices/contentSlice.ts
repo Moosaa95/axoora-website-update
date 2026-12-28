@@ -50,6 +50,12 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsConfig = {
   murabahaSampleAmount: '₦2,500,000.00',
   murabahaSampleMarkup: '₦225,000.00',
   murabahaSampleTenor: '6 Monthly Instalments',
+  waitlistProducts: [
+    'Business Banking',
+    'Biometric POS & Agent Network',
+    'Business Finance',
+    'Payday Finance',
+  ],
 };
 
 export interface ContentState {
@@ -336,7 +342,7 @@ const DEFAULT_PRODUCTS: AdminProductItem[] = [
   },
 ];
 
-const CMS_CACHE_VERSION = '2026-12-27-v3';
+const CMS_CACHE_VERSION = '2026-12-28-v4';
 
 // Helper to load cached state from localStorage in browser environment
 function loadInitialState(): ContentState {

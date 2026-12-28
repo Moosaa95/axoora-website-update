@@ -9,7 +9,6 @@ import { DEFAULT_ANDROID_STORE_URL, DEFAULT_IOS_STORE_URL, isAppleDevice } from 
 import { useCms } from '../context/CmsContext';
 
 export const EARLY_ACCESS_PRODUCTS = [
-  'Personal & Lifestyle Banking',
   'Business Banking',
   'Biometric POS & Agent Network',
   'Business Finance',
@@ -212,6 +211,11 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
   const smartStoreUrl = isApple ? appStoreUrl : googlePlayUrl;
   const smartStoreName = isApple ? 'apple' : 'google';
 
+  const waitlistProducts: string[] =
+    Array.isArray(hero.siteSettings?.waitlistProducts) && hero.siteSettings.waitlistProducts.length > 0
+      ? hero.siteSettings.waitlistProducts
+      : [...EARLY_ACCESS_PRODUCTS];
+
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [phoneCountry, setPhoneCountry] = useState('+234');
@@ -220,8 +224,16 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
   const [waCountry, setWaCountry] = useState('+234');
   const [waLocal, setWaLocal] = useState('');
   const [selectedProducts, setSelectedProducts] = useState<string[]>([
-    'Personal & Lifestyle Banking',
+    waitlistProducts[0] || 'Business Banking',
   ]);
+
+  useEffect(() => {
+    setSelectedProducts((prev) => {
+      const valid = prev.filter((p) => waitlistProducts.includes(p));
+      if (valid.length > 0) return valid;
+      return waitlistProducts[0] ? [waitlistProducts[0]] : [];
+    });
+  }, [hero.siteSettings?.waitlistProducts]);
   const [slideVerified, setSlideVerified] = useState(false);
   const [slideToken, setSlideToken] = useState('');
   const [honeypot, setHoneypot] = useState('');
@@ -655,7 +667,7 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap gap-2" role="group" aria-label="Products of Interest">
-                {EARLY_ACCESS_PRODUCTS.map((product) => {
+                {waitlistProducts.map((product) => {
                   const active = selectedProducts.includes(product);
                   return (
                     <button

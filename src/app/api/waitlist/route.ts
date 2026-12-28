@@ -6,14 +6,6 @@ const BACKEND_BASE = (
   'https://axoora-backend.onrender.com'
 ).replace(/\/$/, '');
 
-const APPROVED_PRODUCTS = new Set([
-  'Personal & Lifestyle Banking',
-  'Business Banking',
-  'Biometric POS & Agent Network',
-  'Business Finance',
-  'Payday Finance',
-]);
-
 const NIGERIAN_PREFIXES = ['70', '80', '81', '90', '91'];
 const E164_RE = /^\+[1-9]\d{7,14}$/;
 
@@ -124,8 +116,12 @@ export async function POST(req: NextRequest) {
 
     const rawProducts = Array.isArray(body.products_of_interest) ? body.products_of_interest : [];
     const products = Array.from(
-      new Set(rawProducts.map((p: unknown) => String(p).trim()).filter((p: string) => APPROVED_PRODUCTS.has(p)))
-    );
+      new Set(
+        rawProducts
+          .map((p: unknown) => String(p || '').trim().slice(0, 100))
+          .filter((p: string) => p.length >= 2)
+      )
+    ).slice(0, 10);
     if (products.length === 0) {
       return NextResponse.json(
         { error: 'Please select at least one product of interest.' },

@@ -91,6 +91,7 @@ export interface SiteSettingsConfig {
   murabahaSampleAmount: string;
   murabahaSampleMarkup: string;
   murabahaSampleTenor: string;
+  waitlistProducts?: string[];
 }
 
 export interface AdminHeroConfig {
