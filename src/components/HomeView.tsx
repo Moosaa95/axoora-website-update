@@ -37,6 +37,7 @@ import { BusinessHome, BusinessHeroVariant } from './home/BusinessHome';
 import { PersonalPhoneShowcase } from './home/PersonalPhoneShowcase';
 import { AnimatedCardsTile } from './home/AnimatedCardsTile';
 import { PersonalNavHero, PersonalNavHeroType } from './home/PersonalNavHero';
+import { EarlyAccessWaitlistSection } from './EarlyAccessWaitlistSection';
 
 export interface HomeViewProps {
   onNavigate: (screen: ScreenType) => void;
@@ -283,6 +284,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* ─── Early Access Waitlist Section (Target Anchor: axoora.ai/#waitlist) ─── */}
+      <EarlyAccessWaitlistSection />
     </div>
   );
 };

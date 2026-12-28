@@ -106,6 +106,19 @@ export const Header: React.FC<HeaderProps> = ({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleJoinWaitlistClick = () => {
+    setMobileMenuOpen(false);
+    if (typeof window !== 'undefined') {
+      const el = document.getElementById('waitlist');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.history.replaceState(null, '', '#waitlist');
+        return;
+      }
+      window.location.href = '/#waitlist';
+    }
+  };
+
   const handleToggleMode = (mode: 'personal' | 'business') => {
     onHomeModeChange?.(mode);
     if (mode === 'business') {
@@ -234,8 +247,16 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
         </div>
 
-        {/* Right: Audience Toggle matching Figma node 3167:1007 */}
-        <div className="flex items-center gap-4">
+        {/* Right: Join the Waitlist CTA + Audience Toggle */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={handleJoinWaitlistClick}
+            className="hidden lg:inline-flex items-center justify-center h-10 px-4 rounded-full bg-[#043e97] hover:bg-[#0976da] text-white text-sm font-bold transition shadow-xs cursor-pointer whitespace-nowrap"
+          >
+            Join the Waitlist
+          </button>
+
           <div className="hidden sm:flex bg-[#eef1f5] dark:bg-slate-800 p-1 rounded-full items-center shadow-inner">
             <button
               type="button"
@@ -335,6 +356,13 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             <div className="flex flex-col gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={handleJoinWaitlistClick}
+                className="w-full py-3 bg-[#043e97] hover:bg-[#0976da] text-white rounded-xl font-bold text-center text-sm"
+              >
+                Join the Waitlist
+              </button>
               <button
                 type="button"
                 onClick={() => {

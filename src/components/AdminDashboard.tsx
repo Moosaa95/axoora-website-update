@@ -48,6 +48,7 @@ import { TeamManagementTab } from './TeamManagementTab';
 import { LiveChatAdminTab } from './LiveChatAdminTab';
 import { FaqManagementTab } from './FaqManagementTab';
 import { SiteContentManagerTab } from './SiteContentManagerTab';
+import { EarlyAccessAdminTab } from './EarlyAccessAdminTab';
 import { WysiwygArticleEditor } from './WysiwygArticleEditor';
 import { ConfirmModal } from './ConfirmModal';
 import { AdminCardsSkeleton } from './AdminSkeleton';
@@ -69,6 +70,7 @@ export type AdminTab =
   | 'overview'
   | 'hero'
   | 'site-content'
+  | 'waitlist'
   | 'chat'
   | 'team'
   | 'faqs';
@@ -264,6 +266,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       icon: HelpCircle,
       badge: `${faqs.length}`,
       reflectsOn: 'Help Desk (/help) & Bank Transfer Fees (/fees)',
+    },
+    {
+      id: 'waitlist',
+      label: 'Early Access Waitlist',
+      icon: Users,
+      badge: 'CSV',
+      reflectsOn: 'Spec V1.2 Waitlist (#waitlist) & One-Click CSV Export',
     },
     {
       id: 'chat',
@@ -992,6 +1001,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
               {/* ========================================================= */}
               {/* 8. LIVE CHAT & AI ESCALATION DESK */}
               {/* ========================================================= */}
+              {activeTab === 'waitlist' && <EarlyAccessAdminTab onShowToast={showToast} />}
               {activeTab === 'chat' && <LiveChatAdminTab onShowToast={showToast} />}
 
               {/* ========================================================= */}
