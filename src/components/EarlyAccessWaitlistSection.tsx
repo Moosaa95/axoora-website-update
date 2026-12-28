@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, ArrowRight, CheckCircle2, Loader2, Sparkles } from 'lucide-react';
 import { AppleAppStoreBadge, GooglePlayBadge } from './StoreBadges';
-import { DEFAULT_ANDROID_STORE_URL, DEFAULT_IOS_STORE_URL } from '../lib/appStore';
+import { DEFAULT_ANDROID_STORE_URL, DEFAULT_IOS_STORE_URL, isAppleDevice } from '../lib/appStore';
 import { useCms } from '../context/CmsContext';
 
 export const EARLY_ACCESS_PRODUCTS = [
@@ -203,6 +203,14 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
   const { hero } = useCms();
   const appStoreUrl = hero.siteSettings?.appStoreUrl || DEFAULT_IOS_STORE_URL;
   const googlePlayUrl = hero.siteSettings?.googlePlayUrl || DEFAULT_ANDROID_STORE_URL;
+  const [isApple, setIsApple] = useState(false);
+
+  useEffect(() => {
+    setIsApple(isAppleDevice());
+  }, []);
+
+  const smartStoreUrl = isApple ? appStoreUrl : googlePlayUrl;
+  const smartStoreName = isApple ? 'apple' : 'google';
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -397,31 +405,24 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
               </p>
             </div>
 
-            {/* Live MVP Cross-Link retained on Confirmation Screen */}
+            {/* Live MVP Cross-Link retained on Confirmation Screen (Auto-detected store) */}
             <div className="w-full pt-5 border-t border-[#edf1f7] dark:border-slate-800 flex flex-col gap-3.5">
               <p className="text-[13.5px] text-[#4c5866] dark:text-slate-300 leading-relaxed">
-                Want to try AXOORA today? Download our live MVP on the Apple App Store or Google Play.
+                Want to try AXOORA today? Download our live MVP directly for your device.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a
-                  href={appStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWaitlistEvent('waitlist_mvp_badge_click', { store: 'apple' })}
-                  className="block"
-                >
+              <a
+                href={smartStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWaitlistEvent('waitlist_mvp_badge_click', { store: smartStoreName })}
+                className="block w-full sm:max-w-[260px]"
+              >
+                {isApple ? (
                   <AppleAppStoreBadge isLight={false} className="w-full justify-center py-2.5" />
-                </a>
-                <a
-                  href={googlePlayUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWaitlistEvent('waitlist_mvp_badge_click', { store: 'google' })}
-                  className="block"
-                >
+                ) : (
                   <GooglePlayBadge isLight={false} className="w-full justify-center py-2.5" />
-                </a>
-              </div>
+                )}
+              </a>
             </div>
           </motion.div>
         ) : (
@@ -739,31 +740,24 @@ export const EarlyAccessWaitlistSection: React.FC = () => {
               </p>
             </div>
 
-            {/* Live MVP Cross-Link */}
-            <div className="pt-4 border-t border-[#edf1f7] dark:border-slate-800 flex flex-col gap-3">
+            {/* Live MVP Cross-Link (Auto-detected store) */}
+            <div className="pt-4 border-t border-[#edf1f7] dark:border-slate-800 flex flex-col items-center gap-3">
               <p className="text-center text-[12.5px] text-[#4c5866] dark:text-slate-300 leading-relaxed">
-                Want to try AXOORA today? Download our live MVP on the Apple App Store or Google Play.
+                Want to try AXOORA today? Download our live MVP directly for your device.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <a
-                  href={appStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWaitlistEvent('waitlist_mvp_badge_click', { store: 'apple' })}
-                  className="block"
-                >
+              <a
+                href={smartStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWaitlistEvent('waitlist_mvp_badge_click', { store: smartStoreName })}
+                className="block w-full sm:max-w-[260px]"
+              >
+                {isApple ? (
                   <AppleAppStoreBadge isLight={false} className="w-full justify-center py-2.5" />
-                </a>
-                <a
-                  href={googlePlayUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackWaitlistEvent('waitlist_mvp_badge_click', { store: 'google' })}
-                  className="block"
-                >
+                ) : (
                   <GooglePlayBadge isLight={false} className="w-full justify-center py-2.5" />
-                </a>
-              </div>
+                )}
+              </a>
             </div>
           </motion.form>
         )}
