@@ -37,9 +37,6 @@ import { BusinessHome, BusinessHeroVariant } from './home/BusinessHome';
 import { PersonalPhoneShowcase } from './home/PersonalPhoneShowcase';
 import { AnimatedCardsTile } from './home/AnimatedCardsTile';
 import { PersonalNavHero, PersonalNavHeroType } from './home/PersonalNavHero';
-import { WhySwitchProofStrip, InteractiveTapDemo } from './home/InteractiveTapDemo';
-import { FeatureVisualReel } from './home/FeatureVisualReel';
-import { MobileStickyDownloadBar } from './home/MobileStickyDownloadBar';
 import { EarlyAccessWaitlistSection } from './EarlyAccessWaitlistSection';
 
 export interface HomeViewProps {
@@ -105,86 +102,43 @@ export const HomeView: React.FC<HomeViewProps> = ({
             transition={{ duration: 0.2 }}
             className="w-full"
           >
-            {/* ─── A1 Hero Section · WhatsApp-Status Phone & Four Verbs ─── */}
+            {/* ─── A1 Hero Section · Rotating Phone & Four Verbs ─── */}
             <PersonalNavHero
               activeNav={personalHeroNav}
               onOpenWhatsApp={onOpenWhatsApp}
               onOpenDownloadApp={onOpenDownloadApp}
             />
 
-            {/* ─── 2-Second "Why Switch" Proof Strip ─── */}
-            <WhySwitchProofStrip />
-
-            {/* ─── 3-Second Interactive Tap Demo (Attention-Span Magnet) ─── */}
-            <InteractiveTapDemo
-              onOpenDownloadApp={onOpenDownloadApp}
-              onOpenWhatsApp={onOpenWhatsApp}
-            />
-
-            {/* ─── Feature Tiles (Visual-First Reels · Short Copy) ─── */}
-            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-12 lg:pt-20 pb-12 lg:px-16 flex flex-col gap-4">
+            {/* ─── Feature Tiles (Figma A1 · Tiles) ─── */}
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 pt-16 lg:pt-[120px] pb-12 lg:px-16 flex flex-col gap-4">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-8 sm:p-10 flex flex-col justify-between gap-4 min-h-[280px]">
-                  <div className="flex flex-col gap-3">
-                    <Sparkles className="w-7 h-7 text-[#0976da]" strokeWidth={1.5} />
-                    <h3 className="text-[28px] sm:text-[30px] leading-[1.08] tracking-[-0.66px] font-bold text-[#161c22] dark:text-white">
-                      Don&apos;t Tap 8 Menus. Just Chat It.
-                    </h3>
-                    <p className="text-[15px] leading-[1.55] text-[#4c5866] dark:text-slate-300">
-                      Ask your balance, send money, or schedule rent in plain English—nothing moves without your PIN.
-                    </p>
+                {[
+                  { Icon: Sparkles, title: 'An Assistant That Knows Your Account', body: '“You spent ₦48,200 on airtime and data in August.” Straight answers from your own figures, and nothing moves without you.' },
+                  { Icon: Users, title: 'Ajo and Pay Circle', body: 'Save with people you trust. Everyone sees who has paid, who is next, and what the payout will be.' },
+                ].map(({ Icon, title, body }) => (
+                  <div key={title} className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-10 flex flex-col gap-4 min-h-[258px]">
+                    <Icon className="w-7 h-7 text-[#0976da]" strokeWidth={1.5} />
+                    <h3 className="text-[30px] leading-[1.08] tracking-[-0.66px] font-bold text-[#161c22] dark:text-white">{title}</h3>
+                    <p className="text-[16px] leading-[1.6] text-[#4c5866] dark:text-slate-300">{body}</p>
                   </div>
-                  <FeatureVisualReel variant="assistant" />
-                </div>
-
-                <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-8 sm:p-10 flex flex-col justify-between gap-4 min-h-[280px]">
-                  <div className="flex flex-col gap-3">
-                    <Users className="w-7 h-7 text-[#0976da]" strokeWidth={1.5} />
-                    <h3 className="text-[28px] sm:text-[30px] leading-[1.08] tracking-[-0.66px] font-bold text-[#161c22] dark:text-white">
-                      Ajo Without the WhatsApp Drama.
-                    </h3>
-                    <p className="text-[15px] leading-[1.55] text-[#4c5866] dark:text-slate-300">
-                      Everyone sees who has paid, whose turn is next, and payouts land automatically.
-                    </p>
-                  </div>
-                  <FeatureVisualReel variant="ajo" />
-                </div>
+                ))}
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <AnimatedCardsTile />
 
-                <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-8 sm:p-10 flex flex-col justify-between gap-4 min-h-[280px]">
-                  <div className="flex flex-col gap-3">
-                    <Lock className="w-7 h-7 text-[#0976da]" strokeWidth={1.5} />
-                    <h3 className="text-[28px] sm:text-[30px] leading-[1.08] tracking-[-0.66px] font-bold text-[#161c22] dark:text-white">
-                      Grow Your Money, Zero Riba.
-                    </h3>
-                    <p className="text-[15px] leading-[1.55] text-[#4c5866] dark:text-slate-300">
-                      Ethical asset-backed savings with transparent monthly profit statements—zero interest.
-                    </p>
-                  </div>
-                  <FeatureVisualReel variant="savings" />
+                <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] p-10 flex flex-col gap-4 min-h-[258px]">
+                  <Lock className="w-7 h-7 text-[#0976da]" strokeWidth={1.5} />
+                  <h3 className="text-[30px] leading-[1.08] tracking-[-0.66px] font-bold text-[#161c22] dark:text-white">Non-Interest Savings</h3>
+                  <p className="text-[16px] leading-[1.6] text-[#4c5866] dark:text-slate-300">An expected profit range, not a promised rate, and a statement that shows which investments funded it.</p>
                 </div>
               </div>
 
               <div className="bg-white dark:bg-slate-900 border border-[#dde3ea] dark:border-slate-800 rounded-[20px] overflow-hidden grid grid-cols-1 lg:grid-cols-[623px_1fr] min-h-[280px]">
                 <div className="p-8 sm:p-12 flex flex-col justify-center gap-4">
                   <Store className="w-7 h-7 text-[#0976da]" strokeWidth={1.5} />
-                  <h3 className="text-[32px] sm:text-[34px] leading-[1.06] tracking-[-0.85px] font-bold text-[#161c22] dark:text-white">
-                    Flights, Rides, Events &amp; Hotels — One Wallet.
-                  </h3>
-                  <p className="text-[15.5px] leading-[1.6] text-[#4c5866] dark:text-slate-300">
-                    Book right inside Axoora Lifestyle. If a booking ever fails after debit, we show your status and refund timeline immediately.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('lifestyle')}
-                    className="inline-flex items-center gap-1.5 text-[14px] font-bold text-[#0976da] hover:text-[#043e97] w-fit cursor-pointer"
-                  >
-                    <span>Explore Axoora Lifestyle</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
+                  <h3 className="text-[34px] leading-[1.06] tracking-[-0.85px] font-bold text-[#161c22] dark:text-white">Axoora Lifestyle</h3>
+                  <p className="text-[16px] leading-[1.6] text-[#4c5866] dark:text-slate-300">Flight booking, ride booking, event booking and hotel booking, paid from your wallet. If a booking fails after you pay, we tell you whether you were charged and when the refund lands.</p>
                 </div>
                 <div className="relative min-h-[240px] lg:min-h-full w-full overflow-hidden">
                   <img
@@ -195,9 +149,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
                 </div>
               </div>
             </div>
-
-            {/* Mobile Sticky Thumb-Zone Download Pill */}
-            <MobileStickyDownloadBar onOpenDownloadApp={onOpenDownloadApp} />
 
             {/* ─── Send Money ─── */}
             <SectionWrap className="pt-16 lg:pt-[120px] pb-12">

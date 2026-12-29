@@ -28,30 +28,10 @@ interface PersonalNavHeroProps {
 }
 
 const VERBS = [
-  {
-    id: 'send',
-    label: 'Send.',
-    story: 'Type “Send ₦25k to Chidinma” — see GTBank is green before it leaves.',
-    pill: 'Transfers',
-  },
-  {
-    id: 'pay',
-    label: 'Pay.',
-    story: 'NEPA took light? Buy AEDC, IKEDC, airtime & data in 3 seconds.',
-    pill: 'Bills',
-  },
-  {
-    id: 'save',
-    label: 'Save.',
-    story: 'Run Ajo & Pay Circles with friends — everyone sees who paid, zero drama.',
-    pill: 'Ajo & Save',
-  },
-  {
-    id: 'spend',
-    label: 'Spend.',
-    story: 'Book flights, rides, events & travel eSIM straight from one Naira wallet.',
-    pill: 'Cards & Life',
-  },
+  { id: 'send', label: 'Send.' },
+  { id: 'pay', label: 'Pay.' },
+  { id: 'save', label: 'Save.' },
+  { id: 'spend', label: 'Spend.' },
 ];
 
 export const PersonalNavHero: React.FC<PersonalNavHeroProps> = ({
@@ -84,14 +64,7 @@ export const PersonalNavHero: React.FC<PersonalNavHeroProps> = ({
       {/* ─── A1 Hero Container: Holds Still ─── */}
       <div className="bg-[#043e97] rounded-[28px] overflow-hidden pt-12 sm:pt-16 lg:pt-[88px] px-6 sm:px-12 lg:px-16 text-white shadow-[0_20px_50px_rgba(2,15,46,0.1)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end">
         {/* Left Column: Headline holds still, one verb lights at a time */}
-        <div className="lg:col-span-7 self-start pb-12 sm:pb-16 lg:pb-[80px] flex flex-col gap-[22px]">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 w-fit">
-            <span className="w-2 h-2 rounded-full bg-[#34d399] animate-pulse" />
-            <span className="text-[12px] font-semibold text-[#e2f1ff] tracking-wide">
-              Just Type It. Money Sent. · App &amp; WhatsApp
-            </span>
-          </div>
-
+        <div className="lg:col-span-7 self-start pb-12 sm:pb-16 lg:pb-[88px] flex flex-col gap-[26px]">
           <h1 className="text-[64px] sm:text-[80px] lg:text-[92px] font-bold leading-[0.94] tracking-[-0.04em] select-none text-white!">
             {VERBS.map((verb, idx) => {
               const isLit = activeVerbIndex === idx;
@@ -118,21 +91,10 @@ export const PersonalNavHero: React.FC<PersonalNavHeroProps> = ({
             })}
           </h1>
 
-          {/* Dynamic 1-line Nigerian story synced to active verb */}
-          <div className="min-h-[58px] max-w-lg">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={VERBS[activeVerbIndex].id}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
-                className="text-[18px] sm:text-[19px] text-[#d6ebff] font-normal leading-[1.55]"
-              >
-                {VERBS[activeVerbIndex].story}
-              </motion.p>
-            </AnimatePresence>
-          </div>
+          {/* Subtitle holds completely still */}
+          <p className="text-[19px] text-[#d6ebff] font-normal leading-[1.6] max-w-lg">
+            One account for all of it. In the app or on WhatsApp.
+          </p>
 
           {/* Store Buttons hold completely still */}
           <StoreButtons
@@ -140,68 +102,13 @@ export const PersonalNavHero: React.FC<PersonalNavHeroProps> = ({
             onApp={onOpenDownloadApp ?? (() => {})}
             onWhatsApp={onOpenWhatsApp}
           />
-
-          {/* 3-Second Instant Proof Pills */}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-1 text-[12px] text-[#c5e1ff]">
-            <span className="inline-flex items-center gap-1.5 font-medium">
-              <span className="w-2 h-2 rounded-full bg-[#34d399]" />
-              Live Bank Health
-            </span>
-            <span className="text-white/30">•</span>
-            <span className="font-medium">₦0 Maintenance &amp; Alert Fees</span>
-            <span className="text-white/30">•</span>
-            <span className="font-medium">CBN-Licensed via Rubies MFB</span>
-          </div>
         </div>
 
-        {/* Right Column: Phone holds still, screen rotates like a WhatsApp Status */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-end self-end gap-3">
-          {/* Interactive Story Pills above phone */}
-          <div className="flex items-center gap-1.5 bg-white/10 backdrop-blur-xs p-1 rounded-full border border-white/15">
-            {VERBS.map((v, idx) => (
-              <button
-                key={v.id}
-                type="button"
-                onClick={() => setActiveVerbIndex(idx)}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${
-                  activeVerbIndex === idx
-                    ? 'bg-white text-[#043e97] shadow-xs'
-                    : 'text-[#d6ebff] hover:text-white'
-                }`}
-              >
-                {v.pill}
-              </button>
-            ))}
-          </div>
-
+        {/* Right Column: Phone holds still, screen rotates behind the lit verb */}
+        <div className="lg:col-span-5 flex items-end justify-center self-end">
           <PhoneFrame width={320} height={590} className="shadow-[0_25px_60px_rgba(2,15,46,0.35)]">
             <div className="h-full flex flex-col justify-between px-[14px] pt-1 pb-3 select-none relative overflow-hidden bg-white text-[#161c22]">
               <PhoneStatusBar />
-
-              {/* WhatsApp-Status style animated progress bars */}
-              <div className="grid grid-cols-4 gap-1 px-0.5 pt-1 pb-1.5">
-                {VERBS.map((v, idx) => (
-                  <button
-                    key={v.id}
-                    type="button"
-                    aria-label={`View ${v.pill}`}
-                    onClick={() => setActiveVerbIndex(idx)}
-                    className="h-[3px] rounded-full bg-[#e2e8f0] overflow-hidden cursor-pointer"
-                  >
-                    {idx < activeVerbIndex ? (
-                      <div className="h-full w-full bg-[#0976da]" />
-                    ) : idx === activeVerbIndex ? (
-                      <motion.div
-                        key={`prog-${activeVerbIndex}`}
-                        initial={{ width: '0%' }}
-                        animate={{ width: '100%' }}
-                        transition={{ duration: 4, ease: 'linear' }}
-                        className="h-full bg-[#0976da]"
-                      />
-                    ) : null}
-                  </button>
-                ))}
-              </div>
 
               <div className="relative flex-1 flex flex-col justify-between overflow-hidden">
                 <AnimatePresence mode="wait">
@@ -228,7 +135,7 @@ export const PersonalNavHero: React.FC<PersonalNavHeroProps> = ({
                           </span>
                         </div>
 
-                        {/* Recipient Profile Card + Live Bank Health Pill */}
+                        {/* Recipient Profile Card */}
                         <div className="flex items-center justify-between py-1.5 border-b border-[#edf1f7]">
                           <div className="flex items-center gap-2.5">
                             <div className="w-7 h-7 rounded-full bg-[#043e97] text-white font-bold text-[10px] flex items-center justify-center">
@@ -243,10 +150,7 @@ export const PersonalNavHero: React.FC<PersonalNavHeroProps> = ({
                               </div>
                             </div>
                           </div>
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#e6f4ea] text-[#137333] text-[8.5px] font-bold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a]" />
-                            Fast (2s)
-                          </span>
+                          <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                         </div>
 
                         {/* Amount */}
