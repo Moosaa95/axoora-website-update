@@ -13,6 +13,7 @@ import {
   HelpCircle,
   MessageSquare,
   Mail,
+  Briefcase,
   ShieldCheck,
   RefreshCw,
   RotateCcw,
@@ -52,6 +53,7 @@ import { SiteContentManagerTab } from './SiteContentManagerTab';
 import { EarlyAccessAdminTab } from './EarlyAccessAdminTab';
 import { BlogNewsletterAdminTab } from './BlogNewsletterAdminTab';
 import { EmailTemplatesAdminTab } from './EmailTemplatesAdminTab';
+import { CareersAdminTab } from './CareersAdminTab';
 import { WysiwygArticleEditor } from './WysiwygArticleEditor';
 import { ConfirmModal } from './ConfirmModal';
 import { AdminCardsSkeleton } from './AdminSkeleton';
@@ -76,6 +78,7 @@ export type AdminTab =
   | 'waitlist'
   | 'blog-newsletter'
   | 'email-templates'
+  | 'careers'
   | 'chat'
   | 'team'
   | 'faqs';
@@ -136,6 +139,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
     'waitlist',
     'blog-newsletter',
     'email-templates',
+    'careers',
     'chat',
     'team',
     'faqs',
@@ -332,6 +336,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
       icon: Mail,
       badge: 'Auto',
       reflectsOn: 'Waitlist, Newsletter & Launch automated email templates',
+    },
+    {
+      id: 'careers',
+      label: 'Careers & Jobs',
+      icon: Briefcase,
+      badge: 'Live',
+      reflectsOn: 'Open job listings on Careers (/careers)',
     },
     {
       id: 'chat',
@@ -1063,6 +1074,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onExitAdmin }) =
               {activeTab === 'waitlist' && <EarlyAccessAdminTab onShowToast={showToast} />}
               {activeTab === 'blog-newsletter' && <BlogNewsletterAdminTab onShowToast={showToast} />}
               {activeTab === 'email-templates' && <EmailTemplatesAdminTab onShowToast={showToast} />}
+              {activeTab === 'careers' && <CareersAdminTab onShowToast={showToast} />}
               {activeTab === 'chat' && <LiveChatAdminTab onShowToast={showToast} />}
 
               {/* ========================================================= */}
