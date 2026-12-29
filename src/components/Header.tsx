@@ -247,14 +247,15 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
         </div>
 
-        {/* Right: Join the Waitlist CTA + Audience Toggle */}
-        <div className="flex items-center gap-3">
+        {/* Right: Join Waitlist CTA (always visible on mobile & desktop) + Audience Toggle */}
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={handleJoinWaitlistClick}
-            className="hidden lg:inline-flex items-center justify-center h-10 px-4 rounded-full bg-[#043e97] hover:bg-[#0976da] text-white text-sm font-bold transition shadow-xs cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center h-9 sm:h-10 px-3.5 sm:px-4 rounded-full bg-[#043e97] hover:bg-[#0976da] text-white text-xs sm:text-sm font-bold transition shadow-xs cursor-pointer whitespace-nowrap"
           >
-            Join the Waitlist
+            <span className="sm:hidden">Join Waitlist</span>
+            <span className="hidden sm:inline">Join the Waitlist</span>
           </button>
 
           <div className="hidden sm:flex bg-[#eef1f5] dark:bg-slate-800 p-1 rounded-full items-center shadow-inner">
@@ -356,13 +357,6 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
 
             <div className="flex flex-col gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
-              <button
-                type="button"
-                onClick={handleJoinWaitlistClick}
-                className="w-full py-3 bg-[#043e97] hover:bg-[#0976da] text-white rounded-xl font-bold text-center text-sm"
-              >
-                Join the Waitlist
-              </button>
               <button
                 type="button"
                 onClick={() => {
