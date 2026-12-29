@@ -10,6 +10,12 @@ import {
   RefreshCw,
   Edit3,
   Search,
+  Send,
+  Eye,
+  AlertTriangle,
+  CheckCircle2,
+  Loader2,
+  Users,
 } from 'lucide-react';
 import { useCms } from '../context/CmsContext';
 import { API_BASE_URL } from '../lib/api';
@@ -23,6 +29,21 @@ interface NewsletterSub {
   source: string;
   is_active: boolean;
   created_at?: string | null;
+}
+
+interface BroadcastTemplateOption {
+  id: string;
+  name: string;
+  trigger: string;
+  subject: string;
+  body: string;
+}
+
+interface AudienceStats {
+  newsletter_active_count: number;
+  waitlist_email_count: number;
+  combined_unique_count: number;
+  smtp_configured: boolean;
 }
 
 interface BlogNewsletterAdminTabProps {
@@ -52,6 +73,36 @@ export const BlogNewsletterAdminTab: React.FC<BlogNewsletterAdminTabProps> = ({
   const [loadingSubs, setLoadingSubs] = useState(false);
   const [subSearch, setSubSearch] = useState('');
 
+  // Broadcast composer state
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [audience, setAudience] = useState<'newsletter' | 'waitlist' | 'both'>('newsletter');
+  const [audienceStats, setAudienceStats] = useState<AudienceStats | null>(null);
+  const [emailTemplates, setEmailTemplates] = useState<BroadcastTemplateOption[]>([]);
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>('');
+  const [broadcastSubject, setBroadcastSubject] = useState('');
+  const [broadcastBody, setBroadcastBody] = useState('');
+  const [showPreview, setShowPreview] = useState(false);
+  const [sendingBroadcast, setSendingBroadcast] = useState(false);
+
+  const loadBroadcastMeta = useCallback(async () => {
+    try {
+      const [statsRes, tplRes] = await Promise.all([
+        fetch(`${API_BASE_URL}/api/v1/content/newsletter/broadcast/`, { credentials: 'include' }),
+        fetch(`${API_BASE_URL}/api/v1/content/email-templates/`, { credentials: 'include' }),
+      ]);
+      if (statsRes.ok) {
+        const stats = await statsRes.json();
+        setAudienceStats(stats);
+      }
+      if (tplRes.ok) {
+        const tplData = await tplRes.json();
+        setEmailTemplates(Array.isArray(tplData.results) ? tplData.results : []);
+      }
+    } catch {
+      // ignore if offline
+    }
+  }, []);
+
   const loadSubscribers = useCallback(async () => {
     setLoadingSubs(true);
     try {
@@ -73,8 +124,70 @@ export const BlogNewsletterAdminTab: React.FC<BlogNewsletterAdminTabProps> = ({
   useEffect(() => {
     if (subTab === 'newsletter') {
       loadSubscribers();
+      loadBroadcastMeta();
     }
-  }, [subTab, loadSubscribers]);
+  }, [subTab, loadSubscribers, loadBroadcastMeta]);
+
+  const handleSelectBroadcastTemplate = (tplId: string) => {
+    setSelectedTemplateId(tplId);
+    const tpl = emailTemplates.find((t) => t.id === tplId);
+    if (tpl) {
+      setBroadcastSubject(tpl.subject);
+      setBroadcastBody(tpl.body);
+    }
+  };
+
+  const targetCount =
+    audience === 'newsletter'
+      ? (audienceStats?.newsletter_active_count ?? subscribers.filter((s) => s.is_active).length)
+      : audience === 'waitlist'
+      ? (audienceStats?.waitlist_email_count ?? 0)
+      : (audienceStats?.combined_unique_count ?? subscribers.filter((s) => s.is_active).length);
+
+  const handleSendBroadcast = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!broadcastSubject.trim() || !broadcastBody.trim()) {
+      onShowToast?.('Please enter both a subject and message body.');
+      return;
+    }
+    if (targetCount === 0) {
+      onShowToast?.('There are 0 active email recipients in the selected audience.');
+      return;
+    }
+    if (
+      !window.confirm(
+        `Send "${broadcastSubject.trim()}" to ${targetCount} recipient${targetCount === 1 ? '' : 's'} now?`
+      )
+    ) {
+      return;
+    }
+
+    setSendingBroadcast(true);
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/v1/content/newsletter/broadcast/`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({
+          audience,
+          template_id: selectedTemplateId || undefined,
+          subject: broadcastSubject.trim(),
+          body: broadcastBody.trim(),
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        onShowToast?.(data.error || 'Could not send newsletter broadcast.');
+        return;
+      }
+      onShowToast?.(data.message || `Newsletter queued for ${data.recipient_count} recipients!`);
+      setComposerOpen(false);
+    } catch {
+      onShowToast?.('Network error sending newsletter broadcast.');
+    } finally {
+      setSendingBroadcast(false);
+    }
+  };
 
   const resetBlogForm = () => {
     setEditingId(null);
@@ -231,10 +344,21 @@ export const BlogNewsletterAdminTab: React.FC<BlogNewsletterAdminTabProps> = ({
         </div>
 
         {subTab === 'newsletter' && (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
-              onClick={loadSubscribers}
+              onClick={() => setComposerOpen((prev) => !prev)}
+              className="px-4 py-2 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white text-xs font-bold flex items-center gap-1.5 transition shadow-xs cursor-pointer"
+            >
+              <Send className="w-3.5 h-3.5" />
+              <span>{composerOpen ? 'Hide Composer' : 'Send Newsletter'}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                loadSubscribers();
+                loadBroadcastMeta();
+              }}
               className="px-3 py-2 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] text-xs font-semibold text-[#4c5866] hover:text-[#161c22] flex items-center gap-1.5 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingSubs ? 'animate-spin' : ''}`} />
@@ -243,7 +367,7 @@ export const BlogNewsletterAdminTab: React.FC<BlogNewsletterAdminTabProps> = ({
             <a
               href={`${API_BASE_URL}/api/v1/content/newsletter/export-csv/`}
               download="axoora-newsletter-subscribers.csv"
-              className="px-4 py-2 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white text-xs font-bold flex items-center gap-1.5 transition"
+              className="px-3.5 py-2 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] hover:border-[#0976da] text-[#161c22] text-xs font-bold flex items-center gap-1.5 transition"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Export CSV</span>
@@ -405,6 +529,195 @@ export const BlogNewsletterAdminTab: React.FC<BlogNewsletterAdminTabProps> = ({
         </div>
       ) : (
         <div className="space-y-4">
+          {/* Newsletter Broadcast Composer */}
+          {composerOpen && (
+            <form
+              onSubmit={handleSendBroadcast}
+              className="bg-white border-2 border-[#043e97]/20 rounded-2xl p-6 shadow-sm space-y-4"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#0976da] flex items-center gap-1.5">
+                    <Send className="w-3.5 h-3.5" />
+                    Newsletter Broadcast Campaign
+                  </span>
+                  <h3 className="text-base font-bold text-[#161c22] mt-0.5">
+                    Send Email to Subscribers
+                  </h3>
+                </div>
+                {audienceStats && (
+                  <span
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold ${
+                      audienceStats.smtp_configured
+                        ? 'bg-[#e6f4ea] text-[#137333]'
+                        : 'bg-[#fef7e0] text-[#b06000]'
+                    }`}
+                  >
+                    {audienceStats.smtp_configured ? (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5" /> SMTP Ready
+                      </>
+                    ) : (
+                      <>
+                        <AlertTriangle className="w-3.5 h-3.5" /> SMTP Not Set on Server
+                      </>
+                    )}
+                  </span>
+                )}
+              </div>
+
+              {/* Audience Picker */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold text-[#161c22] flex items-center gap-1.5">
+                  <Users className="w-3.5 h-3.5 text-[#0976da]" />
+                  <span>Select Audience</span>
+                </label>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {[
+                    {
+                      id: 'newsletter' as const,
+                      label: 'Newsletter Subscribers',
+                      count:
+                        audienceStats?.newsletter_active_count ??
+                        subscribers.filter((s) => s.is_active).length,
+                    },
+                    {
+                      id: 'waitlist' as const,
+                      label: 'Waitlist Leads (with Email)',
+                      count: audienceStats?.waitlist_email_count ?? 0,
+                    },
+                    {
+                      id: 'both' as const,
+                      label: 'Both Combined (Unique)',
+                      count:
+                        audienceStats?.combined_unique_count ??
+                        subscribers.filter((s) => s.is_active).length,
+                    },
+                  ].map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setAudience(opt.id)}
+                      className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                        audience === opt.id
+                          ? 'bg-[#ebf5ff] border-[#043e97] text-[#043e97]'
+                          : 'bg-[#f7f9fb] border-[#dde3ea] text-[#4c5866] hover:border-[#0976da]'
+                      }`}
+                    >
+                      <div className="text-xs font-bold">{opt.label}</div>
+                      <div className="text-[11px] font-mono mt-0.5 opacity-80">
+                        {opt.count} recipient{opt.count === 1 ? '' : 's'}
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Load from saved Email Template */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-[#161c22] mb-1">
+                    Load from Email Template (optional)
+                  </label>
+                  <select
+                    value={selectedTemplateId}
+                    onChange={(e) => handleSelectBroadcastTemplate(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] focus:border-[#0976da] text-xs text-[#161c22] outline-none"
+                  >
+                    <option value="">-- Write custom newsletter --</option>
+                    {emailTemplates.map((tpl) => (
+                      <option key={tpl.id} value={tpl.id}>
+                        {tpl.name} ({tpl.trigger})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#161c22] mb-1">
+                    Email Subject *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={broadcastSubject}
+                    onChange={(e) => setBroadcastSubject(e.target.value)}
+                    placeholder="e.g. AXOORA Monthly Update: New Features & Launch News"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] focus:border-[#0976da] text-xs text-[#161c22] outline-none"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-xs font-bold text-[#161c22]">Message Body *</label>
+                  <span className="text-[11px] font-mono text-[#6c7a89]">
+                    Supports {'{{full_name}}'}, {'{{email}}'}, {'{{products_of_interest}}'}
+                  </span>
+                </div>
+                <textarea
+                  required
+                  rows={6}
+                  value={broadcastBody}
+                  onChange={(e) => setBroadcastBody(e.target.value)}
+                  placeholder={'Hello {{full_name}},\n\nHere is what is new at AXOORA this month...\n\nWarm regards,\nThe AXOORA Team'}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] focus:border-[#0976da] text-xs text-[#161c22] outline-none leading-relaxed"
+                />
+              </div>
+
+              {showPreview && (
+                <div className="rounded-2xl border border-[#dde3ea] overflow-hidden bg-[#f7f9fb] p-4">
+                  <div className="max-w-lg mx-auto bg-white border border-[#dde3ea] rounded-2xl overflow-hidden shadow-xs">
+                    <div className="bg-[#043e97] px-5 py-4 text-white">
+                      <div className="text-sm font-extrabold tracking-tight">AXOORA</div>
+                      <div className="text-xs text-[#d6ebff] mt-0.5">
+                        {broadcastSubject || 'Your email subject appears here'}
+                      </div>
+                    </div>
+                    <div className="p-5 text-xs text-[#334155] whitespace-pre-line leading-relaxed">
+                      {(broadcastBody || 'Your message preview appears here.')
+                        .replace(/\{\{full_name\}\}/g, 'Amina Abdullahi')
+                        .replace(/\{\{email\}\}/g, 'amina@example.com')
+                        .replace(/\{\{products_of_interest\}\}/g, 'Business Banking')}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#edf1f7]">
+                <button
+                  type="button"
+                  onClick={() => setShowPreview((p) => !p)}
+                  className="px-3.5 py-2 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] text-xs font-bold text-[#4c5866] hover:text-[#161c22] flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Eye className="w-3.5 h-3.5" />
+                  <span>{showPreview ? 'Hide Preview' : 'Live Preview'}</span>
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={sendingBroadcast || targetCount === 0}
+                  className={`px-5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shadow-xs ${
+                    sendingBroadcast || targetCount === 0
+                      ? 'bg-[#cbd5e1] text-[#64748b] cursor-not-allowed'
+                      : 'bg-[#043e97] hover:bg-[#0976da] text-white cursor-pointer'
+                  }`}
+                >
+                  {sendingBroadcast ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  ) : (
+                    <Send className="w-3.5 h-3.5" />
+                  )}
+                  <span>
+                    {sendingBroadcast
+                      ? 'Sending Broadcast...'
+                      : `Send to ${targetCount} Recipient${targetCount === 1 ? '' : 's'}`}
+                  </span>
+                </button>
+              </div>
+            </form>
+          )}
+
           <div className="bg-white border border-[#dde3ea] rounded-2xl p-4 shadow-2xs relative">
             <Search className="w-4 h-4 text-[#8492a6] absolute left-7 top-1/2 -translate-y-1/2" />
             <input
