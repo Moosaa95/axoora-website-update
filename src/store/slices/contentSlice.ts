@@ -56,6 +56,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettingsConfig = {
     'Business Finance',
     'Payday Finance',
   ],
+  careersHeadline: 'Careers at Axoora',
+  careersIntro:
+    "We're building the next generation of AI-powered personal, business, and agency banking for Nigeria and Africa. Join a high-trust team of builders, operators, and problem solvers creating financial tools people rely on every day.",
 };
 
 export interface ContentState {
@@ -342,7 +345,7 @@ const DEFAULT_PRODUCTS: AdminProductItem[] = [
   },
 ];
 
-const CMS_CACHE_VERSION = '2026-12-28-v4';
+const CMS_CACHE_VERSION = '2026-12-29-v5';
 
 // Helper to load cached state from localStorage in browser environment
 function loadInitialState(): ContentState {

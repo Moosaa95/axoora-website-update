@@ -18,6 +18,8 @@ import {
   Loader2,
 } from 'lucide-react';
 import { API_BASE_URL } from '../lib/api';
+import { useCms } from '../context/CmsContext';
+import { DEFAULT_SITE_SETTINGS } from '../store/slices/contentSlice';
 
 export interface CareerJobRecord {
   id: string;
@@ -66,27 +68,60 @@ const EMPTY_JOB_DRAFT = {
 };
 
 export const CareersAdminTab: React.FC<CareersAdminTabProps> = ({ onShowToast }) => {
+  const { hero, updateHero } = useCms();
   const [jobs, setJobs] = useState<CareerJobRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'paused'>('all');
+
+  // Editable Careers Hero Copy
+  const [careersHeadline, setCareersHeadline] = useState(
+    hero.siteSettings?.careersHeadline || DEFAULT_SITE_SETTINGS.careersHeadline || 'Careers at Axoora'
+  );
+  const [careersIntro, setCareersIntro] = useState(
+    hero.siteSettings?.careersIntro ||
+      DEFAULT_SITE_SETTINGS.careersIntro ||
+      "We're building the next generation of AI-powered personal, business, and agency banking for Nigeria and Africa. Join a high-trust team of builders, operators, and problem solvers creating financial tools people rely on every day."
+  );
+
+  useEffect(() => {
+    if (hero.siteSettings?.careersHeadline) setCareersHeadline(hero.siteSettings.careersHeadline);
+    if (hero.siteSettings?.careersIntro) setCareersIntro(hero.siteSettings.careersIntro);
+  }, [hero.siteSettings?.careersHeadline, hero.siteSettings?.careersIntro]);
+
+  const handleSaveCareersCopy = () => {
+    const mergedSettings = {
+      ...DEFAULT_SITE_SETTINGS,
+      ...(hero.siteSettings || {}),
+      careersHeadline: careersHeadline.trim() || 'Careers at Axoora',
+      careersIntro: careersIntro.trim(),
+    };
+    updateHero({ siteSettings: mergedSettings });
+    onShowToast?.('Careers page headline & intro saved live!');
+  };
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingJobId, setEditingJobId] = useState<string | null>(null);
   const [draft, setDraft] = useState(EMPTY_JOB_DRAFT);
   const [saving, setSaving] = useState(false);
 
-  const loadJobs = useCallback(async () => {
+  const loadJobs = useCallback(async (retry = true) => {
     setLoading(true);
     try {
       const res = await fetch(`${API_BASE_URL}/api/v1/content/careers/`, {
         credentials: 'include',
+        cache: 'no-store',
       });
-      if (!res.ok) throw new Error('Failed to load jobs');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       setJobs(Array.isArray(data.results) ? data.results : []);
     } catch {
-      onShowToast?.('Could not reach backend to load career openings.');
+      if (retry) {
+        // Render dev backend may be waking from sleep; retry once after 3s
+        setTimeout(() => loadJobs(false), 3000);
+        return;
+      }
+      onShowToast?.('Could not reach backend to load career openings. Click Refresh once server wakes.');
     } finally {
       setLoading(false);
     }
@@ -229,7 +264,7 @@ export const CareersAdminTab: React.FC<CareersAdminTabProps> = ({ onShowToast })
 
           <button
             type="button"
-            onClick={loadJobs}
+            onClick={() => loadJobs(false)}
             className="px-3.5 py-2 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] text-xs font-semibold text-[#4c5866] hover:text-[#161c22] flex items-center gap-1.5 cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
@@ -244,6 +279,48 @@ export const CareersAdminTab: React.FC<CareersAdminTabProps> = ({ onShowToast })
             <Plus className="w-3.5 h-3.5" />
             <span>Add New Job</span>
           </button>
+        </div>
+      </div>
+
+      {/* Editable Careers Page Intro Copy */}
+      <div className="bg-white border border-[#dde3ea] rounded-2xl p-5 shadow-2xs space-y-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[#0976da]">
+              Careers Page Intro Copy
+            </span>
+            <p className="text-xs text-[#4c5866]">
+              Edit the headline and introductory paragraph shown at the top of <code className="font-mono text-[#043e97]">/careers</code>.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleSaveCareersCopy}
+            className="px-3.5 py-1.5 rounded-xl bg-[#043e97] hover:bg-[#0976da] text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-xs shrink-0 self-start sm:self-auto"
+          >
+            <Save className="w-3.5 h-3.5" />
+            <span>Save Copy</span>
+          </button>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label className="block text-[11px] font-bold text-[#161c22] mb-1">Page Headline</label>
+            <input
+              type="text"
+              value={careersHeadline}
+              onChange={(e) => setCareersHeadline(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] focus:border-[#0976da] text-xs text-[#161c22] outline-none"
+            />
+          </div>
+          <div className="md:col-span-2">
+            <label className="block text-[11px] font-bold text-[#161c22] mb-1">Intro Paragraph</label>
+            <textarea
+              rows={2}
+              value={careersIntro}
+              onChange={(e) => setCareersIntro(e.target.value)}
+              className="w-full px-3 py-2 rounded-xl bg-[#f7f9fb] border border-[#dde3ea] focus:border-[#0976da] text-xs text-[#161c22] outline-none leading-relaxed"
+            />
+          </div>
         </div>
       </div>
 

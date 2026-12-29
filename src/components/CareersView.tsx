@@ -98,11 +98,12 @@ export const CareersView: React.FC = () => {
           </div>
 
           <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#F2F5F9] leading-tight">
-            Careers at Axoora
+            {hero.siteSettings?.careersHeadline || 'Careers at Axoora'}
           </h1>
 
           <p className="text-lg text-[#A8BBD6] leading-relaxed max-w-2xl">
-            Anyone who is serious and decent should be able to see themselves here. We invite people in, we take different backgrounds as a strength, and we keep our eyes on leaving things better than we found them.
+            {hero.siteSettings?.careersIntro ||
+              "We're building the next generation of AI-powered personal, business, and agency banking for Nigeria and Africa. Join a high-trust team of builders, operators, and problem solvers creating financial tools people rely on every day."}
           </p>
         </div>
       </section>
@@ -245,9 +246,9 @@ export const CareersView: React.FC = () => {
 
         {/* Speculative Letter Note */}
         <div className="p-8 rounded-3xl bg-[#01091C] border-2 border-[#14294F] flex flex-col gap-3">
-          <h3 className="text-lg font-bold text-[#F2F5F9]">Don&apos;t see your seat listed today?</h3>
+          <h3 className="text-lg font-bold text-[#F2F5F9]">Don&apos;t see your role listed today?</h3>
           <p className="text-sm text-[#A8BBD6] leading-relaxed">
-            If you are serious, decent, and care about solving real financial friction for Nigerian people and shops, we still want to hear from you. Send a letter explaining what you build and what you care about to{' '}
+            We&apos;re always glad to hear from sharp builders, operators, and thinkers who care about solving real financial friction across Africa. Send a short note and your CV or portfolio to{' '}
             <a href={`mailto:${COMPANY_INFO.careersEmail}`} className="text-[#0D95FE] underline font-medium">
               {COMPANY_INFO.careersEmail}
             </a>
